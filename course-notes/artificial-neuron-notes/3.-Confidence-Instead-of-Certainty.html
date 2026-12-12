@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Meeting 3. Probabilities and the Sigmoid — CS 301</title>
-<meta name="description" content="CS 301 Introduction to Data Science, NJIT. Course notes for meeting 3: Probabilities and the Sigmoid.">
+<title>Probabilities and the Sigmoid — CS 301</title>
+<meta name="description" content="CS 301 Introduction to Data Science, NJIT. Course notes on Probabilities and the Sigmoid.">
 <meta name="cs301-meeting" content="3">
 <meta name="cs301-title" content="Probabilities and the Sigmoid">
 <meta name="cs301-acts" content="Act 1 Uncertainty in Measurements · Act 2 The Newark Weather Dataset · Act 3 The Sigmoid Function · Act 4 Interpreting Classification Errors">
@@ -160,13 +160,13 @@ table.tt th { background:#f0f4f8; }
 <main class="page" id="main">
 <header class="titleblock">
 <p class="kicker">NJIT · CS 301 · INTRODUCTION TO DATA SCIENCE · FALL 2026 · UNIT I <a class="pdf" href="3.-Confidence-Instead-of-Certainty.pdf">PDF</a></p>
-<h1>Meeting 3. Probabilities and the Sigmoid</h1>
-<p class="acts">Act 1 Uncertainty in Measurements · Act 2 The Newark Weather Dataset · Act 3 The Sigmoid Function · Act 4 Interpreting Classification Errors</p>
+<h1>Probabilities and the Sigmoid</h1>
+<p class="acts">A. Uncertainty in Measurements · B. The Newark Weather Dataset · C. The Sigmoid Function · D. Interpreting Classification Errors</p>
 </header>
 <aside class="note"><span class="lead">About these notes.</span> <p>These instructor-written notes are the course text for CS&nbsp;301 and are posted on Canvas after each meeting. They include examples and questions discussed in class. The exams cover these notes and your assignment notebook. See the syllabus for the schedule, grading, and other course information.</p>
 </aside>
-<p>Meetings 1 and 2 built a unit that answers \(1\) or \(0\) and checked it against a truth table. We now turn to a real dataset, recorded a few miles from campus, and a unit whose output estimates the <em>probability</em> of a class.</p>
-<h2 class="act" id="act-1">Act 1. Uncertainty in Measurements</h2>
+<p>We built a unit that answers \(1\) or \(0\) and checked it against a truth table. We now turn to a real dataset, recorded a few miles from campus, and a unit whose output estimates the <em>probability</em> of a class.</p>
+<h2 class="act" id="act-1">A. Uncertainty in Measurements</h2>
 <h3 id="s-1-1">1.1 Six feet tall</h3>
 <p>Two people are each six feet tall. One was born in 1950, the other in 2000. From height alone, how confidently could you predict whether each person is male or female? In class the question was phrased as “XX or XY?” The height survey below records sex, not chromosomes, so its estimates concern the male and female categories in that survey.</p>
 <p>Height alone does not determine the survey’s sex category. Women and men can both be six feet tall. We can estimate a probability from height data for a specified population; estimates proposed in class ranged from about 50 to 89 percent.</p>
@@ -185,11 +185,11 @@ table.tt th { background:#f0f4f8; }
 <p>A gate’s truth table specifies one output for every input. Height measurements are continuous, subject to measurement error, and compatible with either survey category. A probability expresses the uncertainty that remains when predicting from height alone.</p>
 <p>You make judgments like this all day: you can choose an answer while remaining unsure. Your hesitation on an ambiguous case is a familiar way to think about confidence, without assuming that the brain literally calculates the probability in our example.</p>
 <h3 id="s-1-4">1.4 Variation in firing rate</h3>
-<p>The threshold model in meeting 1 omits variation in a neuron’s firing rate. The following schematic shows how that rate can depend on input.</p>
+<p>The threshold model omits variation in a neuron’s firing rate. The following schematic shows how that rate can depend on input.</p>
 <figure><img src="images/firing-rate.svg" alt="A schematic firing-rate curve: firing rate against input current, flat at zero below a threshold, then rising, then levelling off at a maximum rate set by the refractory period. The axes carry no numbers." width="471" height="197"></figure>
 <p>In this schematic, below its threshold the cell is silent. Above it, the cell fires spikes at a <em>rate</em> that rises with the input. At high input levels the rate saturates. A cell has only so much energy, and after each spike it needs a recovery interval, the refractory period, before it can fire again. This limits its firing rate; the rates and recovery times differ by cell type. The response drawn here varies continuously within a bounded range. Our artificial unit can also have a graded output, which we will use to represent a class probability. This use of a graded output is an analogy; biological firing rates have a different interpretation.</p>
 <p class="source">The firing-rate curve is a schematic; the axes carry no numbers because the rates differ by cell type by an order of magnitude. The standard treatment is P.&nbsp;Dayan and L.&nbsp;F.&nbsp;Abbott, <em>Theoretical Neuroscience</em> (MIT Press, 2001), chapter 5.</p>
-<h2 class="act" id="act-2">Act 2. The Newark Weather Dataset</h2>
+<h2 class="act" id="act-2">B. The Newark Weather Dataset</h2>
 <h3 id="s-2-1">2.1 A day of weather, as numbers</h3>
 <p>The dataset is the weather at Newark Liberty airport, one row per day from 2006 through 2024, taken from the record NOAA keeps for the station. Four numbers describe a day: the <strong>high</strong> and the <strong>low</strong> temperature, the average <strong>humidity</strong>, and the average sea-level <strong>pressure</strong>. These four features represent each day as a point in four-dimensional space. We can plot selected features, but an ordinary scatter plot cannot show all four dimensions as separate spatial axes.</p>
 <p>There are 6,940 rows. Each carries a <strong>label</strong>: \(1\) if the day falls in the <em>warm half</em> of the year, May through October, and \(0\) if it falls in the <em>cold half</em>, November through April. The label is computed from the date, and for that reason the date is not one of the inputs — §4.3 explains how including it would reveal the label. The question the unit is asked: from the four measurements alone, which half of the year is it?</p>
@@ -227,7 +227,7 @@ df = df.dropna(subset=FEATURES)</pre>
 <h3 id="s-2-5">2.5 Two measurements</h3>
 <p>The second picture is a <strong>scatter plot</strong>: two measurements at once.</p>
 <figure><img src="images/newark-scatter.svg" alt="A scatter plot of the daily low against the daily high at Newark, one point per day: warm-half days in red toward the upper right and cold-half days in black toward the lower left, forming one diagonal band that overlaps in the middle." width="390" height="312"></figure>
-<p>Each day is one point — its high on the horizontal axis, its low on the vertical — filled red for the warm half and hollow for the cold. Set this beside the unit square of meeting 2. That square had two inputs and four corners; this plane has two inputs and 6,865 points. Every day has a label, just as every corner did. The difference is that the two clouds overlap: the high and low temperatures do not uniquely determine that label.</p>
+<p>Each day is one point — its high on the horizontal axis, its low on the vertical — filled red for the warm half and hollow for the cold. Set this beside the unit square for binary inputs. That square had two inputs and four corners; this plane has two inputs and 6,865 points. Every day has a label, just as every corner did. The difference is that the two clouds overlap: the high and low temperatures do not uniquely determine that label.</p>
 <p>A histogram uses one axis for a measured variable and the other for counts. A two-dimensional scatter plot uses both axes for measurements; three measurements can be shown in a three-dimensional scatter plot. With more features, selected two- or three-dimensional views can still help, but each leaves out some information.</p>
 <section class="worked" id="ex-2-1">
 <h4 class="example"><span class="label">Example 2.1</span> Mark the surprising days</h4>
@@ -255,12 +255,12 @@ df = df.dropna(subset=FEATURES)</pre>
 <li><strong>There are more rows than you can look at.</strong> A gate had four; this table has 6,865; the records of one hospital system for one year run to millions.</li>
 </ul>
 <p>These examples motivate an answer that expresses uncertainty. The unit should be able to say which class it favors and how confident it is, even when the measurements do not settle the answer.</p>
-<h2 class="act" id="act-3">Act 3. The Sigmoid Function</h2>
+<h2 class="act" id="act-3">C. The Sigmoid Function</h2>
 <h3 id="s-3-1">3.1 What is a probability?</h3>
 <p>A probability lies between \(0\) and \(1\). We interpret predictions in terms of the frequencies expected across repeated observations from a specified population. If you were handed many people fitting the description “near six feet tall,” under the population assumptions of §1.1, the estimate says about 99 percent would be male. A model reporting 0.99 is making that kind of claim; whether its probabilities match observed frequencies must be checked. For the 16-pound pet example, we would need data before attaching a number to “probably a dog.”</p>
 <p>On the scatter plot the same reading is available directly. Take any one point in the plane and collect all the days that land near it; one estimate of the probability of “warm half” is the <em>fraction</em> of those nearby days that are warm-half. For the four corners of a truth table that fraction is always \(0\) or \(1\) — each row has exactly one answer. In the weather sample that fraction is often near \(0\) or \(1\) far from the band, and somewhere in between inside it. A fraction of 1 in a finite sample does not guarantee that every future day will have that label.</p>
 <h3 id="s-3-2">3.2 The score is unbounded</h3>
-<p>Return to the unit of meeting 2. Its score is</p>
+<p>Return to the threshold unit. Its score is</p>
 <div class="math">\[ s \;=\; \mathbf{w}\cdot\mathbf{x} + b, \]</div>
 <p>the weights times the inputs, plus the bias (which is the threshold moved across: \(b = -\theta\)). The main calculation is still just multiplication and addition. Now look at what the score <em>ranges</em> over. The weights can be any numbers and the inputs can be any numbers, so the score runs from \(-\infty\) to \(+\infty\); on the weather, with the line drawn later in this meeting, it runs from about \(-100\) to about \(+75\). But a probability lives in \([0, 1]\). What is needed is a function that takes a score, anywhere on the number line, and returns a probability — and it is clear what the function has to do:</p>
 <ul>
@@ -279,7 +279,7 @@ df = df.dropna(subset=FEATURES)</pre>
 <li>\(\sigma(-s) = 1 - \sigma(s)\): the curve is symmetric about the middle point, so a score and its negative give complementary probabilities;</li>
 <li>the limits \(0\) and \(1\) are never reached.</li>
 </ul>
-<p>The dashed curve is the threshold function from meeting 1. The sigmoid replaces its jump with a smooth transition, producing values that can be interpreted as predicted probabilities. It recalls the graded response of a biological neuron, while serving a different purpose: estimating a class probability.</p>
+<p>The dashed curve is the threshold function. The sigmoid replaces its jump with a smooth transition, producing values that can be interpreted as predicted probabilities. It recalls the graded response of a biological neuron, while serving a different purpose: estimating a class probability.</p>
 <section class="worked" id="ex-3-1">
 <h4 class="example"><span class="label">Example 3.1</span> Sigma by hand</h4>
 <p>Compute \(\sigma(s)\) for four scores, using \(e^{2} \approx 7.39\) and \(e^{10} \approx 22026\).</p>
@@ -289,7 +289,7 @@ df = df.dropna(subset=FEATURES)</pre>
 <p>Thus the model assigns about \(88\) percent probability to class \(1\).</p>
 <p>For \(s = -2\): no new arithmetic. By the symmetry, \(\sigma(-2) = 1 - \sigma(2) \approx 0.12\). The probability assigned to class \(0\) is about \(0.88\).</p>
 <p>For \(s = 10\): \(e^{-10} \approx 1/22026 \approx 0.000045\), so \(\sigma(10) \approx 0.99995\), which is close to \(1\) but below it.</p>
-<p>Two questions follow. <em>For which \(s\) is \(\sigma(s) \ge \tfrac12\)?</em> For \(s \ge 0\) — a student gave the answer at once, and it is the content of §3.5. <em>Make the sigmoid infinitely steep; which function is left?</em> Squeeze the transition until it happens all at once, and away from \(s=0\) the limit is the step of meeting 1. At \(s=0\), however, the sigmoid stays at \(\tfrac12\); our threshold unit assigns \(1\) there.</p>
+<p>Two questions follow. <em>For which \(s\) is \(\sigma(s) \ge \tfrac12\)?</em> For \(s \ge 0\) — a student gave the answer at once, and it is the content of §3.5. <em>Make the sigmoid infinitely steep; which function is left?</em> Squeeze the transition until it happens all at once, and away from \(s=0\) the limit is the threshold step. At \(s=0\), however, the sigmoid stays at \(\tfrac12\); our threshold unit assigns \(1\) there.</p>
 </section>
 <h3 id="s-3-4">3.4 Temperature</h3>
 <p>A positive <strong>temperature</strong> \(T\) rescales the score before the sigmoid:</p>
@@ -303,10 +303,10 @@ df = df.dropna(subset=FEATURES)</pre>
 <p>A probability can be converted into a class decision. For example, a \(0.5\) cutoff assigns “cat” to a prediction of \(0.51\) for that class. In class it was put in terms of betting: a 51-percent chance of winning gives a positive expected gain if a win and a loss have equal payoffs and the probability is accurate. It does not guarantee a profit over a finite series. Confidence can be converted into a decision by <strong>thresholding</strong> it at \(\tfrac12\) to obtain a binary label.</p>
 <p>Thresholding at \(\tfrac12\) gives the following equivalence for every \(T &gt; 0\):</p>
 <div class="math">\[ \sigma\!\left(\frac{\mathbf{w}\cdot\mathbf{x} + b}{T}\right) \;\ge\; \tfrac12 \quad\Longleftrightarrow\quad \frac{\mathbf{w}\cdot\mathbf{x} + b}{T} \;\ge\; 0 \quad\Longleftrightarrow\quad \mathbf{w}\cdot\mathbf{x} + b \;\ge\; 0 . \]</div>
-<p>The first step is the sigmoid’s own property — it is at or above \(\tfrac12\) exactly when its argument is at or above \(0\) — and the second is that dividing by a positive number does not change a sign. So thresholding the probability at \(\tfrac12\) is <em>identical</em> to thresholding the score at \(0\), whatever \(T\) is: the set of inputs the unit calls “more likely warm than not” is precisely the half-plane meeting 2 drew. The predicted probabilities vary with \(T\), while this boundary remains fixed.</p>
+<p>The first step is the sigmoid’s own property — it is at or above \(\tfrac12\) exactly when its argument is at or above \(0\) — and the second is that dividing by a positive number does not change a sign. So thresholding the probability at \(\tfrac12\) is <em>identical</em> to thresholding the score at \(0\), whatever \(T\) is: the set of inputs the unit calls “more likely warm than not” is precisely the half-plane where the threshold unit fires. The predicted probabilities vary with \(T\), while this boundary remains fixed.</p>
 <p>There is a second way to say the same thing. Write \(P\) for the unit’s output and solve for the score: \(P/(1-P)\) is the <strong>odds</strong>, and its logarithm, the <strong>log-odds</strong>, is</p>
 <div class="math">\[ \log\frac{P}{1-P} \;=\; \frac{\mathbf{w}\cdot\mathbf{x} + b}{T}, \]</div>
-<p>which is linear in \(\mathbf{x}\). Underneath the S-shaped curve, the unit is still doing what it did in meeting 2: computing a line.</p>
+<p>which is linear in \(\mathbf{x}\). Underneath the S-shaped curve, the unit is still doing what the threshold unit did: computing a line.</p>
 <h3 id="s-3-6">3.6 Probability contours</h3>
 <p>To see how the predictions change, color the plane by the unit’s probability output instead of its class decision.</p>
 <figure><img src="images/sigmoid-plane.svg" alt="Two panels of the (daily high, daily low) plane coloured by the unit&#x27;s output from white for 0 to red for 1, with the boundary line drawn: at T = 4 the transition band is narrow, at T = 12 it is wide and blurred." width="557" height="234"></figure>
@@ -314,14 +314,14 @@ df = df.dropna(subset=FEATURES)</pre>
 <h3 id="s-3-7">3.7 Comparing the two units</h3>
 <div class="tables">
 <table class="tt">
-<tr><th style="text-align:left"></th><th class="rule" style="text-align:center">meeting 1’s unit</th><th style="text-align:center">today’s unit</th></tr>
+<tr><th style="text-align:left"></th><th class="rule" style="text-align:center">threshold unit</th><th style="text-align:center">sigmoid unit</th></tr>
 <tr><td style="text-align:left">output</td><td class="rule" style="text-align:center">\(\{0, 1\}\)</td><td style="text-align:center">\((0, 1)\), strictly between</td></tr>
 <tr><td style="text-align:left">boundary</td><td class="rule" style="text-align:center">a line</td><td style="text-align:center">the same line</td></tr>
 <tr><td style="text-align:left">settings</td><td class="rule" style="text-align:center">\(\mathbf{w}\), \(b\)</td><td style="text-align:center">\(\mathbf{w}\), \(b\), and one more number, \(T\)</td></tr>
 </table>
 </div>
 <p>Why “strictly between”? A student gave the reason in class: the sigmoid never reaches \(0\) or \(1\), whatever the score. In exact arithmetic, finite scores give outputs strictly between \(0\) and \(1\). Floating-point arithmetic has finite precision, and a large enough score produces an output that rounds to exactly \(1.0\) or exactly \(0.0\). This explains why a notebook can print a probability of \(1.0\) for something that is not certain.</p>
-<h2 class="act" id="act-4">Act 4. Interpreting Classification Errors</h2>
+<h2 class="act" id="act-4">D. Interpreting Classification Errors</h2>
 <h3 id="s-4-1">4.1 A line by hand</h3>
 <p>Back to the data, with the new unit in hand. Draw a line through the band, by eye: where the high and the low add up to \(120\) — that is, where their average is 60° F — and call the side above it warm.</p>
 <figure><img src="images/newark-boundary.svg" alt="The Newark scatter plot with the hand-drawn line high plus low = 120 across it. Days on the wrong side of the line are in orange, 707 of 6,865; two record days are labelled, Nov 6, 2024 with a high of 83 and May 9, 2020 with a high of 50." width="390" height="312"></figure>
@@ -352,7 +352,7 @@ df = df.dropna(subset=FEATURES)</pre>
 <li>The hand-drawn line gets about nine days in ten right; a fitted line does a little better. Neither result establishes the best possible model. However, identical (high, low) pairs with different labels make perfect classification impossible from those two features alone.</li>
 <li>The unit outputs a predicted probability and has a linear boundary at a \(0.5\) cutoff. The parameters in these examples were chosen by hand; learning them requires a search procedure.</li>
 </ul>
-<h2 class="act" id="act-5">Act 5. Practice</h2>
+<h2 class="act" id="act-5">E. Practice</h2>
 <h3 id="s-5-1">5.1 Scores and sigmoid outputs</h3>
 <p><strong>Matching.</strong> Match each score condition to the corresponding sigmoid output.</p>
 <p>Score conditions: \(s&lt;0\); \(s=0\); \(s&gt;0\).</p>
@@ -366,9 +366,192 @@ df = df.dropna(subset=FEATURES)</pre>
 <h3 id="s-5-4">5.4 Using the month as a feature</h3>
 <p><strong>Application.</strong> The task is to infer the season label from weather measurements. The labels are defined by calendar month. A student adds the month as an input and obtains almost perfect accuracy. What information is the model using, and why does this result tell us little about its ability to infer the label from weather?</p>
 <footer>
-<span>CS 301 · Meeting 3 · <a href="index.html">all meetings</a></span>
+<span>CS 301 · <a href="index.html">all readings</a></span>
 <span>Probabilities and the Sigmoid</span>
 </footer>
 </main>
+<!-- CS301 contents -->
+<style>/* Keep all navigation outside the printed text. */
+#reader-rail, #reader-bar, #reader-dialog { display:none }
+@media screen {
+  :root { --rail-width:clamp(268px,23vw,320px); --rail-blue:#174f96 }
+  .reader-ui, .reader-ui * { box-sizing:border-box }
+  .reader-ui { color:#253953; font:14px/1.4 system-ui,sans-serif; text-align:left }
+  .reader-ui button, .reader-ui select {
+    font:inherit; color:inherit; background:white; border:1px solid #cdd9e7;
+    border-radius:6px; cursor:pointer; padding:8px; min-height:36px;
+  }
+  .reader-ui :focus-visible { outline:3px solid #3273bd; outline-offset:-3px }
+  .reader-ui button:hover, .reader-ui a:hover { background:#eef4fc; color:var(--rail-blue) }
+  .reader-ui .reader-head { display:flex; align-items:center; justify-content:space-between; gap:12px }
+  .reader-ui label { display:block; font-size:12px; font-weight:700; letter-spacing:.08em; color:var(--rail-blue) }
+  .reader-ui select { width:100%; margin:10px 0 20px; font-weight:500; text-overflow:ellipsis }
+  .reader-ui nav { display:flex; flex-direction:column; height:100%; padding:24px 16px 12px; background:#fafbfd }
+  .reader-ui .reader-list { overflow:auto; overscroll-behavior:contain; min-height:0; scrollbar-width:thin; padding:6px 0 }
+  .reader-ui .reader-row { display:flex; align-items:flex-start; margin-top:3px }
+  .reader-ui .reader-row button { flex:none; width:32px; background:transparent; border:0; font-size:18px; line-height:1 }
+  .reader-ui .reader-row button:hover { background:#e2ebf8 }
+  .reader-ui a { display:block; flex:1; color:#263c58; text-decoration:none; padding:8px 9px; border-left:3px solid transparent; font-weight:600; overflow-wrap:anywhere }
+  .reader-ui .reader-sub a { font-size:13px; color:#42536a; padding-left:22px; font-weight:400 }
+  .reader-ui a[aria-current] { background:#e5effc; color:#124d93; border-color:#1c5cab; font-weight:650 }
+  .reader-ui .reader-home { flex:none; border-top:1px solid #dce4ef; margin-top:8px; padding-top:12px; color:var(--rail-blue) }
+  #reader-rail { display:block; position:fixed; top:0; bottom:0; left:max(0px,calc((100vw - 1420px)/2)); width:var(--rail-width); border-right:1px solid #dde5ee }
+  body:has(#reader-rail) { padding-left:var(--rail-width) }
+  main.page :is(h1,h2,h3) { scroll-margin-top:20px }
+  @media (max-width:1140px) {
+    body:has(#reader-rail) { padding-left:0 }
+    #reader-rail { display:none }
+    #reader-bar { display:flex; position:sticky; top:0; z-index:50; background:white; border-bottom:1px solid #dce4ef; padding:6px 12px; gap:12px; align-items:center }
+    #reader-bar button { flex:none; color:var(--rail-blue); font-weight:600 }
+    #reader-bar span { white-space:nowrap; text-overflow:ellipsis; overflow:hidden }
+    #reader-dialog[open] { display:block; position:fixed; inset:0 auto 0 0; width:min(360px,92vw); max-width:none; height:100dvh; max-height:none; margin:0; padding:0; border:0 }
+    #reader-dialog::backdrop { background:rgb(12 29 49 / 36%) }
+    html:has(#reader-dialog[open]) { overflow:hidden }
+    main.page :is(h1,h2,h3) { scroll-margin-top:64px }
+  }
+  @media (min-width:1141px) { #reader-close { display:none } }
+}
+</style>
+<script type="application/json" id="reader-data">{"unit": "I", "current": "3.-Confidence-Instead-of-Certainty.html", "readings": [["1.-The-Neuron-and-the-Gate.html", "The Neuron and the Gate"], ["2.-Putting-the-Line-Where-It-Belongs.html", "Threshold Units and Decision Boundaries"], ["3.-Confidence-Instead-of-Certainty.html", "Probabilities and the Sigmoid"], ["4.-The-Cost-of-Being-Wrong.html", "Likelihood and Cross-Entropy Loss"], ["5.-The-Neuron-Feels-Its-Way.html", "Parameter Search and the Gradient"], ["6.-Taught,-Not-Written.html", "Training with Gradient Descent"], ["7.-Deploying-the-Neuron.html", "Deploying the Neuron"], ["8.-More-Than-One-Neuron.html", "More Than One Neuron"]]}</script>
+<script>// The builder supplies the unit catalog. Keep the document usable without JS.
+(() => {
+  const {unit, current, readings} = JSON.parse(document.getElementById('reader-data').textContent);
+  const main = document.querySelector('main.page');
+  const rail = document.createElement('aside');
+  rail.id = 'reader-rail';
+  rail.className = 'reader-ui';
+  rail.innerHTML = `<nav aria-label="Reading navigation">
+    <div class="reader-head"><label for="reader-select">UNIT ${unit} READINGS</label>
+      <button id="reader-close" type="button">Close</button></div>
+    <select id="reader-select"></select>
+    <strong>On this page</strong><div class="reader-list"></div>
+    <a class="reader-home" href="#">↑ Back to top</a></nav>`;
+  const nav = rail.firstChild;
+  const list = nav.querySelector('.reader-list');
+  const select = nav.querySelector('select');
+  const nested = location.pathname.endsWith('/' + current.slice(0,-5) + '/' + current);
+  for (const [file, title] of readings) {
+    const url = nested ? '../' + file.slice(0,-5) + '/' + file : file;
+    select.add(new Option(title, url, file === current, file === current));
+  }
+  select.onchange = () => location.assign(select.value);
+  window.addEventListener('pageshow', () => {
+    select.selectedIndex = readings.findIndex(([file]) => file === current);
+  });
+
+  const bar = document.createElement('div');
+  bar.id = 'reader-bar';
+  bar.className = 'reader-ui';
+  bar.innerHTML = '<button type="button" aria-haspopup="dialog" aria-controls="reader-dialog">☰ Contents</button><span></span>';
+  const drawer = document.createElement('dialog');
+  drawer.id = 'reader-dialog';
+  drawer.className = 'reader-ui';
+  drawer.setAttribute('aria-label','Contents');
+  main.before(rail, bar, drawer);
+  const compact = matchMedia('(max-width:1140px)');
+  bar.firstChild.onclick = () => {
+    drawer.append(nav);
+    drawer.showModal();
+    reveal();
+  };
+  drawer.onclose = () => rail.append(nav);
+  drawer.onclick = e => { if (e.target === drawer) drawer.close(); };
+  nav.querySelector('#reader-close').onclick = () => drawer.close();
+  compact.onchange = () => { if (drawer.open) drawer.close(); };
+  nav.addEventListener('click', e => {
+    if (e.target.closest('a') && drawer.open) drawer.close();
+  });
+
+  const entries = [];
+  let group;
+  for (const h of main.querySelectorAll('h2, h3')) {
+    if (h.closest('figure,details,aside') || h.matches('h3') && (!group || h.querySelector('a[href^="#"]'))) continue;
+    const copy = h.cloneNode(true);
+    copy.querySelectorAll('.step,.open,[aria-hidden=true],a[href^="http"]').forEach(el => el.remove());
+    const label = copy.textContent.trim().replace(/\s+/g,' ');
+    if (!label) continue;
+    if (!h.id) {
+      let id = 'reading-section-' + (entries.length + 1);
+      while (document.getElementById(id)) id += '-x';
+      h.id = id;
+    }
+    const link = document.createElement('a');
+    link.href = '#' + encodeURIComponent(h.id);
+    link.textContent = label;
+    if (h.matches('h2')) {
+      const row = document.createElement('div');
+      row.className = 'reader-row';
+      row.append(link);
+      const sub = document.createElement('div');
+      sub.className = 'reader-sub';
+      sub.id = 'reader-sub-' + entries.length;
+      sub.hidden = true;
+      list.append(row, sub);
+      group = {row, sub, link};
+    } else {
+      if (!group.toggle) {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.setAttribute('aria-controls', group.sub.id);
+        button.setAttribute('aria-label', 'Subsections of ' + group.link.textContent);
+        const sub = group.sub;
+        group.toggle = open => {
+          sub.hidden = !open;
+          button.setAttribute('aria-expanded', String(open));
+          button.textContent = open ? '−' : '+';
+        };
+        const owner = group;
+        button.onclick = () => {
+          owner.toggle(sub.hidden);
+          markCurrent();
+        };
+        group.row.append(button);
+        owner.toggle(false);
+      }
+      group.sub.append(link);
+    }
+    entries.push({h, link, group});
+  }
+  let active, queued = false;
+  function markCurrent() {
+    list.querySelector('[aria-current]')?.removeAttribute('aria-current');
+    if (!active) return;
+    const link = active.group.sub.hidden ? active.group.link : active.link;
+    link.setAttribute('aria-current', 'location');
+  }
+  function reveal() {
+    if (!active || !list.clientHeight) return;
+    const link = active.group.sub.hidden ? active.group.link : active.link;
+    const r = link.getBoundingClientRect(), box = list.getBoundingClientRect();
+    if (r.top < box.top || r.bottom > box.bottom) list.scrollTop += r.top - box.top - box.height / 3;
+  }
+  function update() {
+    queued = false;
+    const cutoff = compact.matches ? 80 : 40;
+    // Short final sections cannot always reach the top of the viewport.
+    const bottom = scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
+    const target = bottom && entries.find(item => item.link.hash === location.hash &&
+      item.h.getBoundingClientRect().top >= 0);
+    const next = target || (bottom ? entries.at(-1) :
+      entries.findLast(item => item.h.getBoundingClientRect().top <= cutoff));
+    if (active === next) return;
+    if (next && active?.group !== next.group) next.group.toggle?.(true);
+    active = next;
+    markCurrent();
+    bar.lastChild.textContent = active?.link.textContent || main.querySelector('h1').textContent;
+    reveal();
+  }
+  function schedule() {
+    if (!queued) requestAnimationFrame(update);
+    queued = true;
+  }
+  bar.lastChild.textContent = main.querySelector('h1').textContent;
+  window.addEventListener('hashchange', schedule);
+  window.addEventListener('scroll', schedule, {passive:true});
+  new ResizeObserver(schedule).observe(main);
+  update();
+})();
+</script>
+<!-- /CS301 contents -->
 </body>
 </html>

@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Meeting 6. Training with Gradient Descent — CS 301</title>
-<meta name="description" content="CS 301 Introduction to Data Science, NJIT. Course notes for meeting 6: Training with Gradient Descent.">
+<title>Training with Gradient Descent — CS 301</title>
+<meta name="description" content="CS 301 Introduction to Data Science, NJIT. Course notes on Training with Gradient Descent.">
 <meta name="cs301-meeting" content="6">
 <meta name="cs301-title" content="Training with Gradient Descent">
 <meta name="cs301-acts" content="Act 1 The Loss Gradient · Act 2 The Update Rule · Act 3 The Learning Rate">
@@ -160,11 +160,11 @@ table.tt th { background:#f0f4f8; }
 <main class="page" id="main">
 <header class="titleblock">
 <p class="kicker">NJIT · CS 301 · INTRODUCTION TO DATA SCIENCE · FALL 2026 · UNIT I <a class="pdf" href="6.-Taught,-Not-Written.pdf">PDF</a></p>
-<h1>Meeting 6. Training with Gradient Descent</h1>
-<p class="acts">Act 1 The Loss Gradient · Act 2 The Update Rule · Act 3 The Learning Rate</p>
+<h1>Training with Gradient Descent</h1>
+<p class="acts">A. The Loss Gradient · B. The Update Rule · C. The Learning Rate</p>
 </header>
 <p>A unit’s weights and bias determine its predictions. Labeled data let us compute the loss, and the gradient tells us how that loss changes with each parameter. <strong>Gradient descent</strong> repeatedly adjusts the parameters in the direction opposite to the gradient.</p>
-<h2 class="act" id="act-1">Act 1. The Loss Gradient</h2>
+<h2 class="act" id="act-1">A. The Loss Gradient</h2>
 <h3 id="s-1-1">1.1 The local slope</h3>
 <p>The gradient describes how the loss changes near the current parameters. Recompute the gradient after each update, because the direction of decrease can change.</p>
 <p>On a loss surface, horizontal position represents parameter values and height represents loss. The gradient gives the local slopes needed for an update; computing it does not require drawing the entire loss surface or testing a grid of parameter settings.</p>
@@ -178,7 +178,7 @@ table.tt th { background:#f0f4f8; }
 <div class="math">\[ e_i = \hat y_i-y_i \]</div>
 <p>the row’s <strong>error</strong>: the signed difference between the predicted probability and the label. This quantity is distinct from both the cross-entropy loss and the binary judgment of whether a classification is correct.</p>
 <p>For example, an output of \(0.82\) with label 1 gives error \(-0.18\). The classification is correct, but increasing the probability would still improve the fit to that label. With label 0, an output of \(0.62\) gives error \(+0.62\): the probability needs to come down.</p>
-<p>For the mean binary cross-entropy loss from meeting 4,</p>
+<p>For the mean binary cross-entropy loss,</p>
 <div class="math">\[ L = \frac{1}{n}\sum_{i=1}^n \left[-y_i\log\hat y_i-(1-y_i)\log(1-\hat y_i)\right], \]</div>
 <p>the derivative with respect to weight \(w_j\) is</p>
 <div class="math">\[ \boxed{\displaystyle \frac{\partial L}{\partial w_j} = \frac{1}{n}\sum_{i=1}^n e_i x_{ij}.} \]</div>
@@ -193,7 +193,7 @@ table.tt th { background:#f0f4f8; }
 <p>Each parameter has its own gradient component. For weight \(w_j\), the component is \(\frac{1}{n}\sum_i e_i x_{ij}\), an average across rows using input \(j\) in every product.</p>
 <aside class="note"><span class="lead">Cancellation in the gradient.</span> <p>Two rows have identical inputs but opposite labels. At output \(0.5\), their errors are \(+0.5\) and \(-0.5\). The errors cancel, and so do their contributions to every weight derivative. Both predictions remain uncertain. A small gradient does not mean that every row has a small error, or that every classification is correct.</p>
 </aside>
-<h2 class="act" id="act-2">Act 2. The Update Rule</h2>
+<h2 class="act" id="act-2">B. The Update Rule</h2>
 <h3 id="s-2-1">2.1 Updating the parameters</h3>
 <p>Choose a positive <strong>learning rate</strong> \(\eta\) (the Greek letter eta). For each weight, subtract the learning rate times its derivative:</p>
 <div class="math">\[ \boxed{\displaystyle w_j^{\mathrm{new}} = w_j^{\mathrm{old}} -\eta\,\frac{\partial L}{\partial w_j}.} \]</div>
@@ -293,7 +293,7 @@ for step in range(n_steps):
 <p>On other datasets, gradient contributions can cancel at finite parameters even when individual prediction errors remain. A small learning rate can also produce small parameter changes. Check the loss and predictions when interpreting either stopping condition.</p>
 <h3 id="s-2-6">2.6 Cost and the weather example</h3>
 <p>Computing all components of the gradient takes a pass over the data. For \(n\) rows with \(d\) inputs, the direct calculation uses work proportional to \(nd\), as does computing all predictions and the loss. The gradient does not require a separate dataset pass for each parameter. The total training cost also depends on how many updates are needed.</p>
-<p>On AND, 50 gradient updates from zero at \(\eta=4\) reach loss \(0.080\). For comparison, the meeting-5 grid tests \(25^3=15{,}625\) settings and finds loss \(0.096\); the displayed random-search run reaches about \(0.11\) after 1,000 guesses. Counting data passes gives an approximate cost comparison. These are results for the specified runs: the grid and random search use a bounded search box, while this gradient run is not restricted to that box.</p>
+<p>On AND, 50 gradient updates from zero at \(\eta=4\) reach loss \(0.080\). For comparison, the parameter search grid tests \(25^3=15{,}625\) settings and finds loss \(0.096\); the displayed random-search run reaches about \(0.11\) after 1,000 guesses. Counting data passes gives an approximate cost comparison. These are results for the specified runs: the grid and random search use a bounded search box, while this gradient run is not restricted to that box.</p>
 <p>For the Newark weather data, the inputs are daily high and low temperatures, and the label says whether the date falls in the warm half of the year, May through October. We use the same 6,865 complete rows as before; the date itself is not an input. Start from the hand line high \(+\) low \(=120\), expressed at \(T=1\) as \(\mathbf{w}=(0.1,0.1)\) and \(b=-12\). Updating all three parameters at \(\eta=0.002\) gives:</p>
 <div class="tables">
 <table class="tt">
@@ -305,7 +305,7 @@ for step in range(n_steps):
 </table>
 </div>
 <p>Most of the improvement in this run occurs within the first few hundred updates. The loss approaches \(0.22\), well above zero. The dataset contains identical high–low pairs with opposite labels, so these two inputs cannot determine every label correctly, regardless of how long we train. The reported percentages are measured on the training rows; they do not measure performance on unseen days.</p>
-<h2 class="act" id="act-3">Act 3. The Learning Rate</h2>
+<h2 class="act" id="act-3">C. The Learning Rate</h2>
 <h3 id="s-3-1">3.1 Learning rate and step size</h3>
 <p>The gradient gives a direction and a magnitude. The learning rate scales the change. If \(\boldsymbol{q}\) contains all the parameters being trained, then</p>
 <div class="math">\[ \Delta\boldsymbol{q}=-\eta\nabla L, \qquad \|\Delta\boldsymbol{q}\|=\eta\|\nabla L\|. \]</div>
@@ -336,7 +336,7 @@ for step in range(n_steps):
 <p class="source">For the method and its motivation: Srivastava et al., <a href="https://www.jmlr.org/papers/v15/srivastava14a.html"><em>Dropout: A Simple Way to Prevent Neural Networks from Overfitting</em></a> (2014).</p>
 <p>In a Transformer’s <strong>attention</strong> mechanism, each position in a sequence assigns numerical weights to information from the available positions. In each calculation, the weights are nonnegative and add to one, and the output is a weighted sum. The model forms many such combinations, each with its own weights.</p>
 <p class="source">For the attention calculation: Vaswani et al., <a href="https://arxiv.org/abs/1706.03762"><em>Attention Is All You Need</em></a> (2017), Section 3.2.</p>
-<h2 class="act" id="act-4">Act 4. Practice</h2>
+<h2 class="act" id="act-4">D. Practice</h2>
 <h3 id="s-4-1">4.1 One gradient-descent update</h3>
 <p><strong>Short calculation.</strong> The current parameters are</p>
 <div class="math">\[ w=(1,2),\qquad b=-0.5. \]</div>
@@ -348,9 +348,192 @@ for step in range(n_steps):
 <h3 id="s-4-4">4.4 Correct classifications and further training</h3>
 <p><strong>Deeper understanding.</strong> Every training example lies strictly on the correct side of a sigmoid classifier’s decision boundary. Does this imply zero cross-entropy loss or a zero gradient? Explain whether multiplying all weights and the bias by a factor greater than \(1\) could further reduce the loss without changing any predicted classes.</p>
 <footer>
-<span>CS 301 · Meeting 6 · <a href="index.html">all meetings</a></span>
+<span>CS 301 · <a href="index.html">all readings</a></span>
 <span>Training with Gradient Descent</span>
 </footer>
 </main>
+<!-- CS301 contents -->
+<style>/* Keep all navigation outside the printed text. */
+#reader-rail, #reader-bar, #reader-dialog { display:none }
+@media screen {
+  :root { --rail-width:clamp(268px,23vw,320px); --rail-blue:#174f96 }
+  .reader-ui, .reader-ui * { box-sizing:border-box }
+  .reader-ui { color:#253953; font:14px/1.4 system-ui,sans-serif; text-align:left }
+  .reader-ui button, .reader-ui select {
+    font:inherit; color:inherit; background:white; border:1px solid #cdd9e7;
+    border-radius:6px; cursor:pointer; padding:8px; min-height:36px;
+  }
+  .reader-ui :focus-visible { outline:3px solid #3273bd; outline-offset:-3px }
+  .reader-ui button:hover, .reader-ui a:hover { background:#eef4fc; color:var(--rail-blue) }
+  .reader-ui .reader-head { display:flex; align-items:center; justify-content:space-between; gap:12px }
+  .reader-ui label { display:block; font-size:12px; font-weight:700; letter-spacing:.08em; color:var(--rail-blue) }
+  .reader-ui select { width:100%; margin:10px 0 20px; font-weight:500; text-overflow:ellipsis }
+  .reader-ui nav { display:flex; flex-direction:column; height:100%; padding:24px 16px 12px; background:#fafbfd }
+  .reader-ui .reader-list { overflow:auto; overscroll-behavior:contain; min-height:0; scrollbar-width:thin; padding:6px 0 }
+  .reader-ui .reader-row { display:flex; align-items:flex-start; margin-top:3px }
+  .reader-ui .reader-row button { flex:none; width:32px; background:transparent; border:0; font-size:18px; line-height:1 }
+  .reader-ui .reader-row button:hover { background:#e2ebf8 }
+  .reader-ui a { display:block; flex:1; color:#263c58; text-decoration:none; padding:8px 9px; border-left:3px solid transparent; font-weight:600; overflow-wrap:anywhere }
+  .reader-ui .reader-sub a { font-size:13px; color:#42536a; padding-left:22px; font-weight:400 }
+  .reader-ui a[aria-current] { background:#e5effc; color:#124d93; border-color:#1c5cab; font-weight:650 }
+  .reader-ui .reader-home { flex:none; border-top:1px solid #dce4ef; margin-top:8px; padding-top:12px; color:var(--rail-blue) }
+  #reader-rail { display:block; position:fixed; top:0; bottom:0; left:max(0px,calc((100vw - 1420px)/2)); width:var(--rail-width); border-right:1px solid #dde5ee }
+  body:has(#reader-rail) { padding-left:var(--rail-width) }
+  main.page :is(h1,h2,h3) { scroll-margin-top:20px }
+  @media (max-width:1140px) {
+    body:has(#reader-rail) { padding-left:0 }
+    #reader-rail { display:none }
+    #reader-bar { display:flex; position:sticky; top:0; z-index:50; background:white; border-bottom:1px solid #dce4ef; padding:6px 12px; gap:12px; align-items:center }
+    #reader-bar button { flex:none; color:var(--rail-blue); font-weight:600 }
+    #reader-bar span { white-space:nowrap; text-overflow:ellipsis; overflow:hidden }
+    #reader-dialog[open] { display:block; position:fixed; inset:0 auto 0 0; width:min(360px,92vw); max-width:none; height:100dvh; max-height:none; margin:0; padding:0; border:0 }
+    #reader-dialog::backdrop { background:rgb(12 29 49 / 36%) }
+    html:has(#reader-dialog[open]) { overflow:hidden }
+    main.page :is(h1,h2,h3) { scroll-margin-top:64px }
+  }
+  @media (min-width:1141px) { #reader-close { display:none } }
+}
+</style>
+<script type="application/json" id="reader-data">{"unit": "I", "current": "6.-Taught,-Not-Written.html", "readings": [["1.-The-Neuron-and-the-Gate.html", "The Neuron and the Gate"], ["2.-Putting-the-Line-Where-It-Belongs.html", "Threshold Units and Decision Boundaries"], ["3.-Confidence-Instead-of-Certainty.html", "Probabilities and the Sigmoid"], ["4.-The-Cost-of-Being-Wrong.html", "Likelihood and Cross-Entropy Loss"], ["5.-The-Neuron-Feels-Its-Way.html", "Parameter Search and the Gradient"], ["6.-Taught,-Not-Written.html", "Training with Gradient Descent"], ["7.-Deploying-the-Neuron.html", "Deploying the Neuron"], ["8.-More-Than-One-Neuron.html", "More Than One Neuron"]]}</script>
+<script>// The builder supplies the unit catalog. Keep the document usable without JS.
+(() => {
+  const {unit, current, readings} = JSON.parse(document.getElementById('reader-data').textContent);
+  const main = document.querySelector('main.page');
+  const rail = document.createElement('aside');
+  rail.id = 'reader-rail';
+  rail.className = 'reader-ui';
+  rail.innerHTML = `<nav aria-label="Reading navigation">
+    <div class="reader-head"><label for="reader-select">UNIT ${unit} READINGS</label>
+      <button id="reader-close" type="button">Close</button></div>
+    <select id="reader-select"></select>
+    <strong>On this page</strong><div class="reader-list"></div>
+    <a class="reader-home" href="#">↑ Back to top</a></nav>`;
+  const nav = rail.firstChild;
+  const list = nav.querySelector('.reader-list');
+  const select = nav.querySelector('select');
+  const nested = location.pathname.endsWith('/' + current.slice(0,-5) + '/' + current);
+  for (const [file, title] of readings) {
+    const url = nested ? '../' + file.slice(0,-5) + '/' + file : file;
+    select.add(new Option(title, url, file === current, file === current));
+  }
+  select.onchange = () => location.assign(select.value);
+  window.addEventListener('pageshow', () => {
+    select.selectedIndex = readings.findIndex(([file]) => file === current);
+  });
+
+  const bar = document.createElement('div');
+  bar.id = 'reader-bar';
+  bar.className = 'reader-ui';
+  bar.innerHTML = '<button type="button" aria-haspopup="dialog" aria-controls="reader-dialog">☰ Contents</button><span></span>';
+  const drawer = document.createElement('dialog');
+  drawer.id = 'reader-dialog';
+  drawer.className = 'reader-ui';
+  drawer.setAttribute('aria-label','Contents');
+  main.before(rail, bar, drawer);
+  const compact = matchMedia('(max-width:1140px)');
+  bar.firstChild.onclick = () => {
+    drawer.append(nav);
+    drawer.showModal();
+    reveal();
+  };
+  drawer.onclose = () => rail.append(nav);
+  drawer.onclick = e => { if (e.target === drawer) drawer.close(); };
+  nav.querySelector('#reader-close').onclick = () => drawer.close();
+  compact.onchange = () => { if (drawer.open) drawer.close(); };
+  nav.addEventListener('click', e => {
+    if (e.target.closest('a') && drawer.open) drawer.close();
+  });
+
+  const entries = [];
+  let group;
+  for (const h of main.querySelectorAll('h2, h3')) {
+    if (h.closest('figure,details,aside') || h.matches('h3') && (!group || h.querySelector('a[href^="#"]'))) continue;
+    const copy = h.cloneNode(true);
+    copy.querySelectorAll('.step,.open,[aria-hidden=true],a[href^="http"]').forEach(el => el.remove());
+    const label = copy.textContent.trim().replace(/\s+/g,' ');
+    if (!label) continue;
+    if (!h.id) {
+      let id = 'reading-section-' + (entries.length + 1);
+      while (document.getElementById(id)) id += '-x';
+      h.id = id;
+    }
+    const link = document.createElement('a');
+    link.href = '#' + encodeURIComponent(h.id);
+    link.textContent = label;
+    if (h.matches('h2')) {
+      const row = document.createElement('div');
+      row.className = 'reader-row';
+      row.append(link);
+      const sub = document.createElement('div');
+      sub.className = 'reader-sub';
+      sub.id = 'reader-sub-' + entries.length;
+      sub.hidden = true;
+      list.append(row, sub);
+      group = {row, sub, link};
+    } else {
+      if (!group.toggle) {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.setAttribute('aria-controls', group.sub.id);
+        button.setAttribute('aria-label', 'Subsections of ' + group.link.textContent);
+        const sub = group.sub;
+        group.toggle = open => {
+          sub.hidden = !open;
+          button.setAttribute('aria-expanded', String(open));
+          button.textContent = open ? '−' : '+';
+        };
+        const owner = group;
+        button.onclick = () => {
+          owner.toggle(sub.hidden);
+          markCurrent();
+        };
+        group.row.append(button);
+        owner.toggle(false);
+      }
+      group.sub.append(link);
+    }
+    entries.push({h, link, group});
+  }
+  let active, queued = false;
+  function markCurrent() {
+    list.querySelector('[aria-current]')?.removeAttribute('aria-current');
+    if (!active) return;
+    const link = active.group.sub.hidden ? active.group.link : active.link;
+    link.setAttribute('aria-current', 'location');
+  }
+  function reveal() {
+    if (!active || !list.clientHeight) return;
+    const link = active.group.sub.hidden ? active.group.link : active.link;
+    const r = link.getBoundingClientRect(), box = list.getBoundingClientRect();
+    if (r.top < box.top || r.bottom > box.bottom) list.scrollTop += r.top - box.top - box.height / 3;
+  }
+  function update() {
+    queued = false;
+    const cutoff = compact.matches ? 80 : 40;
+    // Short final sections cannot always reach the top of the viewport.
+    const bottom = scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
+    const target = bottom && entries.find(item => item.link.hash === location.hash &&
+      item.h.getBoundingClientRect().top >= 0);
+    const next = target || (bottom ? entries.at(-1) :
+      entries.findLast(item => item.h.getBoundingClientRect().top <= cutoff));
+    if (active === next) return;
+    if (next && active?.group !== next.group) next.group.toggle?.(true);
+    active = next;
+    markCurrent();
+    bar.lastChild.textContent = active?.link.textContent || main.querySelector('h1').textContent;
+    reveal();
+  }
+  function schedule() {
+    if (!queued) requestAnimationFrame(update);
+    queued = true;
+  }
+  bar.lastChild.textContent = main.querySelector('h1').textContent;
+  window.addEventListener('hashchange', schedule);
+  window.addEventListener('scroll', schedule, {passive:true});
+  new ResizeObserver(schedule).observe(main);
+  update();
+})();
+</script>
+<!-- /CS301 contents -->
 </body>
 </html>

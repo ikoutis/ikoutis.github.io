@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Meeting 5. Parameter Search and the Gradient — CS 301</title>
-<meta name="description" content="CS 301 Introduction to Data Science, NJIT. Course notes for meeting 5: Parameter Search and the Gradient.">
+<title>Parameter Search and the Gradient — CS 301</title>
+<meta name="description" content="CS 301 Introduction to Data Science, NJIT. Course notes on Parameter Search and the Gradient.">
 <meta name="cs301-meeting" content="5">
 <meta name="cs301-title" content="Parameter Search and the Gradient">
 <meta name="cs301-acts" content="Act 1 Random and Grid Search · Act 2 Solving for Target Scores · Act 3 The Loss Surface and Gradient">
@@ -160,16 +160,16 @@ table.tt th { background:#f0f4f8; }
 <main class="page" id="main">
 <header class="titleblock">
 <p class="kicker">NJIT · CS 301 · INTRODUCTION TO DATA SCIENCE · FALL 2026 · UNIT I <a class="pdf" href="5.-The-Neuron-Feels-Its-Way.pdf">PDF</a></p>
-<h1>Meeting 5. Parameter Search and the Gradient</h1>
-<p class="acts">Act 1 Random and Grid Search · Act 2 Solving for Target Scores · Act 3 The Loss Surface and Gradient</p>
+<h1>Parameter Search and the Gradient</h1>
+<p class="acts">A. Random and Grid Search · B. Solving for Target Scores · C. The Loss Surface and Gradient</p>
 </header>
 <aside class="note"><span class="lead">About these notes.</span> <p>These instructor-written notes are the course text for CS&nbsp;301 and are posted on Canvas after each meeting. They include examples and questions discussed in class. The exams cover these notes and your assignment notebook. See the syllabus for the schedule, grading, and other course information.</p>
 </aside>
-<p>The loss from meeting 4 lets us compare settings of a unit: a lower loss means its outputs fit the observed labels better under that measure. To find a better setting, we can try parameters at random, solve equations for chosen target scores, or use the slope of the loss to choose a direction. Each approach uses different information about the problem. The gradient collects the slopes with respect to every parameter, even when there are too many parameters to visualize together.</p>
+<p>The cross-entropy loss lets us compare settings of a unit: a lower loss means its outputs fit the observed labels better under that measure. To find a better setting, we can try parameters at random, solve equations for chosen target scores, or use the slope of the loss to choose a direction. Each approach uses different information about the problem. The gradient collects the slopes with respect to every parameter, even when there are too many parameters to visualize together.</p>
 <aside class="note"><span class="lead">Where the temperature went.</span> <p>A question from Review Quiz 4: why does \(T\) not appear in the loss formula — is it absorbed by the score? For \(T &gt; 0\), dividing the score by \(T\) is the same as dividing all three of the unit’s numbers by \(T\):</p>
 <div class="math">\[ \sigma\!\left(\frac{\mathbf{w}\cdot\mathbf{x} + b}{T}\right) \;=\; \sigma\!\left(\frac{\mathbf{w}}{T}\cdot\mathbf{x} + \frac{b}{T}\right). \]</div>
 <p>A unit with temperature \(T\) is the same function as a unit with temperature \(1\), weights \(\mathbf{w}/T\), and bias \(b/T\). Temperature therefore adds no new functions when the weights and bias are free to vary. It lets us adjust the confidence of a hand-drawn line while keeping its decision boundary fixed.</p>
-<p>We use \(T = 1\) throughout these notes, with the scale included in the weights and bias. The hand-drawn line high \(+\) low \(= 120\) at \(T = 10\) is the setting \(\mathbf{w} = (0.1, 0.1)\), \(b = -12\) at \(T = 1\). Its loss is \(0.245\) and it places 89.7 percent of the days correctly, the numbers meeting 4 quoted, because it is the same unit.</p>
+<p>We use \(T = 1\) throughout these notes, with the scale included in the weights and bias. The hand-drawn line high \(+\) low \(= 120\) at \(T = 10\) is the setting \(\mathbf{w} = (0.1, 0.1)\), \(b = -12\) at \(T = 1\). Its loss is \(0.245\) and it places 89.7 percent of the days correctly, just as in the original weather example.</p>
 </aside>
 <aside class="note"><span class="lead">Choosing weights for AND.</span> <p>Review Quiz 2 asked how students found their weights for AND. Seventy people answered, and more than one answer was allowed:</p>
 <div class="tables">
@@ -182,17 +182,17 @@ table.tt th { background:#f0f4f8; }
 </div>
 <p>Trying numbers suggests random search; reasoning from the table gives conditions on the parameters. Moving the line toward a misclassified corner uses information about where the current setting goes wrong.</p>
 </aside>
-<h2 class="act" id="act-1">Act 1. Random and Grid Search</h2>
+<h2 class="act" id="act-1">A. Random and Grid Search</h2>
 <h3 id="s-1-1">1.1 Parameters and loss</h3>
 <p>A unit’s weights and bias are its <strong>parameters</strong>. A two-input unit has three of them. For any setting of the parameters and a nonempty labeled dataset, we can compute the loss \(L\). On the AND table, scaling a setting whose scores are strictly on the correct side of zero drives the loss toward zero. On the weather data, the best loss measured with the four weather features is about \(0.21\).</p>
 <h3 id="s-1-2">1.2 Random search</h3>
-<p>Twenty-five people tried numbers until the table came out right. We can describe that approach as a procedure: pick \((w_1, w_2, \theta)\) at random inside a box, compute the loss, keep the setting if its loss is the best so far, and repeat. This is <strong>random search</strong>. Its only ingredient beyond meeting 4 is the box. We use \([-6, 6]\) for each of the three numbers, the range the meeting-2 interactive page used.</p>
+<p>Twenty-five people tried numbers until the table came out right. We can describe that approach as a procedure: pick \((w_1, w_2, \theta)\) at random inside a box, compute the loss, keep the setting if its loss is the best so far, and repeat. This is <strong>random search</strong>. Its only ingredient beyond the loss function is the box. We use \([-6, 6]\) for each of the three numbers, the range the decision boundary interactive page used.</p>
 <p>On the AND table, one run gives the following best-so-far losses. After 1 guess, \(1.20\). After 10, \(0.43\). After 100, \(0.27\). After 1,000, \(0.11\), and at that point the best setting reproduces the table on all four rows. After 10,000, \(0.10\).</p>
 <p>About 2 percent of this box consists of settings that reproduce AND, so a random guess has roughly one chance in fifty. Across fifty runs, the first guess that reproduces AND took about 52 trials on average, with a range from 1 to 197.</p>
 <p>The loss decides which guess to keep, including when both guesses classify the same number of rows correctly.</p>
 <h3 id="s-1-3">1.3 Grid search</h3>
 <p>The systematic version tries every combination of a fixed set of values per parameter: 25 values, \(-6, -5.5, \ldots, 6\), for each of the three numbers. This is <strong>grid search</strong>, and it costs \(25^3 = 15{,}625\) evaluations of the loss.</p>
-<p>The best setting on the grid is \(\mathbf{w} = (4, 4)\), \(\theta = 6\), with loss \(0.096\). This is setting B of the meeting-4 sheet with every parameter doubled, also shown in its scaling table at \(k = 4\).</p>
+<p>The best setting on the grid is \(\mathbf{w} = (4, 4)\), \(\theta = 6\), with loss \(0.096\). This is setting B of the cross-entropy sheet with every parameter doubled, also shown in its scaling table at \(k = 4\).</p>
 <h3 id="s-1-4">1.4 What each extra parameter costs</h3>
 <p>Grid search has a cost that can be computed before running it. For a rough time estimate, suppose we can evaluate 2,000 settings per second, about the rate measured for a two-input unit on the 6,865 weather days. Holding that rate fixed and trying 25 values per parameter gives:</p>
 <div class="tables">
@@ -227,7 +227,7 @@ table.tt th { background:#f0f4f8; }
 <p>Ten thousand random settings reach a loss of \(0.219\), against the hand-drawn line’s \(0.245\) and the best line’s \(0.217\), at the price of ten thousand passes over the data. After ten guesses the best setting is right on 54 percent of the days, which is close to a coin flip. The weights multiply temperatures in the tens of degrees, so choices of weights and bias in this box can give large scores with the wrong sign and a high loss. The range and scale of the parameters affect which settings random search is likely to try.</p>
 <h3 id="s-1-6">1.6 How search methods choose candidates</h3>
 <p>Random search keeps the best setting found, but each new guess comes from the same distribution regardless of the losses already observed. Grid search also follows a schedule fixed in advance. Neither uses the current setting’s errors to choose a direction of movement, as students did when they moved the line toward a misclassified corner.</p>
-<h2 class="act" id="act-2">Act 2. Solving for Target Scores</h2>
+<h2 class="act" id="act-2">B. Solving for Target Scores</h2>
 <h3 id="s-2-1">2.1 Reasoning from the table</h3>
 <p>Thirty-five people reasoned from the truth table before drawing anything. In various words, they wrote conditions like these:</p>
 <div class="tables">
@@ -247,7 +247,7 @@ table.tt th { background:#f0f4f8; }
 <section class="worked" id="ex-2-1">
 <h4 class="example"><span class="label">Example 2.1</span> Weights from target scores</h4>
 <p>Solve the first three equations, then check the fourth.</p>
-<p>The first equation gives \(\theta = 3\) directly. The second becomes \(w_2 - 3 = -1\), so \(w_2 = 2\). The third becomes \(w_1 - 3 = -1\), so \(w_1 = 2\). Now put these into the fourth: \(w_1 + w_2 - \theta = 2 + 2 - 3 = 1\), which is the target. All four equations hold. The setting is \((w_1, w_2, \theta) = (2, 2, 3)\), which is setting B of the meeting-4 sheet; its scores there were \(-3, -1, -1, 1\), and that is where these targets came from.</p>
+<p>The first equation gives \(\theta = 3\) directly. The second becomes \(w_2 - 3 = -1\), so \(w_2 = 2\). The third becomes \(w_1 - 3 = -1\), so \(w_1 = 2\). Now put these into the fourth: \(w_1 + w_2 - \theta = 2 + 2 - 3 = 1\), which is the target. All four equations hold. The setting is \((w_1, w_2, \theta) = (2, 2, 3)\), which is setting B of the cross-entropy sheet; its scores there were \(-3, -1, -1, 1\), and that is where these targets came from.</p>
 <p>Now change the last target to \(+3\) and leave the other three. The first three equations have not changed, so they give \((2, 2, 3)\) again. The fourth now reads \(2 + 2 - 3 = 3\), that is, \(1 = 3\), which is false. There is no setting that hits all four targets.</p>
 <p>Four equations in three unknowns can be inconsistent, as this example shows. To compare settings that miss the chosen scores, we need a measure of their deviations from those targets. Our cross-entropy loss answers a different question: how well the predicted probabilities fit the observed labels.</p>
 </section>
@@ -258,16 +258,16 @@ table.tt th { background:#f0f4f8; }
 <pre class="code">w = np.linalg.solve(A, t)</pre>
 <p>For a dense \(n\)-by-\(n\) system, elimination takes on the order of \(n^3\) arithmetic operations. It uses the equations’ structure instead of enumerating candidate settings. The numerical answer is subject to floating-point rounding; its accuracy also depends on the system.</p>
 <h3 id="s-2-4">2.4 Target scores and loss minimization</h3>
-<p><strong>Labels do not specify target scores.</strong> We chose \((-3, -1, -1, 1)\). A truth table gives labels, and a label says which side of zero the score should be on, not what number it should be. Meeting 4 showed that on a truth table the loss prefers scores as far from zero as possible, on the correct side, and “as far as possible” is not a target.</p>
+<p><strong>Labels do not specify target scores.</strong> We chose \((-3, -1, -1, 1)\). A truth table gives labels, and a label says which side of zero the score should be on, not what number it should be. We showed that on a truth table the loss prefers scores as far from zero as possible, on the correct side, and “as far as possible” is not a target.</p>
 <p><strong>Some weather days have identical inputs and opposite labels.</strong> The 6,865 days would give 6,865 score equations in three unknowns. A unit using only high and low gives the same score to days with the same measurements, even when their labels differ. It cannot assign those days target scores on opposite sides of zero. Minimizing loss lets us compare predictions despite these conflicting labels.</p>
 <p><strong>Minimizing cross-entropy gives nonlinear equations.</strong> The condition for a finite minimum sets the loss derivatives to zero. Those equations involve the sigmoid of the score and are nonlinear in the parameters, so linear elimination does not solve them.</p>
 <aside class="note"><span class="lead">If you have met least squares.</span> <p>Measuring closeness by the sum of squared differences between the scores and the targets does lead to a linear system, the normal equations. This fits raw scores to chosen targets. Squared error between <em>sigmoid probabilities</em> and labels is a different objective and does not give those same linear equations. For probabilities, squared error is bounded by \(1\) per row; cross-entropy grows without bound as the probability assigned to the observed label approaches zero. We use cross-entropy to give that stronger penalty to confident errors.</p>
 </aside>
-<h2 class="act" id="act-3">Act 3. The Loss Surface and Gradient</h2>
+<h2 class="act" id="act-3">C. The Loss Surface and Gradient</h2>
 <h3 id="s-3-1">3.1 The loss as a surface</h3>
 <p>A two-input unit has three parameters. Hold the threshold fixed and two remain, so the loss is a number for every point of the \((w_1, w_2)\) plane. A number over a plane is a surface, and it can be drawn.</p>
 <figure><img src="images/loss-surface-and.svg" alt="A three-dimensional surface of the loss over the (w1, w2) plane for AND with theta = 1.5 held: a curved sheet sloping down toward a bottom region, with a starting setting and the bottom marked, and contour lines drawn beneath it." width="510" height="367"></figure>
-<p>This is the loss on the AND table with \(\theta = 1.5\) held. It is a bowl. Its lowest point is \(\mathbf{w} = (1, 1)\), at loss \(0.406\) — setting A of the meeting-4 sheet, rounded there to \(0.41\). Meeting 2’s opening unit, \(\mathbf{w} = (1, 2)\), sits on the side of the bowl at \(0.463\).</p>
+<p>This is the loss on the AND table with \(\theta = 1.5\) held. It is a bowl. Its lowest point is \(\mathbf{w} = (1, 1)\), at loss \(0.406\) — setting A of the cross-entropy sheet, rounded there to \(0.41\). The initial threshold unit, \(\mathbf{w} = (1, 2)\), sits on the side of the bowl at \(0.463\).</p>
 <p>For AND, scaling all three parameters of setting A together drives the loss toward zero. The surface above has a lowest point at \(0.406\) because \(\theta\) is held at \(1.5\): with the threshold fixed, the weights can grow only so far before the rows \((0, 1)\) and \((1, 0)\) start to fire, and the loss rises again. This two-dimensional slice has a minimum. When all three parameters are free, the loss can approach zero but never reaches it at finite parameter values.</p>
 <h3 id="s-3-2">3.2 The same surface on the weather data</h3>
 <figure><img src="images/loss-surface-newark.svg" alt="The same kind of surface for the Newark data with the bias b = -12 held, over w1 per degree of high and w2 per degree of low: a steep-walled valley, its bottom marked and the hand-drawn line&#x27;s setting marked on its side." width="510" height="408"></figure>
@@ -281,7 +281,7 @@ table.tt th { background:#f0f4f8; }
 <p>is the <strong>gradient</strong> of \(L\) at that point. When it is nonzero, it points in the direction of steepest local increase, and \(-\nabla L\) points in the direction of steepest local decrease. A sufficiently small move in that downhill direction lowers the loss.</p>
 <p>The count of misclassified days behaves differently. It stays constant until a day crosses the decision boundary, so its derivative is zero wherever it exists. That slope cannot guide small improvements. The smooth loss supplies local slopes, although a slope at one setting does not tell us the loss at distant settings.</p>
 <h3 id="s-3-4">3.4 The slope of one row’s contribution</h3>
-<p>The loss is the mean of the contributions of the rows, so its slope is the mean of their slopes. Take one row and write \(\ell\) for its <strong>contribution to the loss</strong>, as a function of that row’s score \(s\). From meeting 4, with \(\hat y = \sigma(s)\) for the unit’s output on the row:</p>
+<p>The loss is the mean of the contributions of the rows, so its slope is the mean of their slopes. Take one row and write \(\ell\) for its <strong>contribution to the loss</strong>, as a function of that row’s score \(s\). With \(\hat y = \sigma(s)\) for the unit’s output on the row:</p>
 <div class="math">\[ \ell(s) \;=\; \begin{cases} -\ln \sigma(s) &amp; \text{if } y = 1, \\[2pt] -\ln\big(1 - \sigma(s)\big) &amp; \text{if } y = 0. \end{cases} \]</div>
 <p>To differentiate \(\ell\), first write \(\sigma(s) = (1 + e^{-s})^{-1}\) and differentiate:</p>
 <div class="math">\[ \sigma'(s) \;=\; \frac{e^{-s}}{(1 + e^{-s})^2} \;=\; \frac{1}{1 + e^{-s}} \cdot \frac{e^{-s}}{1 + e^{-s}} \;=\; \sigma(s)\,\big(1 - \sigma(s)\big), \]</div>
@@ -305,7 +305,7 @@ table.tt th { background:#f0f4f8; }
 <p>where multiplying by \(X^{\mathsf T}\) sums the error-weighted inputs for each feature. The factor \(1/n\) averages these contributions over the rows.</p>
 <p>Each row contributes its input vector \(\mathbf{x}_i\) multiplied by its error. For label \(1\), the error is negative, so that row’s contribution to the downhill direction points along \(+\mathbf{x}_i\), raising its score. For label \(0\), it points along \(-\mathbf{x}_i\), lowering its score. The full direction combines all rows; their contributions can reinforce or oppose one another. Large inputs can give a row substantial influence even when its error is small. Moving a sufficiently small distance against a nonzero gradient lowers the mean loss, without necessarily improving every row.</p>
 <section class="worked" id="ex-3-1">
-<h4 class="example"><span class="label">Example 3.1</span> At meeting 2’s opening unit</h4>
+<h4 class="example"><span class="label">Example 3.1</span> At the initial threshold unit</h4>
 <p>Compute the gradient at \(\mathbf{w} = (1, 2)\), \(\theta = 1.5\), the unit that places the corner \((0, 1)\) on the wrong side. Sigmoid values are rounded to two decimals.</p>
 <div class="tables">
 <table class="tt">
@@ -321,7 +321,7 @@ table.tt th { background:#f0f4f8; }
 <p>For \(\partial L/\partial w_2\), the rows with \(x_2 = 1\) are \((0,1)\) and \((1,1)\):</p>
 <div class="math">\[ \frac{\partial L}{\partial w_2} = \frac{0.62 - 0.18}{4} = 0.11 . \]</div>
 <p>For the bias, every row has \(x = 1\) in the bias position, so \(\partial L/\partial b\) is the mean of all four errors, \((0.18 + 0.62 + 0.38 - 0.18)/4 = 0.25\). Since \(\theta = -b\), the slope with respect to \(\theta\) is the negative of this: \(\partial L/\partial\theta = -0.25\).</p>
-<p>Downhill is \(-\nabla L\): decrease \(w_2\) (the largest slope among the weights), decrease \(w_1\) a little, and increase \(\theta\). On the unit square of meeting 2, decreasing \(w_2\) and raising \(\theta\) move the line away from the origin on the \(x_2\) side — toward the corner \((0,1)\), the one that was wrong. Moving the line toward the wrong corner resembles the adjustment eighteen students described at meeting 2. The gradient computes a specific direction using all four rows’ errors, and the same calculation works with more inputs.</p>
+<p>Downhill is \(-\nabla L\): decrease \(w_2\) (the largest slope among the weights), decrease \(w_1\) a little, and increase \(\theta\). On the unit square for binary inputs, decreasing \(w_2\) and raising \(\theta\) move the line away from the origin on the \(x_2\) side — toward the corner \((0,1)\), the one that was wrong. Moving the line toward the wrong corner resembles the adjustment eighteen students described for the AND gate. The gradient computes a specific direction using all four rows’ errors, and the same calculation works with more inputs.</p>
 </section>
 <section class="worked" id="ex-3-2">
 <h4 class="example"><span class="label">Example 3.2</span> The slope, two ways</h4>
@@ -348,7 +348,7 @@ table.tt th { background:#f0f4f8; }
 <h3 id="s-3-9">3.9 Comparing the methods</h3>
 <p>Grid search checks every setting on a chosen grid, at a cost that grows exponentially with the number of parameters. Random search samples a chosen box and keeps its best result; its chance of finding a useful setting depends on the fraction of the box those settings occupy. Linear elimination solves consistent equations for chosen target scores, but the equations for minimizing cross-entropy are nonlinear.</p>
 <p>The gradient gives a local direction from the errors at the current setting. Computing it does not require knowing where the minimum is or drawing the loss landscape. The interactive examples take steps using this direction; a complete search procedure also needs a choice of step size and a stopping condition.</p>
-<h2 class="act" id="act-4">Act 4. Practice</h2>
+<h2 class="act" id="act-4">D. Practice</h2>
 <h3 id="s-4-1">4.1 Search and derivative methods</h3>
 <p><strong>Matching.</strong> Match each method to its description.</p>
 <p>Methods: random search; grid search; finite differences; analytic gradient.</p>
@@ -368,9 +368,192 @@ table.tt th { background:#f0f4f8; }
 <h3 id="s-4-4">4.4 A zero full-batch derivative</h3>
 <p><strong>Short explanation.</strong> The full-batch derivative with respect to one weight is zero. Must every training example’s contribution to that derivative also be zero? Explain a situation in which the contributions are nonzero but their average is zero.</p>
 <footer>
-<span>CS 301 · Meeting 5 · <a href="index.html">all meetings</a></span>
+<span>CS 301 · <a href="index.html">all readings</a></span>
 <span>Parameter Search and the Gradient</span>
 </footer>
 </main>
+<!-- CS301 contents -->
+<style>/* Keep all navigation outside the printed text. */
+#reader-rail, #reader-bar, #reader-dialog { display:none }
+@media screen {
+  :root { --rail-width:clamp(268px,23vw,320px); --rail-blue:#174f96 }
+  .reader-ui, .reader-ui * { box-sizing:border-box }
+  .reader-ui { color:#253953; font:14px/1.4 system-ui,sans-serif; text-align:left }
+  .reader-ui button, .reader-ui select {
+    font:inherit; color:inherit; background:white; border:1px solid #cdd9e7;
+    border-radius:6px; cursor:pointer; padding:8px; min-height:36px;
+  }
+  .reader-ui :focus-visible { outline:3px solid #3273bd; outline-offset:-3px }
+  .reader-ui button:hover, .reader-ui a:hover { background:#eef4fc; color:var(--rail-blue) }
+  .reader-ui .reader-head { display:flex; align-items:center; justify-content:space-between; gap:12px }
+  .reader-ui label { display:block; font-size:12px; font-weight:700; letter-spacing:.08em; color:var(--rail-blue) }
+  .reader-ui select { width:100%; margin:10px 0 20px; font-weight:500; text-overflow:ellipsis }
+  .reader-ui nav { display:flex; flex-direction:column; height:100%; padding:24px 16px 12px; background:#fafbfd }
+  .reader-ui .reader-list { overflow:auto; overscroll-behavior:contain; min-height:0; scrollbar-width:thin; padding:6px 0 }
+  .reader-ui .reader-row { display:flex; align-items:flex-start; margin-top:3px }
+  .reader-ui .reader-row button { flex:none; width:32px; background:transparent; border:0; font-size:18px; line-height:1 }
+  .reader-ui .reader-row button:hover { background:#e2ebf8 }
+  .reader-ui a { display:block; flex:1; color:#263c58; text-decoration:none; padding:8px 9px; border-left:3px solid transparent; font-weight:600; overflow-wrap:anywhere }
+  .reader-ui .reader-sub a { font-size:13px; color:#42536a; padding-left:22px; font-weight:400 }
+  .reader-ui a[aria-current] { background:#e5effc; color:#124d93; border-color:#1c5cab; font-weight:650 }
+  .reader-ui .reader-home { flex:none; border-top:1px solid #dce4ef; margin-top:8px; padding-top:12px; color:var(--rail-blue) }
+  #reader-rail { display:block; position:fixed; top:0; bottom:0; left:max(0px,calc((100vw - 1420px)/2)); width:var(--rail-width); border-right:1px solid #dde5ee }
+  body:has(#reader-rail) { padding-left:var(--rail-width) }
+  main.page :is(h1,h2,h3) { scroll-margin-top:20px }
+  @media (max-width:1140px) {
+    body:has(#reader-rail) { padding-left:0 }
+    #reader-rail { display:none }
+    #reader-bar { display:flex; position:sticky; top:0; z-index:50; background:white; border-bottom:1px solid #dce4ef; padding:6px 12px; gap:12px; align-items:center }
+    #reader-bar button { flex:none; color:var(--rail-blue); font-weight:600 }
+    #reader-bar span { white-space:nowrap; text-overflow:ellipsis; overflow:hidden }
+    #reader-dialog[open] { display:block; position:fixed; inset:0 auto 0 0; width:min(360px,92vw); max-width:none; height:100dvh; max-height:none; margin:0; padding:0; border:0 }
+    #reader-dialog::backdrop { background:rgb(12 29 49 / 36%) }
+    html:has(#reader-dialog[open]) { overflow:hidden }
+    main.page :is(h1,h2,h3) { scroll-margin-top:64px }
+  }
+  @media (min-width:1141px) { #reader-close { display:none } }
+}
+</style>
+<script type="application/json" id="reader-data">{"unit": "I", "current": "5.-The-Neuron-Feels-Its-Way.html", "readings": [["1.-The-Neuron-and-the-Gate.html", "The Neuron and the Gate"], ["2.-Putting-the-Line-Where-It-Belongs.html", "Threshold Units and Decision Boundaries"], ["3.-Confidence-Instead-of-Certainty.html", "Probabilities and the Sigmoid"], ["4.-The-Cost-of-Being-Wrong.html", "Likelihood and Cross-Entropy Loss"], ["5.-The-Neuron-Feels-Its-Way.html", "Parameter Search and the Gradient"], ["6.-Taught,-Not-Written.html", "Training with Gradient Descent"], ["7.-Deploying-the-Neuron.html", "Deploying the Neuron"], ["8.-More-Than-One-Neuron.html", "More Than One Neuron"]]}</script>
+<script>// The builder supplies the unit catalog. Keep the document usable without JS.
+(() => {
+  const {unit, current, readings} = JSON.parse(document.getElementById('reader-data').textContent);
+  const main = document.querySelector('main.page');
+  const rail = document.createElement('aside');
+  rail.id = 'reader-rail';
+  rail.className = 'reader-ui';
+  rail.innerHTML = `<nav aria-label="Reading navigation">
+    <div class="reader-head"><label for="reader-select">UNIT ${unit} READINGS</label>
+      <button id="reader-close" type="button">Close</button></div>
+    <select id="reader-select"></select>
+    <strong>On this page</strong><div class="reader-list"></div>
+    <a class="reader-home" href="#">↑ Back to top</a></nav>`;
+  const nav = rail.firstChild;
+  const list = nav.querySelector('.reader-list');
+  const select = nav.querySelector('select');
+  const nested = location.pathname.endsWith('/' + current.slice(0,-5) + '/' + current);
+  for (const [file, title] of readings) {
+    const url = nested ? '../' + file.slice(0,-5) + '/' + file : file;
+    select.add(new Option(title, url, file === current, file === current));
+  }
+  select.onchange = () => location.assign(select.value);
+  window.addEventListener('pageshow', () => {
+    select.selectedIndex = readings.findIndex(([file]) => file === current);
+  });
+
+  const bar = document.createElement('div');
+  bar.id = 'reader-bar';
+  bar.className = 'reader-ui';
+  bar.innerHTML = '<button type="button" aria-haspopup="dialog" aria-controls="reader-dialog">☰ Contents</button><span></span>';
+  const drawer = document.createElement('dialog');
+  drawer.id = 'reader-dialog';
+  drawer.className = 'reader-ui';
+  drawer.setAttribute('aria-label','Contents');
+  main.before(rail, bar, drawer);
+  const compact = matchMedia('(max-width:1140px)');
+  bar.firstChild.onclick = () => {
+    drawer.append(nav);
+    drawer.showModal();
+    reveal();
+  };
+  drawer.onclose = () => rail.append(nav);
+  drawer.onclick = e => { if (e.target === drawer) drawer.close(); };
+  nav.querySelector('#reader-close').onclick = () => drawer.close();
+  compact.onchange = () => { if (drawer.open) drawer.close(); };
+  nav.addEventListener('click', e => {
+    if (e.target.closest('a') && drawer.open) drawer.close();
+  });
+
+  const entries = [];
+  let group;
+  for (const h of main.querySelectorAll('h2, h3')) {
+    if (h.closest('figure,details,aside') || h.matches('h3') && (!group || h.querySelector('a[href^="#"]'))) continue;
+    const copy = h.cloneNode(true);
+    copy.querySelectorAll('.step,.open,[aria-hidden=true],a[href^="http"]').forEach(el => el.remove());
+    const label = copy.textContent.trim().replace(/\s+/g,' ');
+    if (!label) continue;
+    if (!h.id) {
+      let id = 'reading-section-' + (entries.length + 1);
+      while (document.getElementById(id)) id += '-x';
+      h.id = id;
+    }
+    const link = document.createElement('a');
+    link.href = '#' + encodeURIComponent(h.id);
+    link.textContent = label;
+    if (h.matches('h2')) {
+      const row = document.createElement('div');
+      row.className = 'reader-row';
+      row.append(link);
+      const sub = document.createElement('div');
+      sub.className = 'reader-sub';
+      sub.id = 'reader-sub-' + entries.length;
+      sub.hidden = true;
+      list.append(row, sub);
+      group = {row, sub, link};
+    } else {
+      if (!group.toggle) {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.setAttribute('aria-controls', group.sub.id);
+        button.setAttribute('aria-label', 'Subsections of ' + group.link.textContent);
+        const sub = group.sub;
+        group.toggle = open => {
+          sub.hidden = !open;
+          button.setAttribute('aria-expanded', String(open));
+          button.textContent = open ? '−' : '+';
+        };
+        const owner = group;
+        button.onclick = () => {
+          owner.toggle(sub.hidden);
+          markCurrent();
+        };
+        group.row.append(button);
+        owner.toggle(false);
+      }
+      group.sub.append(link);
+    }
+    entries.push({h, link, group});
+  }
+  let active, queued = false;
+  function markCurrent() {
+    list.querySelector('[aria-current]')?.removeAttribute('aria-current');
+    if (!active) return;
+    const link = active.group.sub.hidden ? active.group.link : active.link;
+    link.setAttribute('aria-current', 'location');
+  }
+  function reveal() {
+    if (!active || !list.clientHeight) return;
+    const link = active.group.sub.hidden ? active.group.link : active.link;
+    const r = link.getBoundingClientRect(), box = list.getBoundingClientRect();
+    if (r.top < box.top || r.bottom > box.bottom) list.scrollTop += r.top - box.top - box.height / 3;
+  }
+  function update() {
+    queued = false;
+    const cutoff = compact.matches ? 80 : 40;
+    // Short final sections cannot always reach the top of the viewport.
+    const bottom = scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
+    const target = bottom && entries.find(item => item.link.hash === location.hash &&
+      item.h.getBoundingClientRect().top >= 0);
+    const next = target || (bottom ? entries.at(-1) :
+      entries.findLast(item => item.h.getBoundingClientRect().top <= cutoff));
+    if (active === next) return;
+    if (next && active?.group !== next.group) next.group.toggle?.(true);
+    active = next;
+    markCurrent();
+    bar.lastChild.textContent = active?.link.textContent || main.querySelector('h1').textContent;
+    reveal();
+  }
+  function schedule() {
+    if (!queued) requestAnimationFrame(update);
+    queued = true;
+  }
+  bar.lastChild.textContent = main.querySelector('h1').textContent;
+  window.addEventListener('hashchange', schedule);
+  window.addEventListener('scroll', schedule, {passive:true});
+  new ResizeObserver(schedule).observe(main);
+  update();
+})();
+</script>
+<!-- /CS301 contents -->
 </body>
 </html>

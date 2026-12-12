@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Meeting 4. Likelihood and Cross-Entropy Loss — CS 301</title>
-<meta name="description" content="CS 301 Introduction to Data Science, NJIT. Course notes for meeting 4: Likelihood and Cross-Entropy Loss.">
+<title>Likelihood and Cross-Entropy Loss — CS 301</title>
+<meta name="description" content="CS 301 Introduction to Data Science, NJIT. Course notes on Likelihood and Cross-Entropy Loss.">
 <meta name="cs301-meeting" content="4">
 <meta name="cs301-title" content="Likelihood and Cross-Entropy Loss">
 <meta name="cs301-acts" content="Act 1 Likelihood · Act 2 The Cross-Entropy Loss">
@@ -160,14 +160,14 @@ table.tt th { background:#f0f4f8; }
 <main class="page" id="main">
 <header class="titleblock">
 <p class="kicker">NJIT · CS 301 · INTRODUCTION TO DATA SCIENCE · FALL 2026 · UNIT I <a class="pdf" href="4.-The-Cost-of-Being-Wrong.pdf">PDF</a></p>
-<h1>Meeting 4. Likelihood and Cross-Entropy Loss</h1>
-<p class="acts">Act 1 Likelihood · Act 2 The Cross-Entropy Loss</p>
+<h1>Likelihood and Cross-Entropy Loss</h1>
+<p class="acts">A. Likelihood · B. The Cross-Entropy Loss</p>
 </header>
 <aside class="note"><span class="lead">About these notes.</span> <p>These instructor-written notes are the course text for CS&nbsp;301 and are posted on Canvas after each meeting. They include examples and questions discussed in class. The exams cover these notes and your assignment notebook. See the syllabus for the schedule, grading, and other course information.</p>
 </aside>
-<p>Meeting 2 asked whether a procedure could find the weights we had chosen by hand. Meeting 3 gave us a weather classifier that gets 707 of 6,865 days wrong. How should we compare it with another setting?</p>
+<p>We asked whether a procedure could find the weights we had chosen by hand. We then built a weather classifier that gets 707 of 6,865 days wrong. How should we compare it with another setting?</p>
 <p>We need a single number that measures how well a setting predicts the labels, taking its confidence into account. We develop that measure through examples we can calculate by hand, then compare computed fits on the weather data.</p>
-<aside class="note"><span class="lead">The names so far.</span> <p>Everything in this meeting is built from the unit as meetings 2 and 3 left it. The meeting opened by going over the review-quiz answers, and these were the names that needed repeating.</p>
+<aside class="note"><span class="lead">The names so far.</span> <p>We will need five terms to describe the sigmoid unit.</p>
 <ul>
 <li>the <strong>score</strong> \(s = \mathbf{w}\cdot\mathbf{x} + b\): one number per input. The unit multiplies each input by its weight, adds the results, and adds \(b\);</li>
 <li>the <strong>bias</strong> \(b = -\theta\), so that “fires when the sum reaches \(\theta\)” becomes “fires when \(s \geq 0\)”. Two names for one number: the threshold says how large the weighted sum must be, and the bias is that number with its sign reversed. Increasing \(b\) raises the score for every input; decreasing it lowers every score;</li>
@@ -176,21 +176,21 @@ table.tt th { background:#f0f4f8; }
 <li>the <strong>label</strong> \(y\), which is 0 or 1 and nothing else.</li>
 </ul>
 </aside>
-<aside class="note"><span class="lead">Vectors, once more.</span> <p>Several quiz answers said that meeting 2’s notation was the least clear part so far, so it was repeated in class. Here is the notation we need for this meeting.</p>
-<p>The inputs \(x_1, x_2, \dots\) are numbers, one per input. Written side by side they form a <strong>row vector</strong> \(\mathbf{x}\). The weights \(w_1, w_2, \dots\) form a row vector \(\mathbf{w}\) in the same way. A vector can just as well be written as a column, and the <strong>transpose</strong>, written \(\mathbf{x}^{\mathsf T}\), is the operation that turns a row into a column or a column into a row. The same operation applies to a matrix: each row of \(A\) becomes a column of \(A^{\mathsf T}\), and each column becomes a row. As stated in meeting 2, the transpose of a product is the product of the transposes in the reverse order, \((AB)^{\mathsf T} = B^{\mathsf T} A^{\mathsf T}\).</p>
+<aside class="note"><span class="lead">Vectors, once more.</span> <p>Here is the notation we will use.</p>
+<p>The inputs \(x_1, x_2, \dots\) are numbers, one per input. Written side by side they form a <strong>row vector</strong> \(\mathbf{x}\). The weights \(w_1, w_2, \dots\) form a row vector \(\mathbf{w}\) in the same way. A vector can just as well be written as a column, and the <strong>transpose</strong>, written \(\mathbf{x}^{\mathsf T}\), is the operation that turns a row into a column or a column into a row. The same operation applies to a matrix: each row of \(A\) becomes a column of \(A^{\mathsf T}\), and each column becomes a row. The transpose of a product is the product of the transposes in the reverse order, \((AB)^{\mathsf T} = B^{\mathsf T} A^{\mathsf T}\).</p>
 <p>The weighted sum is a simple case of matrix multiplication: a row times a column. Multiply corresponding entries and add the products:</p>
 <div class="math">\[ \mathbf{x}\,\mathbf{w}^{\mathsf T} = x_1 w_1 + x_2 w_2 + \dots = \mathbf{w} \cdot \mathbf{x} . \]</div>
-<p>We then add the bias to get the score. Meeting 2’s notes wrote the two vectors as columns, so the same sum appeared there as \(\mathbf{w}^{\mathsf T}\mathbf{x}\); in class it was written with rows, as above. Either way it is one number. The general rule, for matrices with many rows and columns, is the same rule applied row by row and column by column.</p>
+<p>We then add the bias to get the score. In the threshold model we wrote the two vectors as columns, so the same sum appeared there as \(\mathbf{w}^{\mathsf T}\mathbf{x}\); in class it was written with rows, as above. Either way it is one number. The general rule, for matrices with many rows and columns, is the same rule applied row by row and column by column.</p>
 </aside>
-<h2 class="act" id="act-1">Act 1. Likelihood</h2>
+<h2 class="act" id="act-1">A. Likelihood</h2>
 <h3 id="s-1-1">1.1 Why counting errors is not enough</h3>
 <p>We need to distinguish two quantities. The unit computes a score for each input: \(s = \mathbf{w} \cdot \mathbf{x} + b\). We also need a score <em>for the unit</em>, computed from the data to measure how well its predictions fit the labels. The first is one number per day; the second is one number per setting of \(\mathbf{w}\) and \(b\).</p>
-<p>The obvious score is the one meeting 3 used: count the days the line puts on the wrong side, and prefer the line with fewer. For the hand line high \(+\) low \(= 120\) that count is 707 of 6,865, and it does not depend on the temperature, because dividing every score by \(T\) moves no day across the line. The count has two defects, and both matter.</p>
+<p>The obvious score is accuracy: count the days the line puts on the wrong side, and prefer the line with fewer. For the hand line high \(+\) low \(= 120\) that count is 707 of 6,865, and it does not depend on the temperature, because dividing every score by \(T\) moves no day across the line. The count has two defects, and both matter.</p>
 <p><strong>It ignores the predicted probability.</strong> Suppose two models assign probabilities \(0.51\) and \(0.93\) to the warm half for November 6, 2024. Both misclassify this cold-half day at a \(0.5\) cutoff. Their probabilities for the observed label are \(0.49\) and \(0.07\), respectively. A measure based on these probabilities can distinguish the two predictions.</p>
 <p><strong>It is locally constant.</strong> Shift a line a little and, almost always, no day crosses to the other side — the days sit at scattered points, and a small move of the boundary steps over none of them. The count is therefore the same number for a whole neighbourhood of lines, and a score that cannot tell nearby candidates apart cannot guide a choice between them.</p>
 <p>What is wanted instead is a score that reads the unit’s probabilities rather than only its verdicts, and can respond smoothly to small changes in the settings even when no predicted label changes.</p>
 <h3 id="s-1-2">1.2 What it means to explain the data</h3>
-<p>Meeting 3 read the unit’s output as its confidence that the label is 1. Another useful picture is to <em>imagine</em> a neuron that fires randomly with that probability. Our code still computes a probability; it does not actually make a random firing decision.</p>
+<p>We read the unit’s output as its confidence that the label is 1. Another useful picture is to <em>imagine</em> a neuron that fires randomly with that probability. Our code still computes a probability; it does not actually make a random firing decision.</p>
 <p>Take one row, with input \(\mathbf{x}_i\), label \(y_i\), and score \(s_i\). For now take \(T=1\), so the output is \(\sigma(s_i)\). Whenever an example specifies another temperature, use \(\sigma(s_i/T)\) in its place.</p>
 <ul>
 <li>If \(y_i = 1\), the neuron <em>should</em> fire. The probability the model assigns to that label is \(\sigma(s_i)\).</li>
@@ -206,7 +206,7 @@ table.tt th { background:#f0f4f8; }
 <tr><td style="text-align:left">May 9, 2020</td><td class="rule" style="text-align:center">50</td><td style="text-align:center">34</td><td class="rule" style="text-align:center">warm half</td><td class="rule" style="text-align:center">0.027</td></tr>
 </table>
 </div>
-<p>A setting explains the data well when \(p_i\) is high on row after row. This setting explains the July day very well and the other two badly — which is the arithmetic form of what meeting 3 said about them.</p>
+<p>A setting explains the data well when \(p_i\) is high on row after row. This setting explains the July day very well and the other two badly.</p>
 <h3 id="s-1-3">1.3 One expression, both cases</h3>
 <p>The definition of \(p_i\) just given is a definition <em>by cases</em>: \(\sigma(s_i)\) in one circumstance, \(1 - \sigma(s_i)\) in the other. That is clear, and computers can handle it too. Writing the two cases as one expression is convenient for algebra and for calculations on arrays of rows.</p>
 <p>Because \(y\) is binary, it can select between the two expressions. For any two numbers \(A\) and \(B\), consider</p>
@@ -229,7 +229,7 @@ table.tt th { background:#f0f4f8; }
 <p>Read it as the probability the model assigns to what happened, with the inputs held fixed. Higher is better, and it gives us one number for a whole setting.</p>
 <p>Two consequences follow from its being a <em>product</em>, and they are the reason it behaves as a score should.</p>
 <p><strong>Small probabilities reduce the product.</strong> Assigning probability \(0.07\) to one observed label multiplies the likelihood by \(0.07\).</p>
-<p><strong>A zero probability makes the product zero.</strong> A row with \(p_i = 0\) sends the product to exactly \(0\). A threshold unit using our hand-drawn line answers only 0 or 1. If we interpret those answers as probabilities, it assigns each of its 707 misclassified days a probability of \(0\). Its likelihood on that data is exactly zero, and would remain zero if it were right about every other day in the record. This is what meeting 3 meant by saying that the sigmoid unit, wrong about the same November day, at least “gave 7% to what happened.”</p>
+<p><strong>A zero probability makes the product zero.</strong> A row with \(p_i = 0\) sends the product to exactly \(0\). A threshold unit using our hand-drawn line answers only 0 or 1. If we interpret those answers as probabilities, it assigns each of its 707 misclassified days a probability of \(0\). Its likelihood on that data is exactly zero, and would remain zero if it were right about every other day in the record. This explains why the sigmoid unit, wrong about the same November day, at least “gave 7% to what happened.”</p>
 <section class="worked" id="ex-1-2">
 <h4 class="example"><span class="label">Example 1.2</span> Likelihood by hand</h4>
 <p>The unit with \(w = (1, 1)\), \(\theta = 1.5\) and \(T = 1\), asked for AND. This is the first task of the meeting’s sheet.</p>
@@ -263,7 +263,7 @@ table.tt th { background:#f0f4f8; }
 <p>The likelihood has one practical defect, and it is severe. On the weather data it is a product of 6,865 numbers, each smaller than 1. For the hand-drawn line at \(T = 10\) its value is about \(10^{-730}\).</p>
 <p>A double-precision floating-point number — the kind Python uses — has a smallest positive value of about \(5\times10^{-324}\) (including subnormal values). The likelihood of this perfectly ordinary setting is a real number that the machine silently rounds to zero. Two different settings, one much better than the other, would both be reported as zero, and the score would be useless exactly where it was needed.</p>
 <p>Computing the log-likelihood avoids forming this very small product.</p>
-<h2 class="act" id="act-2">Act 2. The Cross-Entropy Loss</h2>
+<h2 class="act" id="act-2">B. The Cross-Entropy Loss</h2>
 <h3 id="s-2-1">2.1 From a product to a sum</h3>
 <p>The logarithm turns products into sums: \(\log(ab) = \log a + \log b\), and so</p>
 <div class="math">\[ \log \prod_{i=1}^{n} p_i \;=\; \sum_{i=1}^{n} \log p_i . \]</div>
@@ -328,7 +328,7 @@ table.tt th { background:#f0f4f8; }
 </div>
 <p>The fitted losses near \(0.21\) are results for these sigmoid units, not a proven lower bound for every model. Conflicting (high, low) pairs establish a positive lower bound when those are the only features. They do not establish the same bound when humidity and pressure are also available, since those measurements may distinguish days with the same temperatures.</p>
 <h3 id="s-2-6">2.6 Temperature, seen by the loss</h3>
-<p>The loss also settles a question meeting 3 left open. There, the value \(T = 10\) was set by hand, with no reason given. We can now compare temperatures using their losses. Keeping the hand-drawn line fixed and changing only \(T\):</p>
+<p>The loss also settles a question about temperature. In the weather example, the value \(T = 10\) was set by hand, with no reason given. We can now compare temperatures using their losses. Keeping the hand-drawn line fixed and changing only \(T\):</p>
 <figure><img src="images/loss-temperature.svg" alt="Cross-entropy loss against temperature T from 0 to 40 for the hand-drawn line: high near T = 0, falling to a minimum of 0.24 near T = 9, then rising slowly to 0.43 at T = 40. Dashed lines mark the loss of saying one half everywhere, 0.693, and of the best line on all four measurements, 0.21." width="464" height="255"></figure>
 <p>There is a minimum, near \(T = 9\). Sharpening the unit below that value makes it worse, and blurring it above that value makes it worse.</p>
 <p>The reason is the competition absent from the AND example in §1.5. Lowering \(T\) makes outputs more extreme wherever the score is nonzero. This lowers the cost of correctly classified days and raises the cost of misclassified days. A day exactly on the boundary stays at probability \(\tfrac12\) and its cost is unchanged. The total falls while the first effect dominates and rises once the second does, The minimum occurs at the temperature that balances these effects. On our correctly separated AND table there is no second effect, so decreasing \(T\) keeps lowering the loss.</p>
@@ -378,7 +378,7 @@ loss = np.mean(row_loss)</pre>
 <p>A setting can now be evaluated by one loss: the average negative log-probability it assigns to the observed labels. This uses its confidence as well as its decisions, and responds smoothly to small parameter changes even when the number of classification errors stays fixed.</p>
 <p>For our AND example, all inputs lie strictly on the correct side of the line, so increasing confidence drives the loss toward zero. For weather models using only high and low, identical inputs with different labels prevent zero loss. The fitted losses near \(0.21\) are useful comparisons, but are not a proven limit for every model or feature set.</p>
 <p>We now have a way to compare candidate settings. The question of how a procedure should choose the next setting remains open.</p>
-<h2 class="act" id="act-3">Act 3. Practice</h2>
+<h2 class="act" id="act-3">C. Practice</h2>
 <h3 id="s-3-1">3.1 Probability of the observed label</h3>
 <p><strong>Short calculation.</strong> A neuron outputs \(q=0.8\), where \(q\) is the probability of class \(1\). The observed label is \(0\). What probability did the model assign to the observed label, and what is its cross-entropy loss? You may use \(\ln 5\approx1.61\).</p>
 <h3 id="s-3-2">3.2 Accuracy and cross-entropy</h3>
@@ -394,9 +394,192 @@ loss = np.mean(row_loss)</pre>
 <h3 id="s-3-4">3.4 Identical inputs with different labels</h3>
 <p><strong>Application and explanation.</strong> Fourteen training examples have exactly the same input vector: twelve have label \(1\), and two have label \(0\). A deterministic model must assign them the same probability \(q\). Which choice minimizes their average cross-entropy: \(q=1/2\), \(q=12/14\), or \(q=1\)? Explain why perfect classification of these examples is impossible using the available inputs.</p>
 <footer>
-<span>CS 301 · Meeting 4 · <a href="index.html">all meetings</a></span>
+<span>CS 301 · <a href="index.html">all readings</a></span>
 <span>Likelihood and Cross-Entropy Loss</span>
 </footer>
 </main>
+<!-- CS301 contents -->
+<style>/* Keep all navigation outside the printed text. */
+#reader-rail, #reader-bar, #reader-dialog { display:none }
+@media screen {
+  :root { --rail-width:clamp(268px,23vw,320px); --rail-blue:#174f96 }
+  .reader-ui, .reader-ui * { box-sizing:border-box }
+  .reader-ui { color:#253953; font:14px/1.4 system-ui,sans-serif; text-align:left }
+  .reader-ui button, .reader-ui select {
+    font:inherit; color:inherit; background:white; border:1px solid #cdd9e7;
+    border-radius:6px; cursor:pointer; padding:8px; min-height:36px;
+  }
+  .reader-ui :focus-visible { outline:3px solid #3273bd; outline-offset:-3px }
+  .reader-ui button:hover, .reader-ui a:hover { background:#eef4fc; color:var(--rail-blue) }
+  .reader-ui .reader-head { display:flex; align-items:center; justify-content:space-between; gap:12px }
+  .reader-ui label { display:block; font-size:12px; font-weight:700; letter-spacing:.08em; color:var(--rail-blue) }
+  .reader-ui select { width:100%; margin:10px 0 20px; font-weight:500; text-overflow:ellipsis }
+  .reader-ui nav { display:flex; flex-direction:column; height:100%; padding:24px 16px 12px; background:#fafbfd }
+  .reader-ui .reader-list { overflow:auto; overscroll-behavior:contain; min-height:0; scrollbar-width:thin; padding:6px 0 }
+  .reader-ui .reader-row { display:flex; align-items:flex-start; margin-top:3px }
+  .reader-ui .reader-row button { flex:none; width:32px; background:transparent; border:0; font-size:18px; line-height:1 }
+  .reader-ui .reader-row button:hover { background:#e2ebf8 }
+  .reader-ui a { display:block; flex:1; color:#263c58; text-decoration:none; padding:8px 9px; border-left:3px solid transparent; font-weight:600; overflow-wrap:anywhere }
+  .reader-ui .reader-sub a { font-size:13px; color:#42536a; padding-left:22px; font-weight:400 }
+  .reader-ui a[aria-current] { background:#e5effc; color:#124d93; border-color:#1c5cab; font-weight:650 }
+  .reader-ui .reader-home { flex:none; border-top:1px solid #dce4ef; margin-top:8px; padding-top:12px; color:var(--rail-blue) }
+  #reader-rail { display:block; position:fixed; top:0; bottom:0; left:max(0px,calc((100vw - 1420px)/2)); width:var(--rail-width); border-right:1px solid #dde5ee }
+  body:has(#reader-rail) { padding-left:var(--rail-width) }
+  main.page :is(h1,h2,h3) { scroll-margin-top:20px }
+  @media (max-width:1140px) {
+    body:has(#reader-rail) { padding-left:0 }
+    #reader-rail { display:none }
+    #reader-bar { display:flex; position:sticky; top:0; z-index:50; background:white; border-bottom:1px solid #dce4ef; padding:6px 12px; gap:12px; align-items:center }
+    #reader-bar button { flex:none; color:var(--rail-blue); font-weight:600 }
+    #reader-bar span { white-space:nowrap; text-overflow:ellipsis; overflow:hidden }
+    #reader-dialog[open] { display:block; position:fixed; inset:0 auto 0 0; width:min(360px,92vw); max-width:none; height:100dvh; max-height:none; margin:0; padding:0; border:0 }
+    #reader-dialog::backdrop { background:rgb(12 29 49 / 36%) }
+    html:has(#reader-dialog[open]) { overflow:hidden }
+    main.page :is(h1,h2,h3) { scroll-margin-top:64px }
+  }
+  @media (min-width:1141px) { #reader-close { display:none } }
+}
+</style>
+<script type="application/json" id="reader-data">{"unit": "I", "current": "4.-The-Cost-of-Being-Wrong.html", "readings": [["1.-The-Neuron-and-the-Gate.html", "The Neuron and the Gate"], ["2.-Putting-the-Line-Where-It-Belongs.html", "Threshold Units and Decision Boundaries"], ["3.-Confidence-Instead-of-Certainty.html", "Probabilities and the Sigmoid"], ["4.-The-Cost-of-Being-Wrong.html", "Likelihood and Cross-Entropy Loss"], ["5.-The-Neuron-Feels-Its-Way.html", "Parameter Search and the Gradient"], ["6.-Taught,-Not-Written.html", "Training with Gradient Descent"], ["7.-Deploying-the-Neuron.html", "Deploying the Neuron"], ["8.-More-Than-One-Neuron.html", "More Than One Neuron"]]}</script>
+<script>// The builder supplies the unit catalog. Keep the document usable without JS.
+(() => {
+  const {unit, current, readings} = JSON.parse(document.getElementById('reader-data').textContent);
+  const main = document.querySelector('main.page');
+  const rail = document.createElement('aside');
+  rail.id = 'reader-rail';
+  rail.className = 'reader-ui';
+  rail.innerHTML = `<nav aria-label="Reading navigation">
+    <div class="reader-head"><label for="reader-select">UNIT ${unit} READINGS</label>
+      <button id="reader-close" type="button">Close</button></div>
+    <select id="reader-select"></select>
+    <strong>On this page</strong><div class="reader-list"></div>
+    <a class="reader-home" href="#">↑ Back to top</a></nav>`;
+  const nav = rail.firstChild;
+  const list = nav.querySelector('.reader-list');
+  const select = nav.querySelector('select');
+  const nested = location.pathname.endsWith('/' + current.slice(0,-5) + '/' + current);
+  for (const [file, title] of readings) {
+    const url = nested ? '../' + file.slice(0,-5) + '/' + file : file;
+    select.add(new Option(title, url, file === current, file === current));
+  }
+  select.onchange = () => location.assign(select.value);
+  window.addEventListener('pageshow', () => {
+    select.selectedIndex = readings.findIndex(([file]) => file === current);
+  });
+
+  const bar = document.createElement('div');
+  bar.id = 'reader-bar';
+  bar.className = 'reader-ui';
+  bar.innerHTML = '<button type="button" aria-haspopup="dialog" aria-controls="reader-dialog">☰ Contents</button><span></span>';
+  const drawer = document.createElement('dialog');
+  drawer.id = 'reader-dialog';
+  drawer.className = 'reader-ui';
+  drawer.setAttribute('aria-label','Contents');
+  main.before(rail, bar, drawer);
+  const compact = matchMedia('(max-width:1140px)');
+  bar.firstChild.onclick = () => {
+    drawer.append(nav);
+    drawer.showModal();
+    reveal();
+  };
+  drawer.onclose = () => rail.append(nav);
+  drawer.onclick = e => { if (e.target === drawer) drawer.close(); };
+  nav.querySelector('#reader-close').onclick = () => drawer.close();
+  compact.onchange = () => { if (drawer.open) drawer.close(); };
+  nav.addEventListener('click', e => {
+    if (e.target.closest('a') && drawer.open) drawer.close();
+  });
+
+  const entries = [];
+  let group;
+  for (const h of main.querySelectorAll('h2, h3')) {
+    if (h.closest('figure,details,aside') || h.matches('h3') && (!group || h.querySelector('a[href^="#"]'))) continue;
+    const copy = h.cloneNode(true);
+    copy.querySelectorAll('.step,.open,[aria-hidden=true],a[href^="http"]').forEach(el => el.remove());
+    const label = copy.textContent.trim().replace(/\s+/g,' ');
+    if (!label) continue;
+    if (!h.id) {
+      let id = 'reading-section-' + (entries.length + 1);
+      while (document.getElementById(id)) id += '-x';
+      h.id = id;
+    }
+    const link = document.createElement('a');
+    link.href = '#' + encodeURIComponent(h.id);
+    link.textContent = label;
+    if (h.matches('h2')) {
+      const row = document.createElement('div');
+      row.className = 'reader-row';
+      row.append(link);
+      const sub = document.createElement('div');
+      sub.className = 'reader-sub';
+      sub.id = 'reader-sub-' + entries.length;
+      sub.hidden = true;
+      list.append(row, sub);
+      group = {row, sub, link};
+    } else {
+      if (!group.toggle) {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.setAttribute('aria-controls', group.sub.id);
+        button.setAttribute('aria-label', 'Subsections of ' + group.link.textContent);
+        const sub = group.sub;
+        group.toggle = open => {
+          sub.hidden = !open;
+          button.setAttribute('aria-expanded', String(open));
+          button.textContent = open ? '−' : '+';
+        };
+        const owner = group;
+        button.onclick = () => {
+          owner.toggle(sub.hidden);
+          markCurrent();
+        };
+        group.row.append(button);
+        owner.toggle(false);
+      }
+      group.sub.append(link);
+    }
+    entries.push({h, link, group});
+  }
+  let active, queued = false;
+  function markCurrent() {
+    list.querySelector('[aria-current]')?.removeAttribute('aria-current');
+    if (!active) return;
+    const link = active.group.sub.hidden ? active.group.link : active.link;
+    link.setAttribute('aria-current', 'location');
+  }
+  function reveal() {
+    if (!active || !list.clientHeight) return;
+    const link = active.group.sub.hidden ? active.group.link : active.link;
+    const r = link.getBoundingClientRect(), box = list.getBoundingClientRect();
+    if (r.top < box.top || r.bottom > box.bottom) list.scrollTop += r.top - box.top - box.height / 3;
+  }
+  function update() {
+    queued = false;
+    const cutoff = compact.matches ? 80 : 40;
+    // Short final sections cannot always reach the top of the viewport.
+    const bottom = scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
+    const target = bottom && entries.find(item => item.link.hash === location.hash &&
+      item.h.getBoundingClientRect().top >= 0);
+    const next = target || (bottom ? entries.at(-1) :
+      entries.findLast(item => item.h.getBoundingClientRect().top <= cutoff));
+    if (active === next) return;
+    if (next && active?.group !== next.group) next.group.toggle?.(true);
+    active = next;
+    markCurrent();
+    bar.lastChild.textContent = active?.link.textContent || main.querySelector('h1').textContent;
+    reveal();
+  }
+  function schedule() {
+    if (!queued) requestAnimationFrame(update);
+    queued = true;
+  }
+  bar.lastChild.textContent = main.querySelector('h1').textContent;
+  window.addEventListener('hashchange', schedule);
+  window.addEventListener('scroll', schedule, {passive:true});
+  new ResizeObserver(schedule).observe(main);
+  update();
+})();
+</script>
+<!-- /CS301 contents -->
 </body>
 </html>

@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Meeting 8. More Than One Neuron — CS 301</title>
-<meta name="description" content="CS 301 Introduction to Data Science, NJIT. Course notes for meeting 8: More Than One Neuron.">
+<title>More Than One Neuron — CS 301</title>
+<meta name="description" content="CS 301 Introduction to Data Science, NJIT. Course notes on More Than One Neuron.">
 <meta name="cs301-meeting" content="8">
 <meta name="cs301-title" content="More Than One Neuron">
 <meta name="cs301-acts" content="Review Mini-Batches and Evaluation Act 1 Units Side by Side · Act 2 Units in Layers · Act 3 Units Trained Together">
@@ -160,11 +160,11 @@ table.tt th { background:#f0f4f8; }
 <main class="page" id="main">
 <header class="titleblock">
 <p class="kicker">NJIT · CS 301 · INTRODUCTION TO DATA SCIENCE · FALL 2026 · UNIT I <a class="pdf" href="8.-More-Than-One-Neuron.pdf">PDF</a></p>
-<h1>Meeting 8. More Than One Neuron</h1>
-<p class="acts">Review Mini-Batches and Evaluation Act 1 Units Side by Side · Act 2 Units in Layers · Act 3 Units Trained Together</p>
+<h1>More Than One Neuron</h1>
+<p class="acts">A. Review Mini-Batches and Evaluation · B. Units Side by Side · C. Units in Layers · D. Units Trained Together</p>
 </header>
-<p>In Meetings 2 to 7, we built, trained, and evaluated one unit. With two inputs, it answers a yes-or-no question using a straight decision boundary. We now combine several units in three ways. Side by side, they choose among more than two classes. In layers, they compute XOR, which no single unit computes. Training all units on a shared loss determines the intermediate functions that each unit computes.</p>
-<h2 class="act" id="act-0">Act 0. Review: mini-batches and evaluation</h2>
+<p>We built, trained, and evaluated one unit. With two inputs, it answers a yes-or-no question using a straight decision boundary. We now combine several units in three ways. Side by side, they choose among more than two classes. In layers, they compute XOR, which no single unit computes. Training all units on a shared loss determines the intermediate functions that each unit computes.</p>
+<h2 class="act" id="act-0">A. Review: mini-batches and evaluation</h2>
 <h3 id="s-0-1">0.1 Batches, updates and epochs</h3>
 <p>A <strong>batch</strong> is the set of rows used for one gradient computation and one update. A <strong>mini-batch</strong> is a batch smaller than the training set. An <strong>epoch</strong> is one pass over the training set, in which every row is used once. The number of updates in an epoch is the number of batches:</p>
 <div class="tables">
@@ -179,7 +179,7 @@ table.tt th { background:#f0f4f8; }
 <p>Each run processes all 4,316 training days. With batches of 32, the product of batch size and number of updates is \(32\times135= 4{,}320\), because the last batch has only 28 days. Each run uses every day once and performs about the same amount of arithmetic, divided into different numbers of updates. More updates let the unit adjust its parameters more often, and in these runs the loss after one epoch is lower when the batches are smaller.</p>
 <p>Smaller batches permit more parameter updates within each epoch.</p>
 <p>Smaller batches also produce noisier gradient estimates. With a fixed learning rate, the one-row run does not settle: over the last five of twenty epochs its loss moves between \(0.2219\) and \(0.2229\). With a learning rate that decreases during training, the five losses all round to \(0.2217\).</p>
-<p><strong>Momentum</strong> keeps part of the previous update and adds it to the current one. The unit then moves in a direction that several recent batches agree on, and single batches that disagree have less effect. Meeting 7’s notes give the update.</p>
+<p><strong>Momentum</strong> keeps part of the previous update and adds it to the current one. The unit then moves in a direction that several recent batches agree on, and single batches that disagree have less effect. The notes on deploying the neuron give the update.</p>
 <h3 id="s-0-2">0.2 Held-out days</h3>
 <p>We need to estimate how well a model trained on past records will perform on new days. Some weather models use physical equations for the motion of air and water; others learn from past observations, as our unit does. To evaluate our unit, we reserve some later records and exclude them from training:</p>
 <div class="tables">
@@ -195,7 +195,7 @@ table.tt th { background:#f0f4f8; }
 <p>Suppose only 20 training days are available. The training loss falls toward zero: the unit comes to classify all 20 days correctly and then grows more confident with every step. On the validation days the loss falls to about \(0.206\) near step 28 and then rises, to \(0.4448\) at step 1,000 and \(1.0687\) at step 20,000. A closer fit to the training sample that gives worse predictions on held-out data is <strong>overfitting</strong>.</p>
 <p>The validation days provide evidence about predictions beyond the training sample.</p>
 <p>Each training step produces a new set of parameters. We keep the set with the lowest validation loss, which in this run occurs near step 28.</p>
-<h2 class="act" id="act-1">Act 1. Units side by side</h2>
+<h2 class="act" id="act-1">B. Units side by side</h2>
 <h3 id="s-1-1">1.1 Multiclass classification</h3>
 <p>One sigmoid unit answers one yes-or-no question, such as whether a day is in the warm half of the year. Its output is one probability. Many questions have more than two possible answers:</p>
 <ul>
@@ -205,10 +205,10 @@ table.tt th { background:#f0f4f8; }
 </ul>
 <p>Each possible answer is a <strong>class</strong>, and \(K\) is the number of classes. The first question has \(K=4\) and the second has \(K=10\). The same data can be used for different classification tasks: with records from many places, the class could be the region the record came from.</p>
 <h3 id="s-1-2">1.2 One unit for each season</h3>
-<p>The label is the season of the day: winter is December to February, spring March to May, summer June to August, and fall September to November. We use the date to determine the label and exclude it from the inputs. We use the daily high and low, with the same standardization and split by years as in meeting 7. The training years have 1,054 winter days, 1,104 spring days, 1,101 summer days and 1,057 fall days.</p>
+<p>The label is the season of the day: winter is December to February, spring March to May, summer June to August, and fall September to November. We use the date to determine the label and exclude it from the inputs. We use the daily high and low, with the same standardization and split by years as in the evaluation example. The training years have 1,054 winter days, 1,104 spring days, 1,101 summer days and 1,057 fall days.</p>
 <figure><img src="images/seasons-panels.svg" alt="Four small scatter plots of daily low against daily high, one per season: winter, spring, summer and fall, each season&#x27;s days in its own colour against all days in grey, with the mean high and low noted under each panel." width="334" height="307"></figure>
 <p>Winter days are at the lower left and summer days at the upper right. Spring and fall days overlap in the middle: the mean high is \(63.1\) in spring and \(67.1\) in fall, and the mean low is \(44.8\) and \(50.3\).</p>
-<p>We first train four units independently. <strong>One-vs-rest</strong> gives each class its own unit and its own yes-or-no question. The winter unit is trained on “is this day in winter?”, with label 1 for the winter days and label 0 for all the others, the <em>rest</em>. The spring, summer and fall units are trained in the same way on their own questions. Each is meeting 7’s unit with a different column of labels, trained from all-zero parameters at \(\eta=1\) for 3,000 steps. On the 1,457 validation days:</p>
+<p>We first train four units independently. <strong>One-vs-rest</strong> gives each class its own unit and its own yes-or-no question. The winter unit is trained on “is this day in winter?”, with label 1 for the winter days and label 0 for all the others, the <em>rest</em>. The spring, summer and fall units are trained in the same way on their own questions. Each is the binary classifier with a different column of labels, trained from all-zero parameters at \(\eta=1\) for 3,000 steps. On the 1,457 validation days:</p>
 <div class="tables">
 <table class="tt">
 <tr><th style="text-align:left">Unit</th><th style="text-align:right">Accuracy</th><th style="text-align:right">Predicts 1 on</th><th style="text-align:right">Always-0 accuracy</th></tr>
@@ -229,7 +229,7 @@ table.tt th { background:#f0f4f8; }
 <tr><td style="text-align:left">October 15, 2019 (fall)</td><td style="text-align:center">0.05</td><td style="text-align:center">0.22</td><td style="text-align:center">0.05</td><td style="text-align:center"><strong>0.25</strong></td><td style="text-align:center">0.57</td></tr>
 </table>
 </div>
-<p>For November 6, 2024 the largest output is \(0.56\), in the third position, so the prediction is summer. The day was in fall. It had a high of \(82.9\) and a low of \(63.0\), and it is the warm November day that the single unit of meeting 3 also misclassified.</p>
+<p>For November 6, 2024 the largest output is \(0.56\), in the third position, so the prediction is summer. The day was in fall. It had a high of \(82.9\) and a low of \(63.0\), and it is the warm November day that the single unit in the weather example also misclassified.</p>
 <p>This prediction rule has accuracy \(61.4\%\) on the training days and \(58.1\%\) on the validation days. Always predicting the same season would give about \(25\%\) accuracy.</p>
 <p>Argmax selects the largest of the four outputs even if all are below \(0.5\). On October 15, 2019, fall is predicted with an output of \(0.25\). The fall unit never exceeds \(0.32\), yet fall is the prediction on 188 validation days, and 73 of those are fall days. Combining the four units with argmax creates a prediction region in the middle of the plot that a single unit cannot define.</p>
 <p>The four outputs of one day need not add to 1. In the table they add to \(1.06\), \(1.53\) and \(0.57\), and over the validation days the sum runs from \(0.53\) to \(1.72\). Each unit was trained alone on its own question. Their losses impose no constraint on the sum of their outputs. On January 7, 2014 the winter unit gives \(0.99\) and the spring unit still gives \(0.37\). A day is in exactly one season, so probabilities of the four seasons must add to 1. These independent estimates therefore do not form a probability distribution over the seasons.</p>
@@ -269,7 +269,7 @@ table.tt th { background:#f0f4f8; }
 <aside class="note"><span class="lead">Checking a softmax calculation.</span> <p>Each numerator is \(e^{s_k}\), and the shared denominator is the sum of these exponentials. The row loss uses the probability assigned to the observed class.</p>
 </aside>
 <h3 id="s-1-5">1.5 One-hot labels and multiclass loss</h3>
-<p>As in meeting 4, the loss of a row is the negative logarithm of the probability assigned to its true class. We now use a vector to represent the label. With two classes the label was one number, 0 or 1. With \(K\) classes, write the label of a row as \(K\) numbers:</p>
+<p>The loss of a row is the negative logarithm of the probability assigned to its true class. We now use a vector to represent the label. With two classes the label was one number, 0 or 1. With \(K\) classes, write the label of a row as \(K\) numbers:</p>
 <div class="math">\[ y_k=\begin{cases} 1 &amp; \text{if the row's true class is } k,\\ 0 &amp; \text{otherwise.} \end{cases} \]</div>
 <p>In the order winter, spring, summer, fall, the label of a fall day is \((0,0,0,1)\). A list with one entry equal to 1 and all others equal to 0 is called a <strong>one-hot vector</strong>. The loss of a row is</p>
 <div class="math">\[ \boxed{\ell=-\sum_{k=1}^{K}y_k\ln p_k=-\ln p_{\text{true class}}.} \]</div>
@@ -287,14 +287,14 @@ table.tt th { background:#f0f4f8; }
 <div class="math">\[ \ell=-\left(0\times\ln0.002+0\times\ln0.162+0\times\ln0.561 +1\times\ln0.275\right)=-\ln0.275\approx1.29 . \]</div>
 <p>The model predicts summer with probability \(0.561\), but the loss uses the probability \(0.275\) assigned to the true class, fall.</p>
 </section>
-<p>The label and the output are both lists of \(K\) nonnegative numbers that add to 1, so both are probability distributions over the classes. The label puts all of its probability on the true class. The loss compares the two distributions. It is the <strong>cross-entropy</strong> of meeting 7’s review, with the label as the outcome probabilities and the model’s output as the model probabilities.</p>
-<p>With \(K=2\) the lists are \((y,1-y)\) and \((\hat y,1-\hat y)\), and the sum is meeting 4’s formula, \(-y\ln\hat y-(1-y)\ln(1-\hat y)\).</p>
+<p>The label and the output are both lists of \(K\) nonnegative numbers that add to 1, so both are probability distributions over the classes. The label puts all of its probability on the true class. The loss compares the two distributions. It is the <strong>cross-entropy</strong> between them, with the label as the outcome probabilities and the model’s output as the model probabilities.</p>
+<p>With \(K=2\) the lists are \((y,1-y)\) and \((\hat y,1-\hat y)\), and the sum is the binary cross-entropy formula, \(-y\ln\hat y-(1-y)\ln(1-\hat y)\).</p>
 <p>The loss of a model is the average of \(\ell\) over its rows. A model that gives \(1/4\) to every season on every day has loss \(\ln4\approx1.386\). That is the reference value for four classes, as \(\ln2\approx0.693\) was for two.</p>
 <h3 id="s-1-6">1.6 Training the four units together</h3>
 <p>The softmax model has four units, each with two weights and a bias: twelve parameters. It has one loss, the average of \(-\ln p_{\text{true class}}\) over the training days. Gradient descent changes all twelve parameters at every step.</p>
-<p>The gradient has the form it had in meeting 6. For the weight of unit \(k\) on input \(j\), the derivative of the loss is the average over the rows of</p>
+<p>The gradient has the form it had for a single unit. For the weight of unit \(k\) on input \(j\), the derivative of the loss is the average over the rows of</p>
 <div class="math">\[ \boxed{(p_k-y_k)\times x_j ,} \]</div>
-<p>and for the bias of unit \(k\) it is the average of \(p_k-y_k\). This is (error) \(\times\) (input), with one error per unit. For a fall day with output \((0.002,0.162,0.561,0.275)\) the four errors are \(+0.002\), \(+0.162\), \(+0.561\) and \(-0.725\): the scores of winter, spring and summer should come down, and the score of fall should go up. The training loop is meeting 6’s loop with four errors per row.</p>
+<p>and for the bias of unit \(k\) it is the average of \(p_k-y_k\). This is (error) \(\times\) (input), with one error per unit. For a fall day with output \((0.002,0.162,0.561,0.275)\) the four errors are \(+0.002\), \(+0.162\), \(+0.561\) and \(-0.725\): the scores of winter, spring and summer should come down, and the score of fall should go up. The training loop is the single-unit loop with four errors per row.</p>
 <p>In the softmax model, the error of unit \(k\) is \(p_k-y_k\), and \(p_k\) is computed from all four scores. If the summer unit’s score for a day rises, the probabilities of the other three seasons for that day fall, and their errors change. A separately trained unit has the error \(\sigma(s_k)-y_k\), which depends on that unit’s own score. In the softmax model no unit reads another unit’s output, but each unit’s update depends on all four scores through the shared loss.</p>
 <p>From all-zero parameters at \(\eta=1\):</p>
 <div class="tables">
@@ -352,7 +352,7 @@ table.tt th { background:#f0f4f8; }
 <li>Press <em>other model’s boundaries</em>. The boundaries of the model that is not selected are drawn as dashed lines over the plane, so both sets of boundaries can be compared. The readout names the season the other model predicts for the chosen point. Choose October 1, 2018: the softmax model predicts fall and the four separate units predict summer.</li>
 <li>Switch back to softmax and move the temperature slider.</li>
 </ol>
-<p>The page divides every score by a temperature \(T&gt;0\) before the softmax. This is meeting 3’s \(T\). For November 6, 2024:</p>
+<p>The page divides every score by a temperature \(T&gt;0\) before the softmax. This is the temperature \(T\). For November 6, 2024:</p>
 <div class="tables">
 <table class="tt">
 <tr><th style="text-align:right">\(T\)</th><th class="rule" style="text-align:center">0.25</th><th style="text-align:center">1</th><th style="text-align:center">4</th><th style="text-align:center">10</th></tr>
@@ -378,12 +378,12 @@ table.tt th { background:#f0f4f8; }
 <p>The errors reflect limitations in both the inputs and the model.</p>
 <p><strong>A limit in the inputs.</strong> An April day and an October day can have the same high and the same low. No model that reads only these two temperatures can give them different answers.</p>
 <p><strong>A limit in the unit.</strong> Spring lies between winter and summer, and one line cannot enclose a band. Side by side with an argmax, four units did mark out a middle region. The question also changed, from yes-or-no to which-of-four. For a yes-or-no question whose “yes” days lie between two groups of “no” days, one unit still fails.</p>
-<h2 class="act" id="act-2">Act 2. Units in layers</h2>
+<h2 class="act" id="act-2">C. Units in layers</h2>
 <h3 id="s-2-1">2.1 Why one unit cannot compute XOR</h3>
 <p>XOR gives 1 when exactly one of its two inputs is 1.</p>
 <figure><img src="images/xor-corners.svg" alt="The unit square with the corners (0,1) and (1,0) filled and (0,0) and (1,1) open, the XOR pattern, with no line drawn." width="232" height="226"></figure>
-<p>Meeting 2 ended with an attempt to place a line for this table. Of the 70 students who answered Review Quiz 2, 47 reported that three of the four rows was the most they got right. A search agrees: on a grid of 531,441 settings, with each of \(w_1\), \(w_2\) and \(\theta\) running from \(-10\) to \(10\) in steps of \(0.25\), the most rows any setting gets right is three.</p>
-<p>The grid search covers only a finite set of parameters. A working setting could lie between its points or outside its range, so we need a proof that covers all parameter values. Meeting 5 turned the AND table into conditions on the three parameters, and the same method gives the proof for XOR.</p>
+<p>We tried to place a line for this table. Of the 70 students who answered Review Quiz 2, 47 reported that three of the four rows was the most they got right. A search agrees: on a grid of 531,441 settings, with each of \(w_1\), \(w_2\) and \(\theta\) running from \(-10\) to \(10\) in steps of \(0.25\), the most rows any setting gets right is three.</p>
+<p>The grid search covers only a finite set of parameters. A working setting could lie between its points or outside its range, so we need a proof that covers all parameter values. Our parameter search turned the AND table into conditions on the three parameters, and the same method gives the proof for XOR.</p>
 <section class="worked" id="ex-2-1">
 <h4 class="example"><span class="label">Example 2.1</span> Four conditions that cannot all hold</h4>
 <p>A threshold unit fires when \(w_1x_1+w_2x_2\ge\theta\). Substitute the inputs of each row and write what the row requires. A row with output 1 requires the unit to fire. A row with output 0 requires it <em>not</em> to fire, so its score must be below \(\theta\).</p>
@@ -402,19 +402,19 @@ table.tt th { background:#f0f4f8; }
 <div class="math">\[ w_1+w_2&gt;\theta . \]</div>
 <p>The last row says \(w_1+w_2&lt;\theta\). Both cannot be true. No setting of \((w_1,w_2,\theta)\) satisfies the four conditions, so no threshold unit computes XOR.</p>
 </section>
-<p>The first row is where the conditions are most often written wrongly, as \(0\ge\theta\). That is the condition for the unit to fire on \((0,0)\), and the table requires the opposite. Any setting tried in meeting 2 can be tested against the four conditions: it breaks at least one of them, and the broken condition names the row it gets wrong.</p>
+<p>The first row is where the conditions are most often written wrongly, as \(0\ge\theta\). That is the condition for the unit to fire on \((0,0)\), and the table requires the opposite. Any setting tried by hand can be tested against the four conditions: it breaks at least one of them, and the broken condition names the row it gets wrong.</p>
 <h3 id="s-2-2">2.2 Limits of a linear decision boundary</h3>
 <p>This limitation follows from the unit’s linear decision boundary and holds regardless of the training method. A sigmoid unit’s output is at least one half exactly where its score is at least zero, which is the same side of the same line.</p>
 <p>Gradient descent shows the same limit. At all-zero parameters a sigmoid unit gives \(0.5\) on every row of the XOR table. Its errors are \(+0.5\), \(-0.5\), \(-0.5\) and \(+0.5\), every derivative is zero, and descent does not move. From five random starts, 20,000 steps at \(\eta=1\) bring the parameters close to zero each time. Every output is near \(0.5\) and the loss is near \(\ln2\approx0.6931\). The lowest loss a single sigmoid unit reaches on this table is the loss of answering one half on every row.</p>
 <p>Along the direction \(x_1+x_2\) the rows have the sums 0, 1, 1 and 2, and their labels read 0, 1, 1, 0. The rows labelled 1 lie between the rows labelled 0. This is the spring unit’s difficulty of Act 1, with four rows in place of four thousand days.</p>
 <p class="source">The limits of single units were studied by Minsky and Papert, <a href="https://mitpress.mit.edu/9780262130431/perceptrons/"><em>Perceptrons</em></a> (1969). Rumelhart, Hinton and Williams (1986) showed that the method of Act 3 can train hidden units to compute useful intermediate results.</p>
 <h3 id="s-2-3">2.3 XOR from three gates</h3>
-<p>Meeting 1 built circuits out of gates. XOR has a circuit too:</p>
+<p>We built circuits out of gates. XOR has a circuit too:</p>
 <div class="math">\[ \mathrm{XOR}(a,b)=\mathrm{AND}\big(\mathrm{OR}(a,b),\; \mathrm{NAND}(a,b)\big). \]</div>
 <p>In words: at least one input is on, and not both are on.</p>
 <figure><img src="images/xor-from-gates.svg" alt="A circuit computing XOR from three gates: inputs a and b feed both an OR gate and a NAND gate, and the outputs of those two feed an AND gate whose output is labelled XOR." width="386" height="148"></figure>
 <p>The gates are in two <strong>layers</strong>. The OR gate and the NAND gate form the first layer: both read the inputs \(a\) and \(b\). Neither reads the other’s output, so neither has to wait for the other, and the two can be computed at the same time. The AND gate is the second layer. It reads the two outputs of the first layer and can be computed only after them. The cerebral cortex is also arranged in layers of neurons.</p>
-<p>Meeting 2 set a threshold unit’s weights by hand for AND, and the same was done for OR and NAND. The circuit can therefore be built from three units.</p>
+<p>We set a threshold unit’s weights by hand for AND, and the same was done for OR and NAND. The circuit can therefore be built from three units.</p>
 <section class="worked" id="ex-2-2">
 <h4 class="example"><span class="label">Example 2.2</span> Through two layers</h4>
 <p>The three units below have weights and thresholds set by hand. The numbers under each unit are \((w_1,w_2,\theta)\), and each unit fires when \(w_1\times(\text{first input})+w_2\times(\text{second input}) \ge\theta\). The first input of the AND unit is the output of the OR unit, and its second input is the output of the NAND unit.</p>
@@ -438,7 +438,7 @@ table.tt th { background:#f0f4f8; }
 </section>
 <h3 id="s-2-4">2.4 The same wiring, with trained units</h3>
 <p>A <strong>network</strong> is a set of units in which some units read the outputs of other units. A <strong>layer</strong> is a group of units at the same stage of the network. Here the first layer is the OR unit and the NAND unit, which read \(x_1\) and \(x_2\), and the second layer is the AND unit, which reads their outputs. The AND unit is the <strong>output unit</strong>: its output is the network’s answer. The OR unit and the NAND unit are <strong>hidden units</strong>: their outputs are intermediate results, passed to the next layer. The four units of Act 1 were side by side and read the same inputs, and none of them read another’s output. They were not a network in this sense.</p>
-<p>Now replace each hand-set unit by the sigmoid unit that meeting 6 trained from its truth table, 200 steps from all-zero parameters at \(\eta=4\). In the form \((w_1,w_2,\theta)\) the trained units are</p>
+<p>Now replace each hand-set unit by the sigmoid unit that we trained from its truth table, 200 steps from all-zero parameters at \(\eta=4\). In the form \((w_1,w_2,\theta)\) the trained units are</p>
 <div class="math">\[ \text{OR }(8.22,\ 8.22,\ 3.64),\qquad \text{NAND }(-6.98,\ -6.98,\ -10.64),\qquad \text{AND }(6.98,\ 6.98,\ 10.64). \]</div>
 <div class="tables">
 <table class="tt">
@@ -463,7 +463,7 @@ table.tt th { background:#f0f4f8; }
 </table>
 </div>
 <p>The row \((0,0)\) is near the upper left corner of this plane, because on that row the OR unit gives a value near 0 and the NAND unit a value near 1. The two rows labelled 1 are at the same point, near the upper right corner. One line separates them from the other two rows: the AND unit’s line, \(h_1+h_2=1.52\).</p>
-<p>The first layer transforms the original inputs into two new inputs that a single line can separate. Meeting 7’s filter also transformed the inputs, but used a rule we specified. The first layer’s transformation has parameters that can be trained.</p>
+<p>The first layer transforms the original inputs into two new inputs that a single line can separate. The input filter also transformed the inputs, but used a rule we specified. The first layer’s transformation has parameters that can be trained.</p>
 <h3 id="s-2-6">2.6 Errors when combining separately trained units</h3>
 <p>The three units were trained separately, each on its own truth table. Train each of them for the same number of steps, wire them together, and vary that number:</p>
 <div class="tables">
@@ -487,15 +487,15 @@ table.tt th { background:#f0f4f8; }
 <p>The page <a href="https://ikoutis.github.io/course-notes/artificial-neuron-notes/interactive/small-network.html"><em>Three units, two layers</em></a> has three views of this network. The first view is the experiment of the previous section. Its slider sets the number of steps each part was trained for. The large plane is the plane of the inputs, with the OR unit’s line and the NAND unit’s line. The table gives the outputs of the two hidden units and of the network on each row, with the rows the network gets wrong in red.</p>
 <p>The small plane at the lower right is the right-hand panel of the figure in section 2.5: its axes are the OR unit’s output and the NAND unit’s output, and the red line is the output unit’s line. Every point lies inside the square from 0 to 1, because a hidden output is between 0 and 1. Each point is placed at the <em>hidden outputs</em> of its row and named after the row, as “row \((0,0)\)”. The names are written outside the square, each joined to its point by a thin line. Two rows that land on the same place are drawn side by side and share one name. The position of a point can be read from the table beside the plane: its two middle columns are the point’s distance across and its height.</p>
 <p>Exact gates would send row \((0,0)\) to the upper left corner of the square, rows \((0,1)\) and \((1,0)\) to the upper right corner, and row \((1,1)\) to the lower right corner. With few steps the four points are away from these corners, and the output unit’s line has the two rows labelled 1 on its wrong side. After 10 steps, for example, row \((0,0)\) is at \((0.34,0.95)\) and rows \((0,1)\) and \((1,0)\) are at \((0.88,0.77)\). As the slider moves up, the points move toward the three corners. The smallest number of steps at which the network is right on all four rows is 11.</p>
-<h2 class="act" id="act-3">Act 3. Units trained together</h2>
+<h2 class="act" id="act-3">D. Units trained together</h2>
 <h3 id="s-3-1">3.1 One loss for the whole network</h3>
 <p>In Act 2 we knew what each unit should compute, because logic gave us the circuit. Each unit had its own truth table and was trained on it. Now give the network only the XOR table: the inputs and the final labels. The hidden units get no labels. There is one loss, the cross-entropy of the network’s output, and gradient descent changes all nine parameters at every step. None of the three units is asked to be OR, NAND or AND.</p>
-<p>Write \(h_1\) and \(h_2\) for the outputs of the hidden units, \(v_1\) and \(v_2\) for the output unit’s weights on them, and \(\hat y\) for the network’s output. The output unit uses the gradient formula from meeting 6. Its inputs are \(h_1\) and \(h_2\), so the derivative of the loss with respect to \(v_j\) is the average over the rows of</p>
+<p>Write \(h_1\) and \(h_2\) for the outputs of the hidden units, \(v_1\) and \(v_2\) for the output unit’s weights on them, and \(\hat y\) for the network’s output. The output unit uses the gradient formula for a single unit. Its inputs are \(h_1\) and \(h_2\), so the derivative of the loss with respect to \(v_j\) is the average over the rows of</p>
 <div class="math">\[ (\hat y-y)\times h_j , \]</div>
 <p>which is (error) \(\times\) (input). For the weight of hidden unit \(j\) on the input \(x_i\), the derivative is the average of</p>
 <div class="math">\[ \underbrace{(\hat y-y)\times v_j\times h_j(1-h_j)}_{\text{error signal of hidden unit } j}\times\ x_i . \]</div>
 <p>This is again a signal times an input. The signal is the output error, times the weight \(v_j\) that connects the hidden unit to the output unit, times \(h_j(1-h_j)\), which is the derivative of the hidden unit’s own sigmoid. The formula is the chain rule applied twice, and we state it without deriving it. Computing the derivatives in this order, from the output back toward the inputs, is called <strong>backpropagation</strong>.</p>
-<p>The training loop is meeting 6’s loop. It has nine parameters instead of three.</p>
+<p>The training loop is the single-unit loop. It has nine parameters instead of three.</p>
 <h3 id="s-3-2">3.2 A random start</h3>
 <p><strong>Identical initialization keeps hidden units identical.</strong> On the XOR table, at all-zero parameters, every one of the nine derivatives is exactly zero, and descent does not move. There is a more general reason. Two hidden units that start with the same weights, the same bias and the same weight to the output unit receive the same update at every step, and they stay equal. In one such run, 5,000 steps at \(\eta=4\) end with both hidden units at the weights \((9.02,-9.68)\), a loss of \(0.4779\) and outputs \(0.334\), \(0.333\), \(1.000\) and \(0.333\). Two hidden units that are identical provide the same intermediate output. Starting at random values makes the hidden units different from the first step. Here each of the nine parameters starts at a number drawn uniformly between \(-1\) and \(1\).</p>
 <p><strong>Results depend on initialization.</strong> Every run of a single unit on the weather data approached the same lowest loss. Runs of the network do not.</p>
@@ -534,7 +534,7 @@ table.tt th { background:#f0f4f8; }
 <tr><th style="text-align:left"></th><th class="rule" colspan="2" style="text-align:center">Accuracy</th></tr>
 <tr><th style="text-align:left">Model</th><th class="rule" style="text-align:right">training days</th><th style="text-align:right">validation days</th></tr>
 <tr><td style="text-align:left">answering “yes” every day</td><td class="rule" style="text-align:right">50.1%</td><td style="text-align:right">50.1%</td></tr>
-<tr><td style="text-align:left">one sigmoid unit, trained as in meeting 7</td><td class="rule" style="text-align:right">56.1%</td><td style="text-align:right">53.0%</td></tr>
+<tr><td style="text-align:left">one sigmoid unit, trained as in the evaluation example</td><td class="rule" style="text-align:right">56.1%</td><td style="text-align:right">53.0%</td></tr>
 <tr><td style="text-align:left">the best single line found by a search</td><td class="rule" style="text-align:right">65.5%</td><td style="text-align:right">65.1%</td></tr>
 <tr><td style="text-align:left">two hidden units and an output unit, trained together</td><td class="rule" style="text-align:right">77.3%</td><td style="text-align:right">75.1%</td></tr>
 </table>
@@ -562,7 +562,7 @@ table.tt th { background:#f0f4f8; }
 <section class="worked" id="ex-3-1">
 <h4 class="example"><span class="label">Example 3.1</span> Placing two days</h4>
 <p>April 15, 2019 had a high of 70 and a low of 46. For unit 1, \(0.50\times70+0.50\times46=58\), which is above \(44.9\), so it does not fire. For unit 2, \(0.21\times70+0.79\times46\approx51.0\), which is below \(63.2\), so it fires. The day is between the lines, and the network’s output is \(0.93\). The day was in spring.</p>
-<p>November 6, 2024 had a high of \(82.9\) and a low of \(63.0\). For unit 1 the sum is about \(73.0\) and for unit 2 it is about \(67.2\). Both are above their limits, so neither unit fires. The day is on the hot side and the network’s output is \(0.37\). The day was in fall, and the network places it wrongly, as the single unit of meeting 3 and the softmax model of Act 1 did. Its high and low are close to the means of the summer days, 85 and 67.</p>
+<p>November 6, 2024 had a high of \(82.9\) and a low of \(63.0\). For unit 1 the sum is about \(73.0\) and for unit 2 it is about \(67.2\). Both are above their limits, so neither unit fires. The day is on the hot side and the network’s output is \(0.37\). The day was in fall, and the network places it wrongly, as the single unit in the weather example and the softmax model of Act 1 did. Its high and low are close to the means of the summer days, 85 and 67.</p>
 </section>
 <p>Training produced an arrangement similar to Act 2: two hidden units define a band, and the output unit assigns high probabilities to days within it.</p>
 <h3 id="s-3-5">3.5 The interactive page: units trained together</h3>
@@ -579,11 +579,11 @@ table.tt th { background:#f0f4f8; }
 </table>
 </div>
 <p>On the spring-or-fall question, two hidden units change the result and more hidden units change almost nothing. With three hidden units, five random starts give between \(74.9\%\) and \(75.3\%\). A rule that divides the plane into cells of 4 degrees and predicts the majority of the training days in each cell is right on \(77.7\%\) of the training days and \(73.7\%\) of the validation days. In the training years, 190 days had a high between 58 and 62 degrees: 88 of them were in spring, 70 in fall, 28 in winter and 4 in summer. This range of daily highs occurs in all four seasons.</p>
-<p>On the warm-half question of meetings 3 to 7, the network improves little on the single unit. One unit is right on \(91.8\%\) of the validation days with a validation loss of \(0.1923\). Two hidden units give \(91.9\%\) and \(0.1922\), and eight give \(92.0\%\) and \(0.1922\).</p>
+<p>On the warm-half question, the network improves little on the single unit. One unit is right on \(91.8\%\) of the validation days with a validation loss of \(0.1923\). Two hidden units give \(91.9\%\) and \(0.1922\), and eight give \(92.0\%\) and \(0.1922\).</p>
 <p>Additional units can produce more flexible decision boundaries, but cannot distinguish examples with identical inputs and different labels. We use validation data to evaluate whether the extra parameters help. These measurements compare the models that were tried. They do not establish the best accuracy that any model could reach.</p>
 <h3 id="s-3-7">3.7 Larger networks</h3>
-<p>The network of this meeting has 9 parameters. Many classifiers and language models are built from the same parts. They have several layers and end in a softmax, as the model of Act 1 does: an image classifier has one output for each kind of object, and a language model has one output for each token in its vocabulary. They are trained together on a cross-entropy loss by mini-batch gradient descent, often with momentum, and they are judged on held-out data. A large language model can have billions of parameters. As in our small network, earlier layers transform the inputs for later layers, and joint training determines those transformations.</p>
-<h2 class="act" id="act-4">Act 4. Practice</h2>
+<p>The network in this example has 9 parameters. Many classifiers and language models are built from the same parts. They have several layers and end in a softmax, as the model of Act 1 does: an image classifier has one output for each kind of object, and a language model has one output for each token in its vocabulary. They are trained together on a cross-entropy loss by mini-batch gradient descent, often with momentum, and they are judged on held-out data. A large language model can have billions of parameters. As in our small network, earlier layers transform the inputs for later layers, and joint training determines those transformations.</p>
+<h2 class="act" id="act-4">E. Practice</h2>
 <h3 id="s-4-1">4.1 Independent one-versus-rest outputs</h3>
 <p><strong>Recognition and explanation.</strong> Three independently trained one-versus-rest sigmoid classifiers output \((0.7,0.6,0.2)\). Can these be valid outputs from the three classifiers? Do they already form a probability distribution over three mutually exclusive classes? Which class would an argmax rule select?</p>
 <h3 id="s-4-2">4.2 Softmax probabilities</h3>
@@ -600,9 +600,192 @@ table.tt th { background:#f0f4f8; }
 <p><strong>Application and explanation.</strong> Two sigmoid neurons are trained separately to implement OR and NAND. A third is trained to implement AND on binary inputs. Each passes its own truth-table classification test, but the assembled network makes an XOR error.</p>
 <p>Explain how this can happen when the intermediate sigmoid outputs are passed directly to the final neuron. What loss should be used to train the assembled network for the actual XOR task?</p>
 <footer>
-<span>CS 301 · Meeting 8 · <a href="index.html">all meetings</a></span>
+<span>CS 301 · <a href="index.html">all readings</a></span>
 <span>More Than One Neuron</span>
 </footer>
 </main>
+<!-- CS301 contents -->
+<style>/* Keep all navigation outside the printed text. */
+#reader-rail, #reader-bar, #reader-dialog { display:none }
+@media screen {
+  :root { --rail-width:clamp(268px,23vw,320px); --rail-blue:#174f96 }
+  .reader-ui, .reader-ui * { box-sizing:border-box }
+  .reader-ui { color:#253953; font:14px/1.4 system-ui,sans-serif; text-align:left }
+  .reader-ui button, .reader-ui select {
+    font:inherit; color:inherit; background:white; border:1px solid #cdd9e7;
+    border-radius:6px; cursor:pointer; padding:8px; min-height:36px;
+  }
+  .reader-ui :focus-visible { outline:3px solid #3273bd; outline-offset:-3px }
+  .reader-ui button:hover, .reader-ui a:hover { background:#eef4fc; color:var(--rail-blue) }
+  .reader-ui .reader-head { display:flex; align-items:center; justify-content:space-between; gap:12px }
+  .reader-ui label { display:block; font-size:12px; font-weight:700; letter-spacing:.08em; color:var(--rail-blue) }
+  .reader-ui select { width:100%; margin:10px 0 20px; font-weight:500; text-overflow:ellipsis }
+  .reader-ui nav { display:flex; flex-direction:column; height:100%; padding:24px 16px 12px; background:#fafbfd }
+  .reader-ui .reader-list { overflow:auto; overscroll-behavior:contain; min-height:0; scrollbar-width:thin; padding:6px 0 }
+  .reader-ui .reader-row { display:flex; align-items:flex-start; margin-top:3px }
+  .reader-ui .reader-row button { flex:none; width:32px; background:transparent; border:0; font-size:18px; line-height:1 }
+  .reader-ui .reader-row button:hover { background:#e2ebf8 }
+  .reader-ui a { display:block; flex:1; color:#263c58; text-decoration:none; padding:8px 9px; border-left:3px solid transparent; font-weight:600; overflow-wrap:anywhere }
+  .reader-ui .reader-sub a { font-size:13px; color:#42536a; padding-left:22px; font-weight:400 }
+  .reader-ui a[aria-current] { background:#e5effc; color:#124d93; border-color:#1c5cab; font-weight:650 }
+  .reader-ui .reader-home { flex:none; border-top:1px solid #dce4ef; margin-top:8px; padding-top:12px; color:var(--rail-blue) }
+  #reader-rail { display:block; position:fixed; top:0; bottom:0; left:max(0px,calc((100vw - 1420px)/2)); width:var(--rail-width); border-right:1px solid #dde5ee }
+  body:has(#reader-rail) { padding-left:var(--rail-width) }
+  main.page :is(h1,h2,h3) { scroll-margin-top:20px }
+  @media (max-width:1140px) {
+    body:has(#reader-rail) { padding-left:0 }
+    #reader-rail { display:none }
+    #reader-bar { display:flex; position:sticky; top:0; z-index:50; background:white; border-bottom:1px solid #dce4ef; padding:6px 12px; gap:12px; align-items:center }
+    #reader-bar button { flex:none; color:var(--rail-blue); font-weight:600 }
+    #reader-bar span { white-space:nowrap; text-overflow:ellipsis; overflow:hidden }
+    #reader-dialog[open] { display:block; position:fixed; inset:0 auto 0 0; width:min(360px,92vw); max-width:none; height:100dvh; max-height:none; margin:0; padding:0; border:0 }
+    #reader-dialog::backdrop { background:rgb(12 29 49 / 36%) }
+    html:has(#reader-dialog[open]) { overflow:hidden }
+    main.page :is(h1,h2,h3) { scroll-margin-top:64px }
+  }
+  @media (min-width:1141px) { #reader-close { display:none } }
+}
+</style>
+<script type="application/json" id="reader-data">{"unit": "I", "current": "8.-More-Than-One-Neuron.html", "readings": [["1.-The-Neuron-and-the-Gate.html", "The Neuron and the Gate"], ["2.-Putting-the-Line-Where-It-Belongs.html", "Threshold Units and Decision Boundaries"], ["3.-Confidence-Instead-of-Certainty.html", "Probabilities and the Sigmoid"], ["4.-The-Cost-of-Being-Wrong.html", "Likelihood and Cross-Entropy Loss"], ["5.-The-Neuron-Feels-Its-Way.html", "Parameter Search and the Gradient"], ["6.-Taught,-Not-Written.html", "Training with Gradient Descent"], ["7.-Deploying-the-Neuron.html", "Deploying the Neuron"], ["8.-More-Than-One-Neuron.html", "More Than One Neuron"]]}</script>
+<script>// The builder supplies the unit catalog. Keep the document usable without JS.
+(() => {
+  const {unit, current, readings} = JSON.parse(document.getElementById('reader-data').textContent);
+  const main = document.querySelector('main.page');
+  const rail = document.createElement('aside');
+  rail.id = 'reader-rail';
+  rail.className = 'reader-ui';
+  rail.innerHTML = `<nav aria-label="Reading navigation">
+    <div class="reader-head"><label for="reader-select">UNIT ${unit} READINGS</label>
+      <button id="reader-close" type="button">Close</button></div>
+    <select id="reader-select"></select>
+    <strong>On this page</strong><div class="reader-list"></div>
+    <a class="reader-home" href="#">↑ Back to top</a></nav>`;
+  const nav = rail.firstChild;
+  const list = nav.querySelector('.reader-list');
+  const select = nav.querySelector('select');
+  const nested = location.pathname.endsWith('/' + current.slice(0,-5) + '/' + current);
+  for (const [file, title] of readings) {
+    const url = nested ? '../' + file.slice(0,-5) + '/' + file : file;
+    select.add(new Option(title, url, file === current, file === current));
+  }
+  select.onchange = () => location.assign(select.value);
+  window.addEventListener('pageshow', () => {
+    select.selectedIndex = readings.findIndex(([file]) => file === current);
+  });
+
+  const bar = document.createElement('div');
+  bar.id = 'reader-bar';
+  bar.className = 'reader-ui';
+  bar.innerHTML = '<button type="button" aria-haspopup="dialog" aria-controls="reader-dialog">☰ Contents</button><span></span>';
+  const drawer = document.createElement('dialog');
+  drawer.id = 'reader-dialog';
+  drawer.className = 'reader-ui';
+  drawer.setAttribute('aria-label','Contents');
+  main.before(rail, bar, drawer);
+  const compact = matchMedia('(max-width:1140px)');
+  bar.firstChild.onclick = () => {
+    drawer.append(nav);
+    drawer.showModal();
+    reveal();
+  };
+  drawer.onclose = () => rail.append(nav);
+  drawer.onclick = e => { if (e.target === drawer) drawer.close(); };
+  nav.querySelector('#reader-close').onclick = () => drawer.close();
+  compact.onchange = () => { if (drawer.open) drawer.close(); };
+  nav.addEventListener('click', e => {
+    if (e.target.closest('a') && drawer.open) drawer.close();
+  });
+
+  const entries = [];
+  let group;
+  for (const h of main.querySelectorAll('h2, h3')) {
+    if (h.closest('figure,details,aside') || h.matches('h3') && (!group || h.querySelector('a[href^="#"]'))) continue;
+    const copy = h.cloneNode(true);
+    copy.querySelectorAll('.step,.open,[aria-hidden=true],a[href^="http"]').forEach(el => el.remove());
+    const label = copy.textContent.trim().replace(/\s+/g,' ');
+    if (!label) continue;
+    if (!h.id) {
+      let id = 'reading-section-' + (entries.length + 1);
+      while (document.getElementById(id)) id += '-x';
+      h.id = id;
+    }
+    const link = document.createElement('a');
+    link.href = '#' + encodeURIComponent(h.id);
+    link.textContent = label;
+    if (h.matches('h2')) {
+      const row = document.createElement('div');
+      row.className = 'reader-row';
+      row.append(link);
+      const sub = document.createElement('div');
+      sub.className = 'reader-sub';
+      sub.id = 'reader-sub-' + entries.length;
+      sub.hidden = true;
+      list.append(row, sub);
+      group = {row, sub, link};
+    } else {
+      if (!group.toggle) {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.setAttribute('aria-controls', group.sub.id);
+        button.setAttribute('aria-label', 'Subsections of ' + group.link.textContent);
+        const sub = group.sub;
+        group.toggle = open => {
+          sub.hidden = !open;
+          button.setAttribute('aria-expanded', String(open));
+          button.textContent = open ? '−' : '+';
+        };
+        const owner = group;
+        button.onclick = () => {
+          owner.toggle(sub.hidden);
+          markCurrent();
+        };
+        group.row.append(button);
+        owner.toggle(false);
+      }
+      group.sub.append(link);
+    }
+    entries.push({h, link, group});
+  }
+  let active, queued = false;
+  function markCurrent() {
+    list.querySelector('[aria-current]')?.removeAttribute('aria-current');
+    if (!active) return;
+    const link = active.group.sub.hidden ? active.group.link : active.link;
+    link.setAttribute('aria-current', 'location');
+  }
+  function reveal() {
+    if (!active || !list.clientHeight) return;
+    const link = active.group.sub.hidden ? active.group.link : active.link;
+    const r = link.getBoundingClientRect(), box = list.getBoundingClientRect();
+    if (r.top < box.top || r.bottom > box.bottom) list.scrollTop += r.top - box.top - box.height / 3;
+  }
+  function update() {
+    queued = false;
+    const cutoff = compact.matches ? 80 : 40;
+    // Short final sections cannot always reach the top of the viewport.
+    const bottom = scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
+    const target = bottom && entries.find(item => item.link.hash === location.hash &&
+      item.h.getBoundingClientRect().top >= 0);
+    const next = target || (bottom ? entries.at(-1) :
+      entries.findLast(item => item.h.getBoundingClientRect().top <= cutoff));
+    if (active === next) return;
+    if (next && active?.group !== next.group) next.group.toggle?.(true);
+    active = next;
+    markCurrent();
+    bar.lastChild.textContent = active?.link.textContent || main.querySelector('h1').textContent;
+    reveal();
+  }
+  function schedule() {
+    if (!queued) requestAnimationFrame(update);
+    queued = true;
+  }
+  bar.lastChild.textContent = main.querySelector('h1').textContent;
+  window.addEventListener('hashchange', schedule);
+  window.addEventListener('scroll', schedule, {passive:true});
+  new ResizeObserver(schedule).observe(main);
+  update();
+})();
+</script>
+<!-- /CS301 contents -->
 </body>
 </html>

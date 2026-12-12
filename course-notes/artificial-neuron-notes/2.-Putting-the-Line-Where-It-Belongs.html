@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Meeting 2. Threshold Units and Decision Boundaries — CS 301</title>
-<meta name="description" content="CS 301 Introduction to Data Science, NJIT. Course notes for meeting 2: Threshold Units and Decision Boundaries.">
+<title>Threshold Units and Decision Boundaries — CS 301</title>
+<meta name="description" content="CS 301 Introduction to Data Science, NJIT. Course notes on Threshold Units and Decision Boundaries.">
 <meta name="cs301-meeting" content="2">
 <meta name="cs301-title" content="Threshold Units and Decision Boundaries">
 <meta name="cs301-acts" content="Act 1 Gates by Hand · Act 2 More Than Two Inputs · Act 3 The Linear Score">
@@ -160,21 +160,21 @@ table.tt th { background:#f0f4f8; }
 <main class="page" id="main">
 <header class="titleblock">
 <p class="kicker">NJIT · CS 301 · INTRODUCTION TO DATA SCIENCE · FALL 2026 · UNIT I <a class="pdf" href="2.-Putting-the-Line-Where-It-Belongs.pdf">PDF</a></p>
-<h1>Meeting 2. Threshold Units and Decision Boundaries</h1>
-<p class="acts">Act 1 Gates by Hand · Act 2 More Than Two Inputs · Act 3 The Linear Score</p>
+<h1>Threshold Units and Decision Boundaries</h1>
+<p class="acts">A. Gates by Hand · B. More Than Two Inputs · C. The Linear Score</p>
 </header>
 <aside class="note"><span class="lead">About these notes.</span> <p>These instructor-written notes are the course text for CS&nbsp;301 and are posted on Canvas after each meeting. They include examples and questions discussed in class. The exams cover these notes and your assignment notebook. See the syllabus for the schedule, grading, and other course information.</p>
 </aside>
-<p>Meeting 1 ended with a unit whose weights and threshold were given: \(w = (2, -1, 2)\), \(\theta = 3\), and the only question was whether it fired. We now choose weights and a threshold to reproduce a specified gate. Geometrically, the unit’s inputs become points and its decision boundary becomes a line. We will use that picture to choose weights, then introduce vector notation to handle more inputs.</p>
+<p>Consider a unit whose weights and threshold were given: \(w = (2, -1, 2)\), \(\theta = 3\), and the only question was whether it fired. We now choose weights and a threshold to reproduce a specified gate. Geometrically, the unit’s inputs become points and its decision boundary becomes a line. We will use that picture to choose weights, then introduce vector notation to handle more inputs.</p>
 <aside class="note"><span class="lead">Before we start: from Review Quiz 1.</span> <p>The first review quiz asked what was least clear, and three things came back often enough to answer here.</p>
 <ul>
-<li><em>Reading a circuit of NANDs.</em> Fix the inputs, evaluate the gates in dependency order, and record the value on each internal wire. The small circle on a gate symbol means <em>inverted output</em>: a NAND is an AND with that circle, and a NAND fed the same value on both inputs simply inverts it. See Meeting 1, Examples 2.1 and 2.2, for two complete traces.</li>
+<li><em>Reading a circuit of NANDs.</em> Fix the inputs, evaluate the gates in dependency order, and record the value on each internal wire. The small circle on a gate symbol means <em>inverted output</em>: a NAND is an AND with that circle, and a NAND fed the same value on both inputs simply inverts it. See The Neuron and the Gate, Examples 2.1 and 2.2, for two complete traces.</li>
 <li><em>The threshold.</em> \(\theta\) is a number that belongs to the unit, like its weights. It is not an input: nothing arrives on it. The unit computes one number, \(w_1x_1 + \cdots + w_nx_n\), and compares it with \(\theta\). The rule is \(\geq\), so equality produces output \(1\). So far every \(w_i\) and every \(\theta\) was <em>given</em>. This meeting is about choosing them.</li>
-<li><em>Neuron and gate, beyond “exact.”</em> The cell is continuous, noisy, unclocked, changing. A digital gate is engineered to implement a fixed rule on binary inputs. The model of meeting 1 keeps four things from the cell — weighted inputs, a sum, a threshold, an all-or-none answer — and drops everything else. That is what “approximately” in that act’s title means. The model is evaluated using its stated arithmetic rule.</li>
+<li><em>Neuron and gate, beyond “exact.”</em> The cell is continuous, noisy, unclocked, changing. A digital gate is engineered to implement a fixed rule on binary inputs. The original model keeps four things from the cell — weighted inputs, a sum, a threshold, an all-or-none answer — and drops everything else. That is what “approximately” in that act’s title means. The model is evaluated using its stated arithmetic rule.</li>
 </ul>
 <p>And to the question “is this data science?”: yes. This unit uses a simple model to study how we represent inputs, make predictions, and evaluate them.</p>
 </aside>
-<h2 class="act" id="act-1">Act 1. Gates by Hand</h2>
+<h2 class="act" id="act-1">A. Gates by Hand</h2>
 <h3 id="s-1-1">1.1 Evaluating a two-input unit</h3>
 <p>Consider a two-input unit with the following parameters: weights \(w_1 = 1\) and \(w_2 = 2\), threshold \(\theta = 1.5\).</p>
 <figure><img src="images/unit-two-inputs.svg" alt="A two-input threshold unit: inputs x1 and x2 enter with weights 1 and 2, are summed, and the sum is compared with the threshold 1.5." width="429" height="157"></figure>
@@ -220,7 +220,7 @@ table.tt th { background:#f0f4f8; }
 <p>Both procedures search for parameters by checking their outputs. Record the steps clearly enough that someone else could follow them.</p>
 <aside class="note"><span class="lead">Toward the assignment.</span> <p>Task 1 of the unit assignment asks for exactly this, as code: a <code>ThresholdUnit</code> class, constructed from its weights and threshold, and a dictionary of hand-chosen settings for AND, OR, NAND and NOT, each verified against its truth table with the same <code>check</code> that verified the gate classes. It also asks for the reasoning again, in a Markdown cell.</p>
 </aside>
-<h2 class="act" id="act-2">Act 2. More Than Two Inputs</h2>
+<h2 class="act" id="act-2">B. More Than Two Inputs</h2>
 <h3 id="s-2-1">2.1 A gate with three inputs</h3>
 <p>A three-input unit has three weights. To implement three-input AND, it must output \(1\) exactly when all three inputs are \(1\).</p>
 <figure><img src="images/unit-three-and.svg" alt="A three-input threshold unit: inputs x1, x2, x3 with weights 1, 1, 1, summed and compared with the threshold 2.5." width="477" height="211"></figure>
@@ -264,13 +264,13 @@ table.tt th { background:#f0f4f8; }
 <p>Many problems involve more than two or three inputs.</p>
 <ul>
 <li>A weather record can contain a high temperature, a low temperature, humidity, and pressure: four features describing one day.</li>
-<li>The cell of meeting 1 was never working with two inputs. A cortical neuron collects from <em>thousands</em> of synapses at once.</li>
+<li>The biological cell was never working with two inputs. A cortical neuron collects from <em>thousands</em> of synapses at once.</li>
 </ul>
 <p>The geometry still helps us think about the unit. To calculate with many inputs, we also need notation that works in forty dimensions as easily as in two.</p>
 <p>\(w_1x_1 + w_2x_2 + w_3x_3 + w_4x_4 + w_5x_5 + \cdots\) — at forty inputs, this has forty terms. Vector notation lets us work with the same sum without writing every term each time.</p>
-<h2 class="act" id="act-3">Act 3. The Linear Score</h2>
+<h2 class="act" id="act-3">C. The Linear Score</h2>
 <h3 id="s-3-1">3.1 Vector notation for the weighted sum</h3>
-<p>The sum, in full and in the shorthand from meeting 1:</p>
+<p>The sum, in full and in the vector shorthand:</p>
 <div class="math">\[ w_1x_1 + w_2x_2 + \cdots + w_nx_n \;=\; \sum_{i=1}^{n} w_i x_i . \]</div>
 <p>Now collect the weights into one object, \(\mathbf{w} = (w_1, \ldots, w_n)\), and the inputs into another, \(\mathbf{x} = (x_1, \ldots, x_n)\) — two <strong>vectors</strong>, each a list of \(n\) numbers. Then the whole sum has a name and a symbol:</p>
 <div class="math">\[ \mathbf{w} \cdot \mathbf{x} \qquad\text{the \alert{inner product} of $\mathbf{w}$ and $\mathbf{x}$.} \]</div>
@@ -312,7 +312,7 @@ table.tt th { background:#f0f4f8; }
 <li>You chose parameters for AND and described the procedure. How could that procedure be implemented for a larger number of inputs?</li>
 <li>Which difficulty arose when you tried to fit XOR, and what might explain it?</li>
 </ul>
-<h2 class="act" id="act-4">Act 4. Practice</h2>
+<h2 class="act" id="act-4">D. Practice</h2>
 <h3 id="s-4-1">4.1 Parameters and the decision boundary</h3>
 <p><strong>Multiple choice.</strong> A threshold neuron has four numerical input features, a nonzero weight vector, and a trainable bias. How many trainable parameters does it have, and what kind of decision boundary does it define?</p>
 <ol type="A">
@@ -334,9 +334,192 @@ table.tt th { background:#f0f4f8; }
 <h3 id="s-4-4">4.4 Changing the threshold</h3>
 <p><strong>Short explanation.</strong> Keep the weights fixed and increase the threshold. Does the boundary move parallel to itself or rotate? Can an input previously classified as \(0\) become classified as \(1\)? Explain.</p>
 <footer>
-<span>CS 301 · Meeting 2 · <a href="index.html">all meetings</a></span>
+<span>CS 301 · <a href="index.html">all readings</a></span>
 <span>Threshold Units and Decision Boundaries</span>
 </footer>
 </main>
+<!-- CS301 contents -->
+<style>/* Keep all navigation outside the printed text. */
+#reader-rail, #reader-bar, #reader-dialog { display:none }
+@media screen {
+  :root { --rail-width:clamp(268px,23vw,320px); --rail-blue:#174f96 }
+  .reader-ui, .reader-ui * { box-sizing:border-box }
+  .reader-ui { color:#253953; font:14px/1.4 system-ui,sans-serif; text-align:left }
+  .reader-ui button, .reader-ui select {
+    font:inherit; color:inherit; background:white; border:1px solid #cdd9e7;
+    border-radius:6px; cursor:pointer; padding:8px; min-height:36px;
+  }
+  .reader-ui :focus-visible { outline:3px solid #3273bd; outline-offset:-3px }
+  .reader-ui button:hover, .reader-ui a:hover { background:#eef4fc; color:var(--rail-blue) }
+  .reader-ui .reader-head { display:flex; align-items:center; justify-content:space-between; gap:12px }
+  .reader-ui label { display:block; font-size:12px; font-weight:700; letter-spacing:.08em; color:var(--rail-blue) }
+  .reader-ui select { width:100%; margin:10px 0 20px; font-weight:500; text-overflow:ellipsis }
+  .reader-ui nav { display:flex; flex-direction:column; height:100%; padding:24px 16px 12px; background:#fafbfd }
+  .reader-ui .reader-list { overflow:auto; overscroll-behavior:contain; min-height:0; scrollbar-width:thin; padding:6px 0 }
+  .reader-ui .reader-row { display:flex; align-items:flex-start; margin-top:3px }
+  .reader-ui .reader-row button { flex:none; width:32px; background:transparent; border:0; font-size:18px; line-height:1 }
+  .reader-ui .reader-row button:hover { background:#e2ebf8 }
+  .reader-ui a { display:block; flex:1; color:#263c58; text-decoration:none; padding:8px 9px; border-left:3px solid transparent; font-weight:600; overflow-wrap:anywhere }
+  .reader-ui .reader-sub a { font-size:13px; color:#42536a; padding-left:22px; font-weight:400 }
+  .reader-ui a[aria-current] { background:#e5effc; color:#124d93; border-color:#1c5cab; font-weight:650 }
+  .reader-ui .reader-home { flex:none; border-top:1px solid #dce4ef; margin-top:8px; padding-top:12px; color:var(--rail-blue) }
+  #reader-rail { display:block; position:fixed; top:0; bottom:0; left:max(0px,calc((100vw - 1420px)/2)); width:var(--rail-width); border-right:1px solid #dde5ee }
+  body:has(#reader-rail) { padding-left:var(--rail-width) }
+  main.page :is(h1,h2,h3) { scroll-margin-top:20px }
+  @media (max-width:1140px) {
+    body:has(#reader-rail) { padding-left:0 }
+    #reader-rail { display:none }
+    #reader-bar { display:flex; position:sticky; top:0; z-index:50; background:white; border-bottom:1px solid #dce4ef; padding:6px 12px; gap:12px; align-items:center }
+    #reader-bar button { flex:none; color:var(--rail-blue); font-weight:600 }
+    #reader-bar span { white-space:nowrap; text-overflow:ellipsis; overflow:hidden }
+    #reader-dialog[open] { display:block; position:fixed; inset:0 auto 0 0; width:min(360px,92vw); max-width:none; height:100dvh; max-height:none; margin:0; padding:0; border:0 }
+    #reader-dialog::backdrop { background:rgb(12 29 49 / 36%) }
+    html:has(#reader-dialog[open]) { overflow:hidden }
+    main.page :is(h1,h2,h3) { scroll-margin-top:64px }
+  }
+  @media (min-width:1141px) { #reader-close { display:none } }
+}
+</style>
+<script type="application/json" id="reader-data">{"unit": "I", "current": "2.-Putting-the-Line-Where-It-Belongs.html", "readings": [["1.-The-Neuron-and-the-Gate.html", "The Neuron and the Gate"], ["2.-Putting-the-Line-Where-It-Belongs.html", "Threshold Units and Decision Boundaries"], ["3.-Confidence-Instead-of-Certainty.html", "Probabilities and the Sigmoid"], ["4.-The-Cost-of-Being-Wrong.html", "Likelihood and Cross-Entropy Loss"], ["5.-The-Neuron-Feels-Its-Way.html", "Parameter Search and the Gradient"], ["6.-Taught,-Not-Written.html", "Training with Gradient Descent"], ["7.-Deploying-the-Neuron.html", "Deploying the Neuron"], ["8.-More-Than-One-Neuron.html", "More Than One Neuron"]]}</script>
+<script>// The builder supplies the unit catalog. Keep the document usable without JS.
+(() => {
+  const {unit, current, readings} = JSON.parse(document.getElementById('reader-data').textContent);
+  const main = document.querySelector('main.page');
+  const rail = document.createElement('aside');
+  rail.id = 'reader-rail';
+  rail.className = 'reader-ui';
+  rail.innerHTML = `<nav aria-label="Reading navigation">
+    <div class="reader-head"><label for="reader-select">UNIT ${unit} READINGS</label>
+      <button id="reader-close" type="button">Close</button></div>
+    <select id="reader-select"></select>
+    <strong>On this page</strong><div class="reader-list"></div>
+    <a class="reader-home" href="#">↑ Back to top</a></nav>`;
+  const nav = rail.firstChild;
+  const list = nav.querySelector('.reader-list');
+  const select = nav.querySelector('select');
+  const nested = location.pathname.endsWith('/' + current.slice(0,-5) + '/' + current);
+  for (const [file, title] of readings) {
+    const url = nested ? '../' + file.slice(0,-5) + '/' + file : file;
+    select.add(new Option(title, url, file === current, file === current));
+  }
+  select.onchange = () => location.assign(select.value);
+  window.addEventListener('pageshow', () => {
+    select.selectedIndex = readings.findIndex(([file]) => file === current);
+  });
+
+  const bar = document.createElement('div');
+  bar.id = 'reader-bar';
+  bar.className = 'reader-ui';
+  bar.innerHTML = '<button type="button" aria-haspopup="dialog" aria-controls="reader-dialog">☰ Contents</button><span></span>';
+  const drawer = document.createElement('dialog');
+  drawer.id = 'reader-dialog';
+  drawer.className = 'reader-ui';
+  drawer.setAttribute('aria-label','Contents');
+  main.before(rail, bar, drawer);
+  const compact = matchMedia('(max-width:1140px)');
+  bar.firstChild.onclick = () => {
+    drawer.append(nav);
+    drawer.showModal();
+    reveal();
+  };
+  drawer.onclose = () => rail.append(nav);
+  drawer.onclick = e => { if (e.target === drawer) drawer.close(); };
+  nav.querySelector('#reader-close').onclick = () => drawer.close();
+  compact.onchange = () => { if (drawer.open) drawer.close(); };
+  nav.addEventListener('click', e => {
+    if (e.target.closest('a') && drawer.open) drawer.close();
+  });
+
+  const entries = [];
+  let group;
+  for (const h of main.querySelectorAll('h2, h3')) {
+    if (h.closest('figure,details,aside') || h.matches('h3') && (!group || h.querySelector('a[href^="#"]'))) continue;
+    const copy = h.cloneNode(true);
+    copy.querySelectorAll('.step,.open,[aria-hidden=true],a[href^="http"]').forEach(el => el.remove());
+    const label = copy.textContent.trim().replace(/\s+/g,' ');
+    if (!label) continue;
+    if (!h.id) {
+      let id = 'reading-section-' + (entries.length + 1);
+      while (document.getElementById(id)) id += '-x';
+      h.id = id;
+    }
+    const link = document.createElement('a');
+    link.href = '#' + encodeURIComponent(h.id);
+    link.textContent = label;
+    if (h.matches('h2')) {
+      const row = document.createElement('div');
+      row.className = 'reader-row';
+      row.append(link);
+      const sub = document.createElement('div');
+      sub.className = 'reader-sub';
+      sub.id = 'reader-sub-' + entries.length;
+      sub.hidden = true;
+      list.append(row, sub);
+      group = {row, sub, link};
+    } else {
+      if (!group.toggle) {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.setAttribute('aria-controls', group.sub.id);
+        button.setAttribute('aria-label', 'Subsections of ' + group.link.textContent);
+        const sub = group.sub;
+        group.toggle = open => {
+          sub.hidden = !open;
+          button.setAttribute('aria-expanded', String(open));
+          button.textContent = open ? '−' : '+';
+        };
+        const owner = group;
+        button.onclick = () => {
+          owner.toggle(sub.hidden);
+          markCurrent();
+        };
+        group.row.append(button);
+        owner.toggle(false);
+      }
+      group.sub.append(link);
+    }
+    entries.push({h, link, group});
+  }
+  let active, queued = false;
+  function markCurrent() {
+    list.querySelector('[aria-current]')?.removeAttribute('aria-current');
+    if (!active) return;
+    const link = active.group.sub.hidden ? active.group.link : active.link;
+    link.setAttribute('aria-current', 'location');
+  }
+  function reveal() {
+    if (!active || !list.clientHeight) return;
+    const link = active.group.sub.hidden ? active.group.link : active.link;
+    const r = link.getBoundingClientRect(), box = list.getBoundingClientRect();
+    if (r.top < box.top || r.bottom > box.bottom) list.scrollTop += r.top - box.top - box.height / 3;
+  }
+  function update() {
+    queued = false;
+    const cutoff = compact.matches ? 80 : 40;
+    // Short final sections cannot always reach the top of the viewport.
+    const bottom = scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
+    const target = bottom && entries.find(item => item.link.hash === location.hash &&
+      item.h.getBoundingClientRect().top >= 0);
+    const next = target || (bottom ? entries.at(-1) :
+      entries.findLast(item => item.h.getBoundingClientRect().top <= cutoff));
+    if (active === next) return;
+    if (next && active?.group !== next.group) next.group.toggle?.(true);
+    active = next;
+    markCurrent();
+    bar.lastChild.textContent = active?.link.textContent || main.querySelector('h1').textContent;
+    reveal();
+  }
+  function schedule() {
+    if (!queued) requestAnimationFrame(update);
+    queued = true;
+  }
+  bar.lastChild.textContent = main.querySelector('h1').textContent;
+  window.addEventListener('hashchange', schedule);
+  window.addEventListener('scroll', schedule, {passive:true});
+  new ResizeObserver(schedule).observe(main);
+  update();
+})();
+</script>
+<!-- /CS301 contents -->
 </body>
 </html>

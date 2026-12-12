@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Meeting 7. Deploying the Neuron — CS 301</title>
-<meta name="description" content="CS 301 Introduction to Data Science, NJIT. Course notes for meeting 7: Deploying the Neuron.">
+<title>Deploying the Neuron — CS 301</title>
+<meta name="description" content="CS 301 Introduction to Data Science, NJIT. Course notes on Deploying the Neuron.">
 <meta name="cs301-meeting" content="7">
 <meta name="cs301-title" content="Deploying the Neuron">
 <meta name="cs301-acts" content="Review The Gradient and the Loss Act 1 Input Preprocessing · Act 2 Mini-Batch Training · Act 3 Evaluation on Held-Out Data">
@@ -160,11 +160,11 @@ table.tt th { background:#f0f4f8; }
 <main class="page" id="main">
 <header class="titleblock">
 <p class="kicker">NJIT · CS 301 · INTRODUCTION TO DATA SCIENCE · FALL 2026 · UNIT I <a class="pdf" href="7.-Deploying-the-Neuron.pdf">PDF</a></p>
-<h1>Meeting 7. Deploying the Neuron</h1>
-<p class="acts">Review The Gradient and the Loss Act 1 Input Preprocessing · Act 2 Mini-Batch Training · Act 3 Evaluation on Held-Out Data</p>
+<h1>Deploying the Neuron</h1>
+<p class="acts">A. Review The Gradient and the Loss · B. Input Preprocessing · C. Mini-Batch Training · D. Evaluation on Held-Out Data</p>
 </header>
 <p>Training a unit gives us weights and a bias. Using it on new data also requires consistent input preparation and evidence that its predictions generalize. This meeting studies input scaling, updates computed from small batches, and evaluation on days kept out of training.</p>
-<h2 class="act" id="act-0">Act 0. Review: the gradient and the loss</h2>
+<h2 class="act" id="act-0">A. Review: the gradient and the loss</h2>
 <h3 id="s-0-1">0.1 Probabilities, row costs, and the mean loss</h3>
 <p>At temperature 1, the unit computes</p>
 <div class="math">\[ s_i=\mathbf{w}\cdot\mathbf{x}_i+b=\mathbf{w}\cdot\mathbf{x}_i-\theta, \qquad \hat y_i=\sigma(s_i)=\frac{1}{1+e^{-s_i}}. \]</div>
@@ -201,7 +201,7 @@ table.tt th { background:#f0f4f8; }
 <div class="math">\[ \sigma\!\left(\frac{\mathbf{w}\cdot\mathbf{x}-\theta}{T}\right) =\sigma\!\left(\frac{\mathbf{w}}{T}\cdot\mathbf{x}-\frac{\theta}{T}\right). \]</div>
 <p>We therefore use \(T=1\) while training the parameters. Multiplying both \(\mathbf{w}\) and \(\theta\) by a positive factor \(k\) leaves the decision boundary in place and multiplies every score by \(k\). As \(k\) grows, a row strictly on the correct side has cost approaching zero. A row strictly on the wrong side has cost increasing without bound. A row on the boundary keeps output \(1/2\) and cost \(\ln2\).</p>
 <p>A line can strictly separate the AND labels, so scaling a separating unit drives its loss toward zero. Finite sigmoid parameters never attain zero loss. Conflicting labels at identical weather inputs prevent zero loss for a model using only those inputs. These observations concern scaling a fixed boundary; training can also move or rotate it.</p>
-<h2 class="act" id="act-1">Act 1. Input preprocessing</h2>
+<h2 class="act" id="act-1">B. Input preprocessing</h2>
 <h3 id="s-1-1">1.1 Choosing and rescaling the inputs</h3>
 <p>An input filter determines what reaches the unit and in what numerical form. Our weather model uses the day’s high and low temperatures to classify the warm or cold half of the year. The date defines the label and the chronological split, but is never an input. We classify the season from observed temperatures; we do not forecast temperatures.</p>
 <p>Feature selection and rescaling are separate choices. Here we keep the same two features and change their scale. Standardization expresses the selected measurements relative to their training means and standard deviations.</p>
@@ -248,7 +248,7 @@ table.tt th { background:#f0f4f8; }
 <p>For the fitted unit, the boundary in degrees is approximately</p>
 <div class="math">\[ 0.0469h+0.2042l-12.91=0. \]</div>
 <p>The deployed model includes both the fitted parameters and the four training statistics. Every new day passes through that same filter.</p>
-<h2 class="act" id="act-2">Act 2. Mini-batch training</h2>
+<h2 class="act" id="act-2">C. Mini-batch training</h2>
 <h3 id="s-2-1">2.1 Updating from a sample of rows</h3>
 <p>A full-batch update computes gradient contributions from every training row before changing the parameters. A mini-batch update uses a smaller sample to estimate the gradient, updates the parameters, and continues with another batch. A sampled gradient provides an estimate of the full gradient at the current setting.</p>
 <h3 id="s-2-2">2.2 Batches and epochs</h3>
@@ -303,7 +303,7 @@ table.tt th { background:#f0f4f8; }
 <p>Momentum retains part of the previous update. Let \(\mathbf{u}\) collect the weights and bias, and initialize an update vector \(\mathbf{v}=0\). For the current gradient \(g\), use</p>
 <div class="math">\[ \mathbf{v}\leftarrow\beta\mathbf{v}-\eta g, \qquad \mathbf{u}\leftarrow\mathbf{u}+\mathbf{v}, \qquad 0\le\beta&lt;1. \]</div>
 <p>Directions that persist across updates accumulate; alternating directions can partly cancel. Older updates retain influence with successive factors of \(\beta\). In the standardized full-batch experiment at \(\eta=0.2\), loss after 10 steps is \(0.3952\) without momentum and \(0.2318\) with \(\beta=0.9\). This illustrates a possible improvement; momentum does not guarantee a loss decrease at every step.</p>
-<h2 class="act" id="act-3">Act 3. Evaluation on held-out data</h2>
+<h2 class="act" id="act-3">D. Evaluation on held-out data</h2>
 <h3 id="s-3-1">3.1 Training, validation, and test data</h3>
 <p>A low loss on the training days describes how well the unit fits those days. Deployment requires predictions on other days. We therefore separate data used to fit the parameters from data used to evaluate them and guide choices:</p>
 <div class="tables">
@@ -368,7 +368,7 @@ table.tt th { background:#f0f4f8; }
 <p>The test accuracy describes performance on 2022–2024. It helps estimate performance on later days if their relationship between inputs and labels remains similar; it is not a guarantee about every future period.</p>
 <p>There is a limitation to this course example. The earlier whole-dataset experiments and warm November examples already used days from the test years. This training run excludes them from fitting and selection, but they are not entirely untouched data in the course’s development. In a new project, reserve the test set before exploring the data or making model choices. Revising the model in response to test results makes those results part of model selection.</p>
 <p>A truth table enumerates every possible input of a Boolean gate, so checking every row verifies the gate on its entire domain. Weather observations are a sample. We cannot check all future days, and taking more training steps cannot resolve conflicting labels at identical inputs. The fitted filter, the training procedure, and the evaluation split all matter when interpreting what a trained unit can do.</p>
-<h2 class="act" id="act-4">Act 4. Practice</h2>
+<h2 class="act" id="act-4">E. Practice</h2>
 <h3 id="s-4-1">4.1 Standardizing a new observation</h3>
 <p><strong>Short calculation and explanation.</strong> A feature had training-set mean \(20\) and standard deviation \(5\). A new observation has value \(30\). What standardized value should be passed to the deployed model? Explain why the saved training statistics must be used.</p>
 <h3 id="s-4-2">4.2 Training, validation, and test data</h3>
@@ -399,9 +399,192 @@ table.tt th { background:#f0f4f8; }
 <li>Smaller batches do not necessarily make an epoch faster.</li>
 </ol>
 <footer>
-<span>CS 301 · Meeting 7 · <a href="index.html">all meetings</a></span>
+<span>CS 301 · <a href="index.html">all readings</a></span>
 <span>Deploying the Neuron</span>
 </footer>
 </main>
+<!-- CS301 contents -->
+<style>/* Keep all navigation outside the printed text. */
+#reader-rail, #reader-bar, #reader-dialog { display:none }
+@media screen {
+  :root { --rail-width:clamp(268px,23vw,320px); --rail-blue:#174f96 }
+  .reader-ui, .reader-ui * { box-sizing:border-box }
+  .reader-ui { color:#253953; font:14px/1.4 system-ui,sans-serif; text-align:left }
+  .reader-ui button, .reader-ui select {
+    font:inherit; color:inherit; background:white; border:1px solid #cdd9e7;
+    border-radius:6px; cursor:pointer; padding:8px; min-height:36px;
+  }
+  .reader-ui :focus-visible { outline:3px solid #3273bd; outline-offset:-3px }
+  .reader-ui button:hover, .reader-ui a:hover { background:#eef4fc; color:var(--rail-blue) }
+  .reader-ui .reader-head { display:flex; align-items:center; justify-content:space-between; gap:12px }
+  .reader-ui label { display:block; font-size:12px; font-weight:700; letter-spacing:.08em; color:var(--rail-blue) }
+  .reader-ui select { width:100%; margin:10px 0 20px; font-weight:500; text-overflow:ellipsis }
+  .reader-ui nav { display:flex; flex-direction:column; height:100%; padding:24px 16px 12px; background:#fafbfd }
+  .reader-ui .reader-list { overflow:auto; overscroll-behavior:contain; min-height:0; scrollbar-width:thin; padding:6px 0 }
+  .reader-ui .reader-row { display:flex; align-items:flex-start; margin-top:3px }
+  .reader-ui .reader-row button { flex:none; width:32px; background:transparent; border:0; font-size:18px; line-height:1 }
+  .reader-ui .reader-row button:hover { background:#e2ebf8 }
+  .reader-ui a { display:block; flex:1; color:#263c58; text-decoration:none; padding:8px 9px; border-left:3px solid transparent; font-weight:600; overflow-wrap:anywhere }
+  .reader-ui .reader-sub a { font-size:13px; color:#42536a; padding-left:22px; font-weight:400 }
+  .reader-ui a[aria-current] { background:#e5effc; color:#124d93; border-color:#1c5cab; font-weight:650 }
+  .reader-ui .reader-home { flex:none; border-top:1px solid #dce4ef; margin-top:8px; padding-top:12px; color:var(--rail-blue) }
+  #reader-rail { display:block; position:fixed; top:0; bottom:0; left:max(0px,calc((100vw - 1420px)/2)); width:var(--rail-width); border-right:1px solid #dde5ee }
+  body:has(#reader-rail) { padding-left:var(--rail-width) }
+  main.page :is(h1,h2,h3) { scroll-margin-top:20px }
+  @media (max-width:1140px) {
+    body:has(#reader-rail) { padding-left:0 }
+    #reader-rail { display:none }
+    #reader-bar { display:flex; position:sticky; top:0; z-index:50; background:white; border-bottom:1px solid #dce4ef; padding:6px 12px; gap:12px; align-items:center }
+    #reader-bar button { flex:none; color:var(--rail-blue); font-weight:600 }
+    #reader-bar span { white-space:nowrap; text-overflow:ellipsis; overflow:hidden }
+    #reader-dialog[open] { display:block; position:fixed; inset:0 auto 0 0; width:min(360px,92vw); max-width:none; height:100dvh; max-height:none; margin:0; padding:0; border:0 }
+    #reader-dialog::backdrop { background:rgb(12 29 49 / 36%) }
+    html:has(#reader-dialog[open]) { overflow:hidden }
+    main.page :is(h1,h2,h3) { scroll-margin-top:64px }
+  }
+  @media (min-width:1141px) { #reader-close { display:none } }
+}
+</style>
+<script type="application/json" id="reader-data">{"unit": "I", "current": "7.-Deploying-the-Neuron.html", "readings": [["1.-The-Neuron-and-the-Gate.html", "The Neuron and the Gate"], ["2.-Putting-the-Line-Where-It-Belongs.html", "Threshold Units and Decision Boundaries"], ["3.-Confidence-Instead-of-Certainty.html", "Probabilities and the Sigmoid"], ["4.-The-Cost-of-Being-Wrong.html", "Likelihood and Cross-Entropy Loss"], ["5.-The-Neuron-Feels-Its-Way.html", "Parameter Search and the Gradient"], ["6.-Taught,-Not-Written.html", "Training with Gradient Descent"], ["7.-Deploying-the-Neuron.html", "Deploying the Neuron"], ["8.-More-Than-One-Neuron.html", "More Than One Neuron"]]}</script>
+<script>// The builder supplies the unit catalog. Keep the document usable without JS.
+(() => {
+  const {unit, current, readings} = JSON.parse(document.getElementById('reader-data').textContent);
+  const main = document.querySelector('main.page');
+  const rail = document.createElement('aside');
+  rail.id = 'reader-rail';
+  rail.className = 'reader-ui';
+  rail.innerHTML = `<nav aria-label="Reading navigation">
+    <div class="reader-head"><label for="reader-select">UNIT ${unit} READINGS</label>
+      <button id="reader-close" type="button">Close</button></div>
+    <select id="reader-select"></select>
+    <strong>On this page</strong><div class="reader-list"></div>
+    <a class="reader-home" href="#">↑ Back to top</a></nav>`;
+  const nav = rail.firstChild;
+  const list = nav.querySelector('.reader-list');
+  const select = nav.querySelector('select');
+  const nested = location.pathname.endsWith('/' + current.slice(0,-5) + '/' + current);
+  for (const [file, title] of readings) {
+    const url = nested ? '../' + file.slice(0,-5) + '/' + file : file;
+    select.add(new Option(title, url, file === current, file === current));
+  }
+  select.onchange = () => location.assign(select.value);
+  window.addEventListener('pageshow', () => {
+    select.selectedIndex = readings.findIndex(([file]) => file === current);
+  });
+
+  const bar = document.createElement('div');
+  bar.id = 'reader-bar';
+  bar.className = 'reader-ui';
+  bar.innerHTML = '<button type="button" aria-haspopup="dialog" aria-controls="reader-dialog">☰ Contents</button><span></span>';
+  const drawer = document.createElement('dialog');
+  drawer.id = 'reader-dialog';
+  drawer.className = 'reader-ui';
+  drawer.setAttribute('aria-label','Contents');
+  main.before(rail, bar, drawer);
+  const compact = matchMedia('(max-width:1140px)');
+  bar.firstChild.onclick = () => {
+    drawer.append(nav);
+    drawer.showModal();
+    reveal();
+  };
+  drawer.onclose = () => rail.append(nav);
+  drawer.onclick = e => { if (e.target === drawer) drawer.close(); };
+  nav.querySelector('#reader-close').onclick = () => drawer.close();
+  compact.onchange = () => { if (drawer.open) drawer.close(); };
+  nav.addEventListener('click', e => {
+    if (e.target.closest('a') && drawer.open) drawer.close();
+  });
+
+  const entries = [];
+  let group;
+  for (const h of main.querySelectorAll('h2, h3')) {
+    if (h.closest('figure,details,aside') || h.matches('h3') && (!group || h.querySelector('a[href^="#"]'))) continue;
+    const copy = h.cloneNode(true);
+    copy.querySelectorAll('.step,.open,[aria-hidden=true],a[href^="http"]').forEach(el => el.remove());
+    const label = copy.textContent.trim().replace(/\s+/g,' ');
+    if (!label) continue;
+    if (!h.id) {
+      let id = 'reading-section-' + (entries.length + 1);
+      while (document.getElementById(id)) id += '-x';
+      h.id = id;
+    }
+    const link = document.createElement('a');
+    link.href = '#' + encodeURIComponent(h.id);
+    link.textContent = label;
+    if (h.matches('h2')) {
+      const row = document.createElement('div');
+      row.className = 'reader-row';
+      row.append(link);
+      const sub = document.createElement('div');
+      sub.className = 'reader-sub';
+      sub.id = 'reader-sub-' + entries.length;
+      sub.hidden = true;
+      list.append(row, sub);
+      group = {row, sub, link};
+    } else {
+      if (!group.toggle) {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.setAttribute('aria-controls', group.sub.id);
+        button.setAttribute('aria-label', 'Subsections of ' + group.link.textContent);
+        const sub = group.sub;
+        group.toggle = open => {
+          sub.hidden = !open;
+          button.setAttribute('aria-expanded', String(open));
+          button.textContent = open ? '−' : '+';
+        };
+        const owner = group;
+        button.onclick = () => {
+          owner.toggle(sub.hidden);
+          markCurrent();
+        };
+        group.row.append(button);
+        owner.toggle(false);
+      }
+      group.sub.append(link);
+    }
+    entries.push({h, link, group});
+  }
+  let active, queued = false;
+  function markCurrent() {
+    list.querySelector('[aria-current]')?.removeAttribute('aria-current');
+    if (!active) return;
+    const link = active.group.sub.hidden ? active.group.link : active.link;
+    link.setAttribute('aria-current', 'location');
+  }
+  function reveal() {
+    if (!active || !list.clientHeight) return;
+    const link = active.group.sub.hidden ? active.group.link : active.link;
+    const r = link.getBoundingClientRect(), box = list.getBoundingClientRect();
+    if (r.top < box.top || r.bottom > box.bottom) list.scrollTop += r.top - box.top - box.height / 3;
+  }
+  function update() {
+    queued = false;
+    const cutoff = compact.matches ? 80 : 40;
+    // Short final sections cannot always reach the top of the viewport.
+    const bottom = scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
+    const target = bottom && entries.find(item => item.link.hash === location.hash &&
+      item.h.getBoundingClientRect().top >= 0);
+    const next = target || (bottom ? entries.at(-1) :
+      entries.findLast(item => item.h.getBoundingClientRect().top <= cutoff));
+    if (active === next) return;
+    if (next && active?.group !== next.group) next.group.toggle?.(true);
+    active = next;
+    markCurrent();
+    bar.lastChild.textContent = active?.link.textContent || main.querySelector('h1').textContent;
+    reveal();
+  }
+  function schedule() {
+    if (!queued) requestAnimationFrame(update);
+    queued = true;
+  }
+  bar.lastChild.textContent = main.querySelector('h1').textContent;
+  window.addEventListener('hashchange', schedule);
+  window.addEventListener('scroll', schedule, {passive:true});
+  new ResizeObserver(schedule).observe(main);
+  update();
+})();
+</script>
+<!-- /CS301 contents -->
 </body>
 </html>
