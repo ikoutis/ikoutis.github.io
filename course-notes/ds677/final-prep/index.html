@@ -1,0 +1,1108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Review all 82 questions from the DS 677 Deep Learning module quizzes at NJIT. Reveal answers and explanations individually or together.">
+<title>Final exam practice · DS 677 Deep Learning</title>
+<style>*{box-sizing:border-box}
+:root{--ink:#112943;--muted:#4c6079;--blue:#184eae;--line:#d7e0ec;--paper:#f6f8fb;--hint:#e7efff;--green:#09604f;--red:#9f2c26;--bar:72px;--sans:system-ui,-apple-system,"Segoe UI",sans-serif;--serif:Georgia,"Times New Roman",serif;color-scheme:light;scroll-padding-top:calc(var(--bar) + 20px)}
+body{background:var(--paper);margin:0;color:var(--ink);font:1rem/1.55 var(--sans);overflow-wrap:anywhere}
+.symbols{position:absolute;height:0;width:0}
+.icon{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.js,[hidden]{display:none!important}
+.ready .js:not([hidden]){display:flex!important}
+.sr,.skip:not(:focus){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip:focus{position:fixed;top:8px;left:8px;padding:12px;color:#fff;background:var(--blue);z-index:20}
+.wrap{width:min(1152px,92%);margin:auto}
+h1,h2,h3,p,figure{margin:0}
+h1,h2,h3{line-height:1.2;text-wrap:pretty}
+a{color:var(--blue);text-underline-offset:3px}
+button,summary,select,input{font:inherit;color:inherit}
+button,summary,select,.option,input[type=radio],input[type=checkbox]{cursor:pointer}
+button,summary{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:600 .9rem/1.3 var(--sans);padding:10px 13px;border:1px solid transparent;background:none;border-radius:7px;color:var(--blue)}
+button:hover,summary:hover{background:var(--hint)}
+:focus-visible,.select:focus-within{outline:3px solid #245ac2;outline-offset:3px}
+main:focus{outline:none}
+button:disabled{opacity:.6;cursor:default}
+.primary,.primary:hover{color:white;background:var(--blue);padding-inline:17px}
+.primary:hover{background:#123d92}
+header{background:white}
+.topbar,.brand,.term,.bar,.intro,.actions,.sectionhead,.qtop,footer{display:flex;align-items:center;justify-content:space-between}
+.topbar{min-height:58px}
+.brand,.term{gap:15px;font-weight:600}
+.brand span,.meta{font-size:.83rem;color:var(--blue);font-weight:750;letter-spacing:.065em}
+.brand i,.term i{height:17px;width:1px;background:#bdccdc}
+.term{font-size:.82rem;font-weight:550;color:var(--muted)}
+.hero{background:linear-gradient(105deg,#edf4ff,#eaf2fe 55%,#dfecfb);border-block:1px solid #cedef1}
+.intro{gap:30px;padding:31px 0 34px}
+h1{font:normal clamp(2.35rem,4.5vw,3.55rem)/1.12 var(--serif);letter-spacing:-.037em}
+.intro p{margin-top:13px;color:#334a66;max-width:54ch;font-size:1.06rem}
+.network{width:33%;min-width:225px;max-width:360px;flex:none}
+.network .active{fill:var(--blue);stroke:var(--blue)}
+.tools{position:sticky;top:0;z-index:5;background:white;box-shadow:0 1px 0 var(--line);flex-direction:column}
+.bar{min-height:var(--bar);gap:12px}
+.progress{display:flex;align-items:center;gap:17px;font-size:.88rem;font-weight:600;font-variant-numeric:tabular-nums}
+progress{width:clamp(90px,14vw,170px);height:6px;appearance:none;background:#dfe7f4;border-radius:9px;border:0;overflow:hidden;color:var(--blue);accent-color:var(--blue)}
+progress::-webkit-progress-bar{background:#dfe7f4}
+progress::-webkit-progress-value{background:var(--blue);border-radius:6px}
+progress::-moz-progress-bar{background:var(--blue)}
+.actions{gap:8px}
+#reset,#print-page{color:var(--muted);padding-inline:9px}
+#saved{color:var(--ink);border-color:#c7d4e4}
+#saved-count{margin-left:3px;font-weight:650;color:var(--blue)}
+#saved[aria-pressed=true]{border-color:var(--blue);background:#eaf1ff}
+button[aria-pressed=true] .icon{fill:var(--blue);stroke:var(--blue)}
+.jump{display:none}
+.layout{display:grid;grid-template-columns:minmax(230px,26%) minmax(0,1fr);gap:clamp(26px,4vw,60px);align-items:start;margin-top:34px}
+aside{position:sticky;top:calc(var(--bar) + 27px);max-height:calc(100dvh - var(--bar) - 44px);overflow-y:auto;padding:5px 8px 6px 4px;scrollbar-width:thin;scrollbar-color:#b7c8df transparent}
+nav h2{margin:2px 10px 14px;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+nav a{display:grid;grid-template-columns:34px 1fr 18px;align-items:baseline;gap:6px;min-height:37px;padding:8px 10px;line-height:1.36;font-size:.905rem;color:#2b425e;text-decoration:none;border-radius:6px}
+nav b,nav small{font-size:.78rem;color:var(--muted);font-variant-numeric:tabular-nums}
+nav small{text-align:right}
+nav a:hover{background:#e8eef7}
+nav a[aria-current]{font-weight:650;background:#dfebff;color:#124397}
+nav a[aria-current] b,nav a[aria-current] small{color:inherit}
+#storage{margin:16px 10px 0;padding-top:14px;border-top:1px solid var(--line);color:var(--muted);font-size:.8rem}
+.module+.module{margin-top:46px}
+.sectionhead{margin-bottom:18px;gap:18px;align-items:end}
+.meta{font-size:.79rem}
+.meta span{font-weight:500;border-left:1px solid #bbc9dc;margin-left:8px;padding-left:10px;color:var(--muted);letter-spacing:.015em}
+h2{font-size:clamp(1.28rem,2.15vw,1.7rem);font-weight:650;letter-spacing:-.028em}
+.sectionhead h2{margin-top:6px}
+.group-reveal{font-size:.865rem;white-space:nowrap;padding:9px 10px;flex:none}
+.card,dialog,#review{border:1px solid var(--line);border-radius:13px;padding:20px clamp(18px,2.4vw,30px) 22px;background:#fff;box-shadow:0 2px 3px #152e5105}
+.card+.card{margin-top:16px}
+.qtop{margin:-4px -8px 10px 0;gap:12px}
+h3{color:var(--blue);font-weight:700;font-size:.83rem;letter-spacing:.025em}
+h3 span{color:var(--muted);font-weight:500;display:inline-block;letter-spacing:0}
+h3 span:before{content:"·";margin-inline:9px;font-weight:800}
+.save{color:#5a708d;padding:8px}
+.prompt{font:1.28rem/1.52 var(--serif);color:#142b46}
+.prompt p+p{margin-top:.72em}
+.choices,.pairs{display:grid;gap:9px;margin-top:19px}
+.binary{grid-template-columns:repeat(2,minmax(0,1fr))}
+.option{display:flex;align-items:flex-start;gap:11px;padding:12px 15px;border:1px solid #cbd6e4;border-radius:8px;font-size:.98rem;line-height:1.5;background:#fff}
+.option span{flex:1}
+.option .icon{display:none;margin-top:2px}
+.option:hover{border-color:#759adc;background:#f4f8ff}
+.option:has(input:checked),.option:focus-within{background:#edf4ff;border-color:#3868ba}
+input[type=radio],input[type=checkbox]{margin:3px 0 0;accent-color:var(--blue);width:18px;height:18px;flex:none}
+.pairs>div{display:grid;grid-template-columns:1fr minmax(0,1.25fr);align-items:center;gap:15px}
+.select{display:inline-block;vertical-align:middle;position:relative;max-width:100%;line-height:1.38}
+select,input[type=text],.mirror{background:#f7faff;border:1px solid #acbdd7;border-radius:7px;color:#213d65;max-width:100%;padding:8px 11px;font:500 1rem/1.4 var(--sans)}
+.mirror{display:block;padding-right:32px;min-height:40px;pointer-events:none}
+.mirror:after{position:absolute;right:13px;top:calc(50% - 6px);content:"";border:solid #456285;border-width:0 2px 2px 0;padding:3px;transform:rotate(45deg)}
+.select:has(.mirror) select{opacity:0;position:absolute;inset:0;width:100%;height:100%}
+.prompt .select,.prompt input[type=text]{margin:3px 1px}
+input[type=text]{width:14em}
+input::placeholder{color:#536581;font-weight:400}
+input[inputmode=decimal]{margin-top:16px}
+.card:has(details[open]) .right{background:#effaf5;color:var(--green);border-color:#40947b}
+.card:has(details[open]) .wrong{background:#fff1ee;color:var(--red);border-color:#c46e63}
+.card:has(details[open]) .option.right .icon,.card:has(details[open]) .option.wrong .icon{display:block}
+details{margin:16px 0 -6px}
+summary{list-style:none;margin-left:-8px;padding:9px}
+summary::-webkit-details-marker{display:none}
+.opened,details[open] .closed{display:none}
+details[open] .opened{display:inline}
+.answer{margin:12px 0 5px;padding:17px 19px;background:#eef8f5;border-left:4px solid #16816a;border-radius:2px 8px 8px 2px;color:#14483f}
+.answer .result{font-weight:750;color:var(--green);font-size:.9rem;margin-bottom:5px}
+.answer ul{margin:.4em 0;padding-left:1.4em}
+.answer li+li{margin-top:4px}
+.answer .why{color:#234741;border-top:1px solid #c9e4dc;padding-top:10px;margin-top:11px;font-size:.96rem}
+.matrices{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:20px 32px;margin-top:18px;text-align:center}
+.matrices table{border-collapse:collapse;font-variant-numeric:tabular-nums}
+.matrices caption{caption-side:top;font-size:.85rem;font-weight:650;padding-bottom:7px;white-space:nowrap}
+.matrices td{height:35px;min-width:35px;border:1px solid #92a8c5}
+.matrices table:first-child tr:nth-child(-n+3) td:nth-child(-n+3),.matrices table:nth-child(2) td,.matrices table:nth-child(3) tr:first-child td:first-child{background:#e2efff}
+figcaption{flex-basis:100%;font-size:.86rem;color:var(--muted)}
+footer{gap:16px;flex-wrap:wrap;padding:38px 0;font-size:.9rem;color:var(--muted)}
+dialog{width:min(430px,94%);color:var(--ink);margin:auto;padding:26px;border:0}
+dialog::backdrop{background:#10244670}
+dialog p,#review p{margin:14px 0}
+dialog form{display:flex;justify-content:flex-end;gap:10px}
+#review{margin-bottom:26px}
+#review button{padding-left:0}
+@media(max-width:900px){
+ :root{--bar:118px}
+ .bar{min-height:66px}
+ .intro{padding-block:26px}
+ .intro p{font-size:1rem}
+ .layout{display:block;max-width:790px;margin-top:24px}
+ aside{position:static;max-height:none}
+ .ready aside{display:none}
+ .jump{display:flex;align-items:center;gap:12px;padding-bottom:12px;color:var(--muted);font-size:.875rem}
+ .jump select{flex:1;min-width:0;padding:7px;font-size:.96rem}
+ .progress{gap:4px;flex-direction:column;align-items:flex-start}
+ #reset span{display:none}
+}
+@media(max-width:620px){
+ :root{--bar:145px}
+ .brand,.term{gap:8px;font-size:.85rem}
+ .term{font-size:.76rem}
+ .topbar{min-height:48px}
+ .network{display:none}
+ .intro{padding-block:20px}
+ .intro p{font-size:.95rem;margin-top:9px}
+ .bar{display:block;padding-top:10px}
+ .progress{flex-direction:row;align-items:center;gap:12px;font-size:.8rem}
+ progress{flex:1}
+ .actions{gap:5px;margin:8px 0 10px}
+ .actions button{padding:9px 8px;font-size:.84rem;gap:6px}
+ #print-page{display:none}
+ .actions .primary{flex:1;max-width:230px}
+ .sectionhead{gap:8px;margin-bottom:13px;align-items:center;position:relative}
+ .sectionhead h2{font-size:1.28rem;margin-top:11px}
+ .group-reveal{position:absolute;top:-8px;right:0;padding-right:2px}
+ .prompt{font-size:1.15rem}
+ .card{padding:13px 16px 17px;border-radius:10px}
+ .qtop{margin-bottom:5px}
+ h3{font-size:.78rem}
+ h3 span:before{margin-inline:6px}
+ .icon{width:17px;height:17px}
+ .choices{gap:8px;margin-top:13px}
+ .option{font-size:.94rem;padding:11px;gap:8px}
+ .pairs>div{grid-template-columns:minmax(0,1fr);gap:5px}
+ .pairs{gap:16px}
+ .answer{padding:12px}
+ .module+.module{margin-top:35px}
+ .matrices{gap:13px}
+ .matrices td{min-width:29px;height:29px}
+ details{margin-top:11px}
+}
+@media(max-width:370px){.actions .primary .icon{display:none}.term i{display:none}.term{gap:4px}.actions button{padding-inline:6px}.brand{gap:5px}}
+@media(forced-colors:active){.select:has(.mirror) select{opacity:1;position:static}.mirror{display:none}button{border:1px solid}}
+@media print{
+ :root{--bar:0}
+ body,.hero{background:white}
+ body{font-size:11pt}
+ .intro{padding:10px 0}
+ h1{font-size:24pt}
+ .layout{display:block;margin-top:15px}
+ .wrap{width:100%}
+ aside,.network,.ready .js:not([hidden]),summary,footer,.intro p{display:none!important}
+ .card{break-inside:avoid;padding:10px;box-shadow:none}
+ .prompt{font-size:12pt}
+ .sectionhead{break-after:avoid}
+ .choice,.option{padding:4px}
+ .answer{margin-top:0}
+}
+</style>
+</head>
+<body>
+<svg class="symbols" aria-hidden="true">
+<symbol viewBox="0 0 24 24" id="eye"><path d="M2 12Q6 4.4 12 4.4T22 12Q18 19.6 12 19.6T2 12Z"/><circle cx="12" cy="12" r="3.1"/></symbol>
+<symbol viewBox="0 0 24 24" id="bookmark"><path d="M5 4a1.5 1.5 0 0 1 1.5-1.5h11A1.5 1.5 0 0 1 19 4v17l-7-4.7L5 21Z"/></symbol>
+<symbol viewBox="0 0 24 24" id="tick"><path d="m4 13 5 5L20 6"/></symbol>
+<symbol viewBox="0 0 24 24" id="cross"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+<symbol viewBox="0 0 24 24" id="print"><path d="M6 9V3h12v6m-12 9H3V9h18v9h-3M6 14h12v7H6Z"/></symbol>
+<symbol viewBox="0 0 24 24" id="reset-icon"><path d="M3 5v6h6M3 11a9 9 0 1 1 2.3 7.1"/></symbol>
+</svg>
+<a href="#questions" class="skip">Skip to questions</a>
+<header id="top">
+<div class="wrap topbar">
+<div class="brand"><span>DS 677</span><i></i>Deep Learning</div>
+<div class="term">NJIT <i></i> Fall 2026</div>
+</div>
+<div class="hero"><div class="wrap intro">
+<div><h1>Final exam practice</h1>
+<p>82 questions from all 15 module quizzes. Try a question or reveal the answer right away for a short explanation.</p></div>
+<svg class="network" viewBox="0 0 380 156" fill="none" aria-hidden="true">
+<path d="M30 18L110 15M30 18L110 57M30 18L110 99M30 18L110 141M30 78L110 15M30 78L110 57M30 78L110 99M30 78L110 141M30 138L110 15M30 138L110 57M30 138L110 99M30 138L110 141M110 15L190 10M110 15L190 44M110 15L190 78M110 15L190 112M110 15L190 146M110 57L190 10M110 57L190 44M110 57L190 78M110 57L190 112M110 57L190 146M110 99L190 10M110 99L190 44M110 99L190 78M110 99L190 112M110 99L190 146M110 141L190 10M110 141L190 44M110 141L190 78M110 141L190 112M110 141L190 146M190 10L270 15M190 10L270 57M190 10L270 99M190 10L270 141M190 44L270 15M190 44L270 57M190 44L270 99M190 44L270 141M190 78L270 15M190 78L270 57M190 78L270 99M190 78L270 141M190 112L270 15M190 112L270 57M190 112L270 99M190 112L270 141M190 146L270 15M190 146L270 57M190 146L270 99M190 146L270 141M270 15L350 18M270 15L350 78M270 15L350 138M270 57L350 18M270 57L350 78M270 57L350 138M270 99L350 18M270 99L350 78M270 99L350 138M270 141L350 18M270 141L350 78M270 141L350 138" stroke="#91afd8" stroke-width="1" opacity=".7"/>
+<path d="M30 78L110 99 190 44 270 57 350 138" stroke="#2454bf" stroke-width="2.3"/>
+<g stroke="#3b69ab" stroke-width="1.8" fill="#f0f7ff"><circle cx="30" cy="18" r="6.3" class=""/><circle cx="30" cy="78" r="6.3" class="active"/><circle cx="30" cy="138" r="6.3" class=""/><circle cx="110" cy="15" r="6.3" class=""/><circle cx="110" cy="57" r="6.3" class=""/><circle cx="110" cy="99" r="6.3" class="active"/><circle cx="110" cy="141" r="6.3" class=""/><circle cx="190" cy="10" r="6.3" class=""/><circle cx="190" cy="44" r="6.3" class="active"/><circle cx="190" cy="78" r="6.3" class=""/><circle cx="190" cy="112" r="6.3" class=""/><circle cx="190" cy="146" r="6.3" class=""/><circle cx="270" cy="15" r="6.3" class=""/><circle cx="270" cy="57" r="6.3" class="active"/><circle cx="270" cy="99" r="6.3" class=""/><circle cx="270" cy="141" r="6.3" class=""/><circle cx="350" cy="18" r="6.3" class=""/><circle cx="350" cy="78" r="6.3" class=""/><circle cx="350" cy="138" r="6.3" class="active"/></g>
+</svg>
+</div></div>
+</header>
+<div class="tools js" role="region" aria-label="Practice controls"><div class="wrap bar">
+<div class="progress"><span id="totals">0 of 82 answered</span><progress id="progress" aria-label="Questions answered" max="82" value="0"></progress></div>
+<div class="actions">
+<button type="button" id="reset" title="Reset practice" aria-label="Reset practice"><svg class="icon" aria-hidden="true"><use href="#reset-icon"/></svg><span>Reset</span></button>
+<button type="button" id="print-page" aria-label="Print practice quiz" title="Print practice quiz"><svg class="icon" aria-hidden="true"><use href="#print"/></svg></button>
+<button type="button" id="saved" aria-pressed="false" aria-controls="questions"><svg class="icon" aria-hidden="true"><use href="#bookmark"/></svg><span>Saved <b id="saved-count">0</b></span></button>
+<button type="button" id="all" class="primary"><svg class="icon" aria-hidden="true"><use href="#eye"/></svg><span>Reveal all answers</span></button>
+</div>
+</div>
+<div class="wrap jump"><label for="jump">Jump to</label><select id="jump"><option value="Q1a">Q1a · Optimization</option><option value="Q1b">Q1b · PyTorch</option><option value="Q2">Q2 · Softmax regression</option><option value="Q3">Q3 · Regularization</option><option value="Q4">Q4 · Intro to CNNs</option><option value="Q5">Q5 · Modern CNNs</option><option value="Q6">Q6 · RNNs &amp; language</option><option value="Q7">Q7 · Translation &amp; RNNs</option><option value="Q8">Q8 · Attention &amp; Transformers</option><option value="Q9">Q9 · Graph neural networks</option><option value="Q10">Q10 · Transfer &amp; vision</option><option value="Q11">Q11 · Word embeddings</option><option value="Q12">Q12 · Language models</option><option value="Q13">Q13 · Model Efficiency I</option><option value="Q14">Q14 · Model Efficiency II</option></select></div>
+</div>
+<div class="wrap layout">
+<aside><nav aria-label="Quiz index">
+<h2>Module quizzes</h2>
+<a href="#Q1a"><b>Q1a</b><span>Optimization</span><small>4</small></a>
+<a href="#Q1b"><b>Q1b</b><span>PyTorch</span><small>4</small></a>
+<a href="#Q2"><b>Q2</b><span>Softmax regression</span><small>4</small></a>
+<a href="#Q3"><b>Q3</b><span>Regularization</span><small>4</small></a>
+<a href="#Q4"><b>Q4</b><span>Intro to CNNs</span><small>6</small></a>
+<a href="#Q5"><b>Q5</b><span>Modern CNNs</span><small>5</small></a>
+<a href="#Q6"><b>Q6</b><span>RNNs &amp; language</span><small>4</small></a>
+<a href="#Q7"><b>Q7</b><span>Translation &amp; RNNs</span><small>6</small></a>
+<a href="#Q8"><b>Q8</b><span>Attention &amp; Transformers</span><small>7</small></a>
+<a href="#Q9"><b>Q9</b><span>Graph neural networks</span><small>6</small></a>
+<a href="#Q10"><b>Q10</b><span>Transfer &amp; vision</span><small>5</small></a>
+<a href="#Q11"><b>Q11</b><span>Word embeddings</span><small>5</small></a>
+<a href="#Q12"><b>Q12</b><span>Language models</span><small>6</small></a>
+<a href="#Q13"><b>Q13</b><span>Model Efficiency I</span><small>8</small></a>
+<a href="#Q14"><b>Q14</b><span>Model Efficiency II</span><small>8</small></a>
+</nav><p id="storage" class="js">Your progress stays in this browser.</p></aside>
+<main id="questions" tabindex="-1">
+<noscript><p>Open “Reveal answer” under any question to see the solution. Enable JavaScript for answer checks, bookmarks and progress.</p></noscript>
+<div id="review" hidden><h2>Saved questions</h2><p id="saved-note"></p><button type="button" id="show-all">Back to all questions</button></div>
+<section class="module" id="Q1a" aria-labelledby="title-Q1a">
+<div class="sectionhead"><div><div class="meta">Q1a <span>Week 1</span></div>
+<h2 id="title-Q1a">Introduction and Optimization Review</h2></div><button class="group-reveal js" type="button">Reveal 4</button></div>
+<article class="card" id="item-1" data-kind="true_false" aria-labelledby="item-1-heading">
+<div class="qtop"><h3 id="item-1-heading">Question 01 <span>True or false</span></h3>
+<button type="button" class="save js" aria-label="Save question 1" title="Save question" aria-pressed="false"><svg aria-hidden="true" class="icon"><use href="#bookmark"/></svg></button></div>
+<div class="prompt" id="item-1-prompt"><p>Deep Learning can be viewed as the evolution of standard Artificial Neural Networks that were originally developed in the 1980s.</p></div>
+<div role="group" aria-labelledby="item-1-prompt"><div class="choices binary"><label class="option"><input type="radio" name="item-1" value="0" data-key="1"><span>True</span><svg aria-hidden="true" class="icon"><use href="#tick"/></svg></label><label class="option"><input type="radio" name="item-1" value="1" data-key="0"><span>False</span><svg aria-hidden="true" class="icon"><use href="#cross"/></svg></label></div></div>
+<details><summary><svg aria-hidden="true" class="icon"><use href="#eye"/></svg><span class="closed">Reveal answer</span><span class="opened">Hide answer</span></summary>
+<div class="answer"><div class="result">Answer</div><p>True</p><p class="why">Modern deep networks build on earlier multilayer neural networks. The 1980s saw a revival of backpropagation for training hidden layers. Neural network research itself goes back further.</p></div></details>
+</article><article class="card" id="item-2" data-kind="multiple_answers" aria-labelledby="item-2-heading">
+<div class="qtop"><h3 id="item-2-heading">Question 02 <span>Select all that apply</span></h3>
+<button type="button" class="save js" aria-label="Save question 2" title="Save question" aria-pressed="false"><svg aria-hidden="true" class="icon"><use href="#bookmark"/></svg></button></div>
+<div class="prompt" id="item-2-prompt"><p>The Deep Learning revolution has been based on:</p></div>
+<div role="group" aria-labelledby="item-2-prompt"><div class="choices"><label class="option"><input type="checkbox" name="item-2-0" value="0" data-key="1"><span>The availability of big data</span><svg aria-hidden="true" class="icon"><use href="#tick"/></svg></label><label class="option"><input type="checkbox" name="item-2-1" value="1" data-key="1"><span>The availability of GPUs</span><svg aria-hidden="true" class="icon"><use href="#tick"/></svg></label><label class="option"><input type="checkbox" name="item-2-2" value="2" data-key="1"><span>Automatic differentiation</span><svg aria-hidden="true" class="icon"><use href="#tick"/></svg></label></div></div>
+<details><summary><svg aria-hidden="true" class="icon"><use href="#eye"/></svg><span class="closed">Reveal answer</span><span class="opened">Hide answer</span></summary>
+<div class="answer"><div class="result">Answer</div><ul><li>The availability of big data</li><li>The availability of GPUs</li><li>Automatic differentiation</li></ul><p class="why">Large datasets supply examples, GPUs process many operations in parallel, and automatic differentiation computes the gradients used to adjust the weights.</p></div></details>
+</article><article class="card" id="item-3" data-kind="true_false" aria-labelledby="item-3-heading">
+<div class="qtop"><h3 id="item-3-heading">Question 03 <span>True or false</span></h3>
+<button type="button" class="save js" aria-label="Save question 3" title="Save question" aria-pressed="false"><svg aria-hidden="true" class="icon"><use href="#bookmark"/></svg></button></div>
+<div class="prompt" id="item-3-prompt"><p>The learning rate must stay fixed throughout all iterations of stochastic gradient descent.</p></div>
+<div role="group" aria-labelledby="item-3-prompt"><div class="choices binary"><label class="option"><input type="radio" name="item-3" value="0" data-key="0"><span>True</span><svg aria-hidden="true" class="icon"><use href="#cross"/></svg></label><label class="option"><input type="radio" name="item-3" value="1" data-key="1"><span>False</span><svg aria-hidden="true" class="icon"><use href="#tick"/></svg></label></div></div>
+<details><summary><svg aria-hidden="true" class="icon"><use href="#eye"/></svg><span class="closed">Reveal answer</span><span class="opened">Hide answer</span></summary>
+<div class="answer"><div class="result">Answer</div><p>False</p><p class="why">The learning rate sets the size of a step along the negative gradient. A schedule can lower it during training so that later updates make smaller adjustments.</p></div></details>
+</article><article class="card" id="item-4" data-kind="matching" aria-labelledby="item-4-heading">
+<div class="qtop"><h3 id="item-4-heading">Question 04 <span>Match the pairs</span></h3>
+<button type="button" class="save js" aria-label="Save question 4" title="Save question" aria-pressed="false"><svg aria-hidden="true" class="icon"><use href="#bookmark"/></svg></button></div>
+<div class="prompt" id="item-4-prompt"><p>Let f(x) be a function that takes as input a column vector:</p></div>
+<div role="group" aria-labelledby="item-4-prompt"><div class="pairs"><div><span>If the output of f is a scalar its derivative df/dx is</span><span class="select"><select name="item-4-0" aria-label="Match 1. If the output of f is a scalar its derivative df/dx is" data-key="1"><option value="">Choose…</option><option value="0">a Jacobian matrix</option><option value="1">a Jacobian row vector</option><option value="2">a Jacobian tensor</option></select></span></div><div><span>If the output of f is a vector its derivative df/dx is</span><span class="select"><select name="item-4-1" aria-label="Match 2. If the output of f is a vector its derivative df/dx is" data-key="0"><option value="">Choose…</option><option value="0">a Jacobian matrix</option><option value="1">a Jacobian row vector</option><option value="2">a Jacobian tensor</option></select></span></div></div></div>
+<details><summary><svg aria-hidden="true" class="icon"><use href="#eye"/></svg><span class="closed">Reveal answer</span><span class="opened">Hide answer</span></summary>
+<div class="answer"><div class="result">Answer</div><ul><li>If the output of f is a scalar its derivative df/dx is <strong>→ a Jacobian row vector</strong></li><li>If the output of f is a vector its derivative df/dx is <strong>→ a Jacobian matrix</strong></li></ul><p class="why">In the Jacobian convention used here, there is one row per output and one column per input coordinate. A scalar output gives a single row. A gradient written as a column is its transpose.</p></div></details>
+</article></section>
+<section class="module" id="Q1b" aria-labelledby="title-Q1b">
+<div class="sectionhead"><div><div class="meta">Q1b <span>Week 1</span></div>
+<h2 id="title-Q1b">PyTorch with Examples</h2></div><button class="group-reveal js" type="button">Reveal 4</button></div>
+<article class="card" id="item-5" data-kind="multiple_dropdowns" aria-labelledby="item-5-heading">
+<div class="qtop"><h3 id="item-5-heading">Question 05 <span>Complete the text</span></h3>
+<button type="button" class="save js" aria-label="Save question 5" title="Save question" aria-pressed="false"><svg aria-hidden="true" class="icon"><use href="#bookmark"/></svg></button></div>
+<div class="prompt" id="item-5-prompt"><p>The GPU has usually <span class="select"><select name="item-5-0" aria-label="Question 5, blank 1 of 2" data-key="0"><option value="">Choose…</option><option value="0">less</option><option value="1">more</option></select></span> memory than a CPU, and it is <span class="select"><select name="item-5-1" aria-label="Question 5, blank 2 of 2" data-key="1"><option value="">Choose…</option><option value="0">slower</option><option value="1">faster</option></select></span> than the CPU.</p></div>
+<div role="group" aria-labelledby="item-5-prompt"></div>
+<details><summary><svg aria-hidden="true" class="icon"><use href="#eye"/></svg><span class="closed">Reveal answer</span><span class="opened">Hide answer</span></summary>
+<div class="answer"><div class="result">Answer</div><ul><li>Blank 1 · <strong>less</strong></li><li>Blank 2 · <strong>faster</strong></li></ul><p class="why">This comparison assumes a typical dedicated GPU running a large parallel workload. Its device memory is often smaller than system RAM, but many processing units can work on a matrix product at once.</p></div></details>
+</article><article class="card" id="item-6" data-kind="multiple_answers" aria-labelledby="item-6-heading">
+<div class="qtop"><h3 id="item-6-heading">Question 06 <span>Select all that apply</span></h3>
+<button type="button" class="save js" aria-label="Save question 6" title="Save question" aria-pressed="false"><svg aria-hidden="true" class="icon"><use href="#bookmark"/></svg></button></div>
+<div class="prompt" id="item-6-prompt"><p>In order to calculate derivatives, PyTorch does the following:</p></div>
+<div role="group" aria-labelledby="item-6-prompt"><div class="choices"><label class="option"><input type="checkbox" name="item-6-0" value="0" data-key="0"><span>Calculates symbolically the gradients, and then evaluates them at each required point</span><svg aria-hidden="true" class="icon"><use href="#cross"/></svg></label><label class="option"><input type="checkbox" name="item-6-1" value="1" data-key="1"><span>Calculates directly the values of the gradients at the required points, without ever doing symbolic calculations.</span><svg aria-hidden="true" class="icon"><use href="#tick"/></svg></label></div></div>
+<details><summary><svg aria-hidden="true" class="icon"><use href="#eye"/></svg><span class="closed">Reveal answer</span><span class="opened">Hide answer</span></summary>
+<div class="answer"><div class="result">Answer</div><p>Calculates directly the values of the gradients at the required points, without ever doing symbolic calculations.</p><p class="why">Autograd records the operations on tracked tensors. During the backward pass it applies the chain rule using the values from that computation.</p></div></details>
+</article><article class="card" id="item-7" data-kind="true_false" aria-labelledby="item-7-heading">
+<div class="qtop"><h3 id="item-7-heading">Question 07 <span>True or false</span></h3>
+<button type="button" class="save js" aria-label="Save question 7" title="Save question" aria-pressed="false"><svg aria-hidden="true" class="icon"><use href="#bookmark"/></svg></button></div>
+<div class="prompt" id="item-7-prompt"><p>PyTorch needs to be explicitly instructed when a computation should not update the gradient information for the variables it involves.</p></div>
+<div role="group" aria-labelledby="item-7-prompt"><div class="choices binary"><label class="option"><input type="radio" name="item-7" value="0" data-key="1"><span>True</span><svg aria-hidden="true" class="icon"><use href="#tick"/></svg></label><label class="option"><input type="radio" name="item-7" value="1" data-key="0"><span>False</span><svg aria-hidden="true" class="icon"><use href="#cross"/></svg></label></div></div>
+<details><summary><svg aria-hidden="true" class="icon"><use href="#eye"/></svg><span class="closed">Reveal answer</span><span class="opened">Hide answer</span></summary>
+<div class="answer"><div class="result">Answer</div><p>True</p><p class="why">For operations on tensors that require gradients, use torch.no_grad() to stop recording a computation for backpropagation. Calling model.eval() alone changes the behavior of layers such as dropout.</p></div></details>
+</article><article class="card" id="item-8" data-kind="multiple_answers" aria-labelledby="item-8-heading">
+<div class="qtop"><h3 id="item-8-heading">Question 08 <span>Select all that apply</span></h3>
+<button type="button" class="save js" aria-label="Save question 8" title="Save question" aria-pressed="false"><svg aria-hidden="true" class="icon"><use href="#bookmark"/></svg></button></div>
+<div class="prompt" id="item-8-prompt"><p>PyTorch functions that apply on &#x27;Dataset&#x27; objects, include:</p></div>
+<div role="group" aria-labelledby="item-8-prompt"><div class="choices"><label class="option"><input type="checkbox" name="item-8-0" value="0" data-key="1"><span>Functions that construct dataloaders</span><svg aria-hidden="true" class="icon"><use href="#tick"/></svg></label><label class="option"><input type="checkbox" name="item-8-1" value="1" data-key="1"><span>Functions that split the dataset into training and test sets</span><svg aria-hidden="true" class="icon"><use href="#tick"/></svg></label></div></div>
+<details><summary><svg aria-hidden="true" class="icon"><use href="#eye"/></svg><span class="closed">Reveal answer</span><span class="opened">Hide answer</span></summary>
+<div class="answer"><div class="result">Answer</div><ul><li>Functions that construct dataloaders</li><li>Functions that split the dataset into training and test sets</li></ul><p class="why">A DataLoader batches items from a dataset. The random_split function can divide the same dataset into disjoint subsets.</p></div></details>
+</article></section>
+<section class="module" id="Q2" aria-labelledby="title-Q2">
+<div class="sectionhead"><div><div class="meta">Q2 <span>Week 2</span></div>
+<h2 id="title-Q2">Softmax Regression</h2></div><button class="group-reveal js" type="button">Reveal 4</button></div>
+<article class="card" id="item-9" data-kind="multiple_dropdowns" aria-labelledby="item-9-heading">
+<div class="qtop"><h3 id="item-9-heading">Question 09 <span>Complete the text</span></h3>
+<button type="button" class="save js" aria-label="Save question 9" title="Save question" aria-pressed="false"><svg aria-hidden="true" class="icon"><use href="#bookmark"/></svg></button></div>
+<div class="prompt" id="item-9-prompt"><p>A neural network with no hidden layers, i.e. a single linear (fully connected) layer mapping the input directly to the output, is a <span class="select"><select name="item-9-0" aria-label="Question 9, blank 1 of 1" data-key="0"><option value="">Choose…</option><option value="0">linear</option><option value="1">non-linear</option></select></span> model.</p></div>
+<div role="group" aria-labelledby="item-9-prompt"></div>
+<details><summary><svg aria-hidden="true" class="icon"><use href="#eye"/></svg><span class="closed">Reveal answer</span><span class="opened">Hide answer</span></summary>
+<div class="answer"><div class="result">Answer</div><p><strong>linear</strong></p><p class="why">The layer computes Wx + b. It has no nonlinear hidden activation, so the boundaries between classes are linear in the original features.</p></div></details>
+</article><article class="card" id="item-10" data-kind="multiple_dropdowns" aria-labelledby="item-10-heading">
+<div class="qtop"><h3 id="item-10-heading">Question 10 <span>Complete the text</span></h3>
+<button type="button" class="save js" aria-label="Save question 10" title="Save question" aria-pressed="false"><svg aria-hidden="true" class="icon"><use href="#bookmark"/></svg></button></div>
+<div class="prompt" id="item-10-prompt"><p>The cross-entropy is a measure of <span class="select"><select name="item-10-0" aria-label="Question 10, blank 1 of 1" data-key="0"><option value="">Choose…</option><option value="0">distance</option><option value="1">similarity</option></select></span> between two probability distributions.</p></div>
+<div role="group" aria-labelledby="item-10-prompt"></div>
+<details><summary><svg aria-hidden="true" class="icon"><use href="#eye"/></svg><span class="closed">Reveal answer</span><span class="opened">Hide answer</span></summary>
+<div class="answer"><div class="result">Answer</div><p><strong>distance</strong></p><p class="why">Here “distance” means a measure of discrepancy. Cross-entropy penalizes a model that puts little probability on likely outcomes. It is asymmetric and does not satisfy the mathematical definition of a metric.</p></div></details>
+</article><article class="card" id="item-11" data-kind="multiple_dropdowns" aria-labelledby="item-11-heading">
+<div class="qtop"><h3 id="item-11-heading">Question 11 <span>Complete the text</span></h3>
+<button type="button" class="save js" aria-label="Save question 11" title="Save question" aria-pressed="false"><svg aria-hidden="true" class="icon"><use href="#bookmark"/></svg></button></div>
+<div class="prompt" id="item-11-prompt"><p>In PyTorch, nn.CrossEntropyLoss() expects as input the output of a <span class="select"><select name="item-11-0" aria-label="Question 11, blank 1 of 1" data-key="0"><option value="">Choose…</option><option value="0">linear</option><option value="1">softmax</option><option value="2">ReLU</option></select></span> layer.</p></div>
+<div role="group" aria-labelledby="item-11-prompt"></div>
+<details><summary><svg aria-hidden="true" class="icon"><use href="#eye"/></svg><span class="closed">Reveal answer</span><span class="opened">Hide answer</span></summary>
+<div class="answer"><div class="result">Answer</div><p><strong>linear</strong></p><p class="why">CrossEntropyLoss takes raw scores called logits. It computes the log-softmax internally, so applying softmax first would change its input.</p></div></details>
+</article><article class="card" id="item-12" data-kind="true_false" aria-labelledby="item-12-heading">
+<div class="qtop"><h3 id="item-12-heading">Question 12 <span>True or false</span></h3>
+<button type="button" class="save js" aria-label="Save question 12" title="Save question" aria-pressed="false"><svg aria-hidden="true" class="icon"><use href="#bookmark"/></svg></button></div>
+<div class="prompt" id="item-12-prompt"><p>The size of the output in a softmax/classification network is a hyperparameter</p></div>
+<div role="group" aria-labelledby="item-12-prompt"><div class="choices binary"><label class="option"><input type="radio" name="item-12" value="0" data-key="0"><span>True</span><svg aria-hidden="true" class="icon"><use href="#cross"/></svg></label><label class="option"><input type="radio" name="item-12" value="1" data-key="1"><span>False</span><svg aria-hidden="true" class="icon"><use href="#tick"/></svg></label></div></div>
+<details><summary><svg aria-hidden="true" class="icon"><use href="#eye"/></svg><span class="closed">Reveal answer</span><span class="opened">Hide answer</span></summary>
+<div class="answer"><div class="result">Answer</div><p>False</p><p class="why">In this setup the task determines the number of classes. A classifier that assigns a score to each of ten classes needs ten outputs.</p></div></details>
+</article></section>
+<section class="module" id="Q3" aria-labelledby="title-Q3">
+<div class="sectionhead"><div><div class="meta">Q3 <span>Week 2</span></div>
+<h2 id="title-Q3">Regularization, Dropout, Initialization</h2></div><button class="group-reveal js" type="button">Reveal 4</button></div>
+<article class="card" id="item-13" data-kind="multiple_dropdowns" aria-labelledby="item-13-heading">
+<div class="qtop"><h3 id="item-13-heading">Question 13 <span>Complete the text</span></h3>
+<button type="button" class="save js" aria-label="Save question 13" title="Save question" aria-pressed="false"><svg aria-hidden="true" class="icon"><use href="#bookmark"/></svg></button></div>
+<div class="prompt" id="item-13-prompt"><p>Weight decay is equivalent to <span class="select"><select name="item-13-0" aria-label="Question 13, blank 1 of 1" data-key="0"><option value="">Choose…</option><option value="0">l2-regularization</option><option value="1">l1-regularization</option></select></span></p></div>
+<div role="group" aria-labelledby="item-13-prompt"></div>
+<details><summary><svg aria-hidden="true" class="icon"><use href="#eye"/></svg><span class="closed">Reveal answer</span><span class="opened">Hide answer</span></summary>
+<div class="answer"><div class="result">Answer</div><p><strong>l2-regularization</strong></p><p class="why">With ordinary stochastic gradient descent, the gradient of an L2 penalty is proportional to the weight itself. Subtracting that term shrinks the weight. The equivalence need not hold with adaptive optimizers.</p></div></details>
+</article><article class="card" id="item-14" data-kind="multiple_choice" aria-labelledby="item-14-heading">
+<div class="qtop"><h3 id="item-14-heading">Question 14 <span>Choose one</span></h3>
+<button type="button" class="save js" aria-label="Save question 14" title="Save question" aria-pressed="false"><svg aria-hidden="true" class="icon"><use href="#bookmark"/></svg></button></div>
+<div class="prompt" id="item-14-prompt"><p>Dropout layers are used</p></div>
+<div role="group" aria-labelledby="item-14-prompt"><div class="choices"><label class="option"><input type="radio" name="item-14" value="0" data-key="1"><span>during training</span><svg aria-hidden="true" class="icon"><use href="#tick"/></svg></label><label class="option"><input type="radio" name="item-14" value="1" data-key="0"><span>during evaluation</span><svg aria-hidden="true" class="icon"><use href="#cross"/></svg></label><label class="option"><input type="radio" name="item-14" value="2" data-key="0"><span>during both training and evaluation</span><svg aria-hidden="true" class="icon"><use href="#cross"/></svg></label></div></div>
+<details><summary><svg aria-hidden="true" class="icon"><use href="#eye"/></svg><span class="closed">Reveal answer</span><span class="opened">Hide answer</span></summary>
+<div class="answer"><div class="result">Answer</div><p>during training</p><p class="why">During training, dropout randomly suppresses some activations. At evaluation time, standard PyTorch dropout passes the input through unchanged.</p></div></details>
+</article><article class="card" id="item-15" data-kind="true_false" aria-labelledby="item-15-heading">
+<div class="qtop"><h3 id="item-15-heading">Question 15 <span>True or false</span></h3>
+<button type="button" class="save js" aria-label="Save question 15" title="Save question" aria-pressed="false"><svg aria-hidden="true" class="icon"><use href="#bookmark"/></svg></button></div>
+<div class="prompt" id="item-15-prompt"><p>Random initialization of the weights is required in ANNs (as opposed to initializing all weights to the same constant).</p></div>
+<div role="group" aria-labelledby="item-15-prompt"><div class="choices binary"><label class="option"><input type="radio" name="item-15" value="0" data-key="1"><span>True</span><svg aria-hidden="true" class="icon"><use href="#tick"/></svg></label><label class="option"><input type="radio" name="item-15" value="1" data-key="0"><span>False</span><svg aria-hidden="true" class="icon"><use href="#cross"/></svg></label></div></div>
+<details><summary><svg aria-hidden="true" class="icon"><use href="#eye"/></svg><span class="closed">Reveal answer</span><span class="opened">Hide answer</span></summary>
+<div class="answer"><div class="result">Answer</div><p>True</p><p class="why">Identical initialization can give hidden units identical activations and gradients. Random weights break the symmetry so units can learn different features.</p></div></details>
+</article><article class="card" id="item-16" data-kind="multiple_answers" aria-labelledby="item-16-heading">
+<div class="qtop"><h3 id="item-16-heading">Question 16 <span>Select all that apply</span></h3>
+<button type="button" class="save js" aria-label="Save question 16" title="Save question" aria-pressed="false"><svg aria-hidden="true" class="icon"><use href="#bookmark"/></svg></button></div>
+<div class="prompt" id="item-16-prompt"><p>Controlling the variance of the random weights of a layer is done to control the problem of:</p></div>
+<div role="group" aria-labelledby="item-16-prompt"><div class="choices"><label class="option"><input type="checkbox" name="item-16-0" value="0" data-key="1"><span>vanishing gradients</span><svg aria-hidden="true" class="icon"><use href="#tick"/></svg></label><label class="option"><input type="checkbox" name="item-16-1" value="1" data-key="1"><span>exploding gradients</span><svg aria-hidden="true" class="icon"><use href="#tick"/></svg></label><label class="option"><input type="checkbox" name="item-16-2" value="2" data-key="0"><span>overfitting</span><svg aria-hidden="true" class="icon"><use href="#cross"/></svg></label></div></div>
+<details><summary><svg aria-hidden="true" class="icon"><use href="#eye"/></svg><span class="closed">Reveal answer</span><span class="opened">Hide answer</span></summary>
+<div class="answer"><div class="result">Answer</div><ul><li>vanishing gradients</li><li>exploding gradients</li></ul><p class="why">Gradients pass through many layers in succession. Poorly scaled weights can repeatedly shrink or amplify those gradients.</p></div></details>
+</article></section>
+<section class="module" id="Q4" aria-labelledby="title-Q4">
+<div class="sectionhead"><div><div class="meta">Q4 <span>Week 3</span></div>
+<h2 id="title-Q4">Introduction to CNNs</h2></div><button class="group-reveal js" type="button">Reveal 6</button></div>
+<article class="card" id="item-17" data-kind="multiple_answers" aria-labelledby="item-17-heading">
+<div class="qtop"><h3 id="item-17-heading">Question 17 <span>Select all that apply</span></h3>
+<button type="button" class="save js" aria-label="Save question 17" title="Save question" aria-pressed="false"><svg aria-hidden="true" class="icon"><use href="#bookmark"/></svg></button></div>
+<div class="prompt" id="item-17-prompt"><p>In a standard neural network, the expected simplest (non-batch) input is a vector. In a CNN it is:</p></div>
+<div role="group" aria-labelledby="item-17-prompt"><div class="choices"><label class="option"><input type="checkbox" name="item-17-0" value="0" data-key="0"><span>a vector</span><svg aria-hidden="true" class="icon"><use href="#cross"/></svg></label><label class="option"><input type="checkbox" name="item-17-1" value="1" data-key="0"><span>a 2d tensor</span><svg aria-hidden="true" class="icon"><use href="#cross"/></svg></label><label class="option"><input type="checkbox" name="item-17-2" value="2" data-key="1"><span>a 3d tensor</span><svg aria-hidden="true" class="icon"><use href="#tick"/></svg></label><label class="option"><input type="checkbox" name="item-17-3" value="3" data-key="0"><span>it depends on whether the images are greyscale or color</span><svg aria-hidden="true" class="icon"><use href="#cross"/></svg></label></div></div>
+<details><summary><svg aria-hidden="true" class="icon"><use href="#eye"/></svg><span class="closed">Reveal answer</span><span class="opened">Hide answer</span></summary>
+<div class="answer"><div class="result">Answer</div><p>a 3d tensor</p><p class="why">A single image in this convention has channels, height and width. A grayscale image still has a channel dimension of size one.</p></div></details>
+</article><article class="card" id="item-18" data-kind="multiple_choice" aria-labelledby="item-18-heading">
+<div class="qtop"><h3 id="item-18-heading">Question 18 <span>Choose one</span></h3>
+<button type="button" class="save js" aria-label="Save question 18" title="Save question" aria-pressed="false"><svg aria-hidden="true" class="icon"><use href="#bookmark"/></svg></button></div>
+<div class="prompt" id="item-18-prompt"><p>Padding is required if the desired output has the same dimensions as the input</p></div>
+<div role="group" aria-labelledby="item-18-prompt"><div class="choices"><label class="option"><input type="radio" name="item-18" value="0" data-key="0"><span>True</span><svg aria-hidden="true" class="icon"><use href="#cross"/></svg></label><label class="option"><input type="radio" name="item-18" value="1" data-key="0"><span>False</span><svg aria-hidden="true" class="icon"><use href="#cross"/></svg></label><label class="option"><input type="radio" name="item-18" value="2" data-key="1"><span>It depends on the kernel (window) size</span><svg aria-hidden="true" class="icon"><use href="#tick"/></svg></label></div></div>
+<details><summary><svg aria-hidden="true" class="icon"><use href="#eye"/></svg><span class="closed">Reveal answer</span><span class="opened">Hide answer</span></summary>
+<div class="answer"><div class="result">Answer</div><p>It depends on the kernel (window) size</p><p class="why">At stride one, a 1 × 1 kernel preserves the spatial dimensions without padding. A 3 × 3 kernel needs one pixel of padding on each side to do the same.</p></div></details>
+</article><article class="card" id="item-19" data-kind="true_false" aria-labelledby="item-19-heading">
+<div class="qtop"><h3 id="item-19-heading">Question 19 <span>True or false</span></h3>
+<button type="button" class="save js" aria-label="Save question 19" title="Save question" aria-pressed="false"><svg aria-hidden="true" class="icon"><use href="#bookmark"/></svg></button></div>
+<div class="prompt" id="item-19-prompt"><p>The output of the depicted convolution operator is correct.</p></div>
+<div role="group" aria-labelledby="item-19-prompt"><figure class="matrices"><table><caption>Input I</caption><tbody><tr><td>1</td><td>2</td><td>3</td><td>4</td></tr><tr><td>5</td><td>6</td><td>7</td><td>8</td></tr><tr><td>9</td><td>10</td><td>11</td><td>12</td></tr><tr><td>13</td><td>14</td><td>15</td><td>16</td></tr></tbody></table><table><caption>Kernel K</caption><tbody><tr><td>1</td><td>0</td><td>1</td></tr><tr><td>0</td><td>-1</td><td>1</td></tr><tr><td>-2</td><td>1</td><td>1</td></tr></tbody></table><table><caption>Output O</caption><tbody><tr><td>2</td><td>2</td></tr><tr><td>2</td><td>2</td></tr></tbody></table><figcaption>The shaded cells show the first input window, the kernel and the proposed top-left result.</figcaption></figure><div class="choices binary"><label class="option"><input type="radio" name="item-19" value="0" data-key="0"><span>True</span><svg aria-hidden="true" class="icon"><use href="#cross"/></svg></label><label class="option"><input type="radio" name="item-19" value="1" data-key="1"><span>False</span><svg aria-hidden="true" class="icon"><use href="#tick"/></svg></label></div></div>
+<details><summary><svg aria-hidden="true" class="icon"><use href="#eye"/></svg><span class="closed">Reveal answer</span><span class="opened">Hide answer</span></summary>
+<div class="answer"><div class="result">Answer</div><p>False</p><p class="why">Using the kernel as shown, the top-left window gives 1 + 3 − 6 + 7 − 18 + 10 + 11 = 8. The proposed output shows 2 in that position, so one calculation disproves it.</p></div></details>
+</article><article class="card" id="item-20" data-kind="multiple_answers" aria-labelledby="item-20-heading">
+<div class="qtop"><h3 id="item-20-heading">Question 20 <span>Select all that apply</span></h3>
+<button type="button" class="save js" aria-label="Save question 20" title="Save question" aria-pressed="false"><svg aria-hidden="true" class="icon"><use href="#bookmark"/></svg></button></div>
+<div class="prompt" id="item-20-prompt"><p>The dropout layer can apply after:</p></div>
+<div role="group" aria-labelledby="item-20-prompt"><div class="choices"><label class="option"><input type="checkbox" name="item-20-0" value="0" data-key="1"><span>Convolutional Layers</span><svg aria-hidden="true" class="icon"><use href="#tick"/></svg></label><label class="option"><input type="checkbox" name="item-20-1" value="1" data-key="1"><span>Regular vector layers</span><svg aria-hidden="true" class="icon"><use href="#tick"/></svg></label></div></div>
+<details><summary><svg aria-hidden="true" class="icon"><use href="#eye"/></svg><span class="closed">Reveal answer</span><span class="opened">Hide answer</span></summary>
+<div class="answer"><div class="result">Answer</div><ul><li>Convolutional Layers</li><li>Regular vector layers</li></ul><p class="why">Dropout can mask activations in a vector or in a convolutional feature map. Some variants drop an entire feature channel at once.</p></div></details>
+</article><article class="card" id="item-21" data-kind="multiple_answers" aria-labelledby="item-21-heading">
+<div class="qtop"><h3 id="item-21-heading">Question 21 <span>Select all that apply</span></h3>
+<button type="button" class="save js" aria-label="Save question 21" title="Save question" aria-pressed="false"><svg aria-hidden="true" class="icon"><use href="#bookmark"/></svg></button></div>
+<div class="prompt" id="item-21-prompt"><p>Suppose that the non-linear activation function of a layer is ReLU. Which layers would you try for pooling after that ReLU?</p></div>
+<div role="group" aria-labelledby="item-21-prompt"><div class="choices"><label class="option"><input type="checkbox" name="item-21-0" value="0" data-key="0"><span>Min Pooling</span><svg aria-hidden="true" class="icon"><use href="#cross"/></svg></label><label class="option"><input type="checkbox" name="item-21-1" value="1" data-key="1"><span>Max Pooling</span><svg aria-hidden="true" class="icon"><use href="#tick"/></svg></label><label class="option"><input type="checkbox" name="item-21-2" value="2" data-key="1"><span>Average Pooling</span><svg aria-hidden="true" class="icon"><use href="#tick"/></svg></label></div></div>
+<details><summary><svg aria-hidden="true" class="icon"><use href="#eye"/></svg><span class="closed">Reveal answer</span><span class="opened">Hide answer</span></summary>
+<div class="answer"><div class="result">Answer</div><ul><li>Max Pooling</li><li>Average Pooling</li></ul><p class="why">ReLU turns negative inputs into zeros. A single zero makes the minimum of a window zero. Max pooling keeps the strongest response and average pooling summarizes the whole window.</p></div></details>
+</article><article class="card" id="item-22" data-kind="true_false" aria-labelledby="item-22-heading">
+<div class="qtop"><h3 id="item-22-heading">Question 22 <span>True or false</span></h3>
+<button type="button" class="save js" aria-label="Save question 22" title="Save question" aria-pressed="false"><svg aria-hidden="true" class="icon"><use href="#bookmark"/></svg></button></div>
+<div class="prompt" id="item-22-prompt"><p>Standard ANN layers are agnostic of the order of the features in the following sense: if L is a layer that takes as input a vector x, then for any fixed permutation (re-ordering) P of the entries of x there is an equivalent layer L&#x27; that produces the same output on P(x) as L produces on x.</p><p>Assume now that L is a convolutional layer that takes as input a tensor X. Is the same true, i.e. is it the case that for every fixed permutation P of the entries of X there is an equivalent convolutional layer L&#x27; that produces the same output on P(X) as L produces on X?</p></div>
+<div role="group" aria-labelledby="item-22-prompt"><div class="choices binary"><label class="option"><input type="radio" name="item-22" value="0" data-key="0"><span>True</span><svg aria-hidden="true" class="icon"><use href="#cross"/></svg></label><label class="option"><input type="radio" name="item-22" value="1" data-key="1"><span>False</span><svg aria-hidden="true" class="icon"><use href="#tick"/></svg></label></div></div>
+<details><summary><svg aria-hidden="true" class="icon"><use href="#eye"/></svg><span class="closed">Reveal answer</span><span class="opened">Hide answer</span></summary>
+<div class="answer"><div class="result">Answer</div><p>False</p><p class="why">A fully connected layer can permute its weight columns to compensate. An arbitrary permutation can scatter neighboring pixels, breaking the local pattern that a shared convolution kernel uses.</p></div></details>
+</article></section>
+<section class="module" id="Q5" aria-labelledby="title-Q5">
+<div class="sectionhead"><div><div class="meta">Q5 <span>Week 4</span></div>
+<h2 id="title-Q5">Modern CNNs</h2></div><button class="group-reveal js" type="button">Reveal 5</button></div>
+<article class="card" id="item-23" data-kind="multiple_choice" aria-labelledby="item-23-heading">
+<div class="qtop"><h3 id="item-23-heading">Question 23 <span>Choose one</span></h3>
+<button type="button" class="save js" aria-label="Save question 23" title="Save question" aria-pressed="false"><svg aria-hidden="true" class="icon"><use href="#bookmark"/></svg></button></div>
+<div class="prompt" id="item-23-prompt"><p>A batch normalization layer has trainable parameters</p></div>
+<div role="group" aria-labelledby="item-23-prompt"><div class="choices"><label class="option"><input type="radio" name="item-23" value="0" data-key="1"><span>True</span><svg aria-hidden="true" class="icon"><use href="#tick"/></svg></label><label class="option"><input type="radio" name="item-23" value="1" data-key="0"><span>False</span><svg aria-hidden="true" class="icon"><use href="#cross"/></svg></label><label class="option"><input type="radio" name="item-23" value="2" data-key="0"><span>It depends on a hyperparameter</span><svg aria-hidden="true" class="icon"><use href="#cross"/></svg></label></div></div>
+<details><summary><svg aria-hidden="true" class="icon"><use href="#eye"/></svg><span class="closed">Reveal answer</span><span class="opened">Hide answer</span></summary>
+<div class="answer"><div class="result">Answer</div><p>True</p><p class="why">In the standard affine version of batch normalization, training adjusts a scale γ and a shift β. The running mean and variance are estimated from data.</p></div></details>
+</article><article class="card" id="item-24" data-kind="true_false" aria-labelledby="item-24-heading">
+<div class="qtop"><h3 id="item-24-heading">Question 24 <span>True or false</span></h3>
+<button type="button" class="save js" aria-label="Save question 24" title="Save question" aria-pressed="false"><svg aria-hidden="true" class="icon"><use href="#bookmark"/></svg></button></div>
+<div class="prompt" id="item-24-prompt"><p>A batch normalization layer effectively assigns to each hidden unit its own learnable mean (β) and scale (γ).</p></div>
+<div role="group" aria-labelledby="item-24-prompt"><div class="choices binary"><label class="option"><input type="radio" name="item-24" value="0" data-key="1"><span>True</span><svg aria-hidden="true" class="icon"><use href="#tick"/></svg></label><label class="option"><input type="radio" name="item-24" value="1" data-key="0"><span>False</span><svg aria-hidden="true" class="icon"><use href="#cross"/></svg></label></div></div>
+<details><summary><svg aria-hidden="true" class="icon"><use href="#eye"/></svg><span class="closed">Reveal answer</span><span class="opened">Hide answer</span></summary>
+<div class="answer"><div class="result">Answer</div><p>True</p><p class="why">For a normalized feature with mean zero, applying γx + β gives it a mean of β and scales its variation by the magnitude of γ. A convolutional layer typically shares these parameters across spatial positions within a channel.</p></div></details>
+</article><article class="card" id="item-25" data-kind="matching" aria-labelledby="item-25-heading">
+<div class="qtop"><h3 id="item-25-heading">Question 25 <span>Match the pairs</span></h3>
+<button type="button" class="save js" aria-label="Save question 25" title="Save question" aria-pressed="false"><svg aria-hidden="true" class="icon"><use href="#bookmark"/></svg></button></div>
+<div class="prompt" id="item-25-prompt"><p>Match a type of architecture with the innovation it introduced</p></div>
+<div role="group" aria-labelledby="item-25-prompt"><div class="pairs"><div><span>VGG</span><span class="select"><select name="item-25-0" aria-label="Match 1. VGG" data-key="2"><option value="">Choose…</option><option value="0">batch normalization</option><option value="1">multi-branch layers</option><option value="2">re-usable blocks</option><option value="3">skip (residual) connections</option></select></span></div><div><span>GoogLeNet</span><span class="select"><select name="item-25-1" aria-label="Match 2. GoogLeNet" data-key="1"><option value="">Choose…</option><option value="0">batch normalization</option><option value="1">multi-branch layers</option><option value="2">re-usable blocks</option><option value="3">skip (residual) connections</option></select></span></div><div><span>ResNet</span><span class="select"><select name="item-25-2" aria-label="Match 3. ResNet" data-key="3"><option value="">Choose…</option><option value="0">batch normalization</option><option value="1">multi-branch layers</option><option value="2">re-usable blocks</option><option value="3">skip (residual) connections</option></select></span></div></div></div>
+<details><summary><svg aria-hidden="true" class="icon"><use href="#eye"/></svg><span class="closed">Reveal answer</span><span class="opened">Hide answer</span></summary>
+<div class="answer"><div class="result">Answer</div><ul><li>VGG <strong>→ re-usable blocks</strong></li><li>GoogLeNet <strong>→ multi-branch layers</strong></li><li>ResNet <strong>→ skip (residual) connections</strong></li></ul><p class="why">VGG repeats small convolutional blocks. GoogLeNet combines parallel branches in an Inception block. ResNet adds a shortcut to the output of a learned residual branch.</p></div></details>
+</article><article class="card" id="item-26" data-kind="numerical" aria-labelledby="item-26-heading">
+<div class="qtop"><h3 id="item-26-heading">Question 26 <span>Numeric answer</span></h3>
+<button type="button" class="save js" aria-label="Save question 26" title="Save question" aria-pressed="false"><svg aria-hidden="true" class="icon"><use href="#bookmark"/></svg></button></div>
+<div class="prompt" id="item-26-prompt"><p>Suppose we define a 2D convolution, without bias, with 3 input channels, and 2 output channels, and kernel size (1,1). Also suppose that each input channel has shape 5x5. How many parameters will this convolution have?</p></div>
+<div role="group" aria-labelledby="item-26-prompt"><input type="text" name="item-26" aria-label="Question 26, numeric answer" inputmode="decimal" placeholder="Number" data-key="6" autocomplete="off"></div>
+<details><summary><svg aria-hidden="true" class="icon"><use href="#eye"/></svg><span class="closed">Reveal answer</span><span class="opened">Hide answer</span></summary>
+<div class="answer"><div class="result">Answer</div><p>6</p><p class="why">Each of two filters has one weight per input channel. With no bias, that gives 2 × 3 × 1 × 1 = 6 weights. Every spatial position reuses the same filters.</p></div></details>
+</article><article class="card" id="item-27" data-kind="true_false" aria-labelledby="item-27-heading">
+<div class="qtop"><h3 id="item-27-heading">Question 27 <span>True or false</span></h3>
+<button type="button" class="save js" aria-label="Save question 27" title="Save question" aria-pressed="false"><svg aria-hidden="true" class="icon"><use href="#bookmark"/></svg></button></div>
+<div class="prompt" id="item-27-prompt"><p>Inception blocks were designed in order to use multiple kernel sizes simultaneously</p></div>
+<div role="group" aria-labelledby="item-27-prompt"><div class="choices binary"><label class="option"><input type="radio" name="item-27" value="0" data-key="1"><span>True</span><svg aria-hidden="true" class="icon"><use href="#tick"/></svg></label><label class="option"><input type="radio" name="item-27" value="1" data-key="0"><span>False</span><svg aria-hidden="true" class="icon"><use href="#cross"/></svg></label></div></div>
+<details><summary><svg aria-hidden="true" class="icon"><use href="#eye"/></svg><span class="closed">Reveal answer</span><span class="opened">Hide answer</span></summary>
+<div class="answer"><div class="result">Answer</div><p>True</p><p class="why">An Inception block applies several operations to the same input in parallel and concatenates their outputs along the channel dimension.</p></div></details>
+</article></section>
+<section class="module" id="Q6" aria-labelledby="title-Q6">
+<div class="sectionhead"><div><div class="meta">Q6 <span>Week 5</span></div>
+<h2 id="title-Q6">Introduction to RNNs and Language Modeling</h2></div><button class="group-reveal js" type="button">Reveal 4</button></div>
+<article class="card" id="item-28" data-kind="multiple_dropdowns" aria-labelledby="item-28-heading">
+<div class="qtop"><h3 id="item-28-heading">Question 28 <span>Complete the text</span></h3>
+<button type="button" class="save js" aria-label="Save question 28" title="Save question" aria-pressed="false"><svg aria-hidden="true" class="icon"><use href="#bookmark"/></svg></button></div>
+<div class="prompt" id="item-28-prompt"><p>The expected simple input of a standard layer is a vector. For a recurrent layer it is a sequence of <span class="select"><select name="item-28-0" aria-label="Question 28, blank 1 of 2" data-key="0"><option value="">Choose…</option><option value="0">1d tensors</option><option value="1">2d tensor</option></select></span> that is represented as a <span class="select"><select name="item-28-1" aria-label="Question 28, blank 2 of 2" data-key="0"><option value="">Choose…</option><option value="0">2d tensor</option><option value="1">3d tensor</option></select></span></p></div>
+<div role="group" aria-labelledby="item-28-prompt"></div>
+<details><summary><svg aria-hidden="true" class="icon"><use href="#eye"/></svg><span class="closed">Reveal answer</span><span class="opened">Hide answer</span></summary>
+<div class="answer"><div class="result">Answer</div><ul><li>Blank 1 · <strong>1d tensors</strong></li><li>Blank 2 · <strong>2d tensor</strong></li></ul><p class="why">Each time step supplies a vector. Stacking those vectors gives a matrix with one axis for time and one for features.</p></div></details>
+</article><article class="card" id="item-29" data-kind="multiple_dropdowns" aria-labelledby="item-29-heading">
+<div class="qtop"><h3 id="item-29-heading">Question 29 <span>Complete the text</span></h3>
+<button type="button" class="save js" aria-label="Save question 29" title="Save question" aria-pressed="false"><svg aria-hidden="true" class="icon"><use href="#bookmark"/></svg></button></div>
+<div class="prompt" id="item-29-prompt"><p>The embedding layer maps <span class="select"><select name="item-29-0" aria-label="Question 29, blank 1 of 2" data-key="1"><option value="">Choose…</option><option value="0">vectors</option><option value="1">words or characters</option></select></span> to <span class="select"><select name="item-29-1" aria-label="Question 29, blank 2 of 2" data-key="1"><option value="">Choose…</option><option value="0">characters or words</option><option value="1">vectors</option></select></span></p></div>
+<div role="group" aria-labelledby="item-29-prompt"></div>
+<details><summary><svg aria-hidden="true" class="icon"><use href="#eye"/></svg><span class="closed">Reveal answer</span><span class="opened">Hide answer</span></summary>
+<div class="answer"><div class="result">Answer</div><ul><li>Blank 1 · <strong>words or characters</strong></li><li>Blank 2 · <strong>vectors</strong></li></ul><p class="why">An embedding layer looks up a learned vector for each token ID. A token can represent a word, a character or a smaller piece of a word.</p></div></details>
+</article><article class="card" id="item-30" data-kind="multiple_dropdowns" aria-labelledby="item-30-heading">
+<div class="qtop"><h3 id="item-30-heading">Question 30 <span>Complete the text</span></h3>
+<button type="button" class="save js" aria-label="Save question 30" title="Save question" aria-pressed="false"><svg aria-hidden="true" class="icon"><use href="#bookmark"/></svg></button></div>
+<div class="prompt" id="item-30-prompt"><p>In PyTorch (with the default batch_first=False), a batch of sequences is represented as a <span class="select"><select name="item-30-0" aria-label="Question 30, blank 1 of 2" data-key="1"><option value="">Choose…</option><option value="0">2D</option><option value="1">3D</option><option value="2">4D</option></select></span> tensor. The outer (first) dimension of a tensor representing a batch of sequences corresponds to <span class="select"><select name="item-30-1" aria-label="Question 30, blank 2 of 2" data-key="1"><option value="">Choose…</option><option value="0">the batch size</option><option value="1">the length of the sequence</option><option value="2">the dimension of the vectors in the sequence</option></select></span>.</p></div>
+<div role="group" aria-labelledby="item-30-prompt"></div>
+<details><summary><svg aria-hidden="true" class="icon"><use href="#eye"/></svg><span class="closed">Reveal answer</span><span class="opened">Hide answer</span></summary>
+<div class="answer"><div class="result">Answer</div><ul><li>Blank 1 · <strong>3D</strong></li><li>Blank 2 · <strong>the length of the sequence</strong></li></ul><p class="why">For a batch of feature sequences, the default recurrent layout is sequence length × batch size × features per step.</p></div></details>
+</article><article class="card" id="item-31" data-kind="multiple_dropdowns" aria-labelledby="item-31-heading">
+<div class="qtop"><h3 id="item-31-heading">Question 31 <span>Complete the text</span></h3>
+<button type="button" class="save js" aria-label="Save question 31" title="Save question" aria-pressed="false"><svg aria-hidden="true" class="icon"><use href="#bookmark"/></svg></button></div>
+<div class="prompt" id="item-31-prompt"><p>Log-Perplexity is a special type of loss function for sequence prediction: <span class="select"><select name="item-31-0" aria-label="Question 31, blank 1 of 2" data-key="0"><option value="">Choose…</option><option value="0">True</option><option value="1">False</option></select></span></p><p>Log-Perplexity depends on the length of the sequence, i.e. we expect higher perplexity for longer sequences <span class="select"><select name="item-31-1" aria-label="Question 31, blank 2 of 2" data-key="1"><option value="">Choose…</option><option value="0">True</option><option value="1">False</option></select></span></p></div>
+<div role="group" aria-labelledby="item-31-prompt"></div>
+<details><summary><svg aria-hidden="true" class="icon"><use href="#eye"/></svg><span class="closed">Reveal answer</span><span class="opened">Hide answer</span></summary>
+<div class="answer"><div class="result">Answer</div><ul><li>Blank 1 · <strong>True</strong></li><li>Blank 2 · <strong>False</strong></li></ul><p class="why">Log-perplexity averages the negative log probability per predicted token. Doubling the number of tokens while keeping the same average loss leaves perplexity unchanged.</p></div></details>
+</article></section>
+<section class="module" id="Q7" aria-labelledby="title-Q7">
+<div class="sectionhead"><div><div class="meta">Q7 <span>Week 5</span></div>
+<h2 id="title-Q7">Modern RNNs and Language Translation</h2></div><button class="group-reveal js" type="button">Reveal 6</button></div>
+<article class="card" id="item-32" data-kind="true_false" aria-labelledby="item-32-heading">
+<div class="qtop"><h3 id="item-32-heading">Question 32 <span>True or false</span></h3>
+<button type="button" class="save js" aria-label="Save question 32" title="Save question" aria-pressed="false"><svg aria-hidden="true" class="icon"><use href="#bookmark"/></svg></button></div>
+<div class="prompt" id="item-32-prompt"><p>LSTMs and GRUs are recurrent layers.</p></div>
+<div role="group" aria-labelledby="item-32-prompt"><div class="choices binary"><label class="option"><input type="radio" name="item-32" value="0" data-key="1"><span>True</span><svg aria-hidden="true" class="icon"><use href="#tick"/></svg></label><label class="option"><input type="radio" name="item-32" value="1" data-key="0"><span>False</span><svg aria-hidden="true" class="icon"><use href="#cross"/></svg></label></div></div>
+<details><summary><svg aria-hidden="true" class="icon"><use href="#eye"/></svg><span class="closed">Reveal answer</span><span class="opened">Hide answer</span></summary>
+<div class="answer"><div class="result">Answer</div><p>True</p><p class="why">Both architectures carry information forward through a hidden state and use gates to control what changes at each step.</p></div></details>
+</article><article class="card" id="item-33" data-kind="fill_in_multiple_blanks" aria-labelledby="item-33-heading">
+<div class="qtop"><h3 id="item-33-heading">Question 33 <span>Fill in the blanks</span></h3>
+<button type="button" class="save js" aria-label="Save question 33" title="Save question" aria-pressed="false"><svg aria-hidden="true" class="icon"><use href="#bookmark"/></svg></button></div>
+<div class="prompt" id="item-33-prompt"><p>Recurrent layers transform a <input type="text" name="item-33-0" aria-label="Question 33, blank 1 of 2" spellcheck="false" placeholder="Your answer" data-key="sequence|sequence of vectors" autocomplete="off"> to a <input type="text" name="item-33-1" aria-label="Question 33, blank 2 of 2" spellcheck="false" placeholder="Your answer" data-key="sequence|sequence of vectors" autocomplete="off"></p></div>
+<div role="group" aria-labelledby="item-33-prompt"></div>
+<details><summary><svg aria-hidden="true" class="icon"><use href="#eye"/></svg><span class="closed">Reveal answer</span><span class="opened">Hide answer</span></summary>
+<div class="answer"><div class="result">Answer</div><ul><li>Blank 1 · <strong>sequence</strong> or <strong>sequence of vectors</strong></li><li>Blank 2 · <strong>sequence</strong> or <strong>sequence of vectors</strong></li></ul><p class="why">The layer reads one input vector at a time and produces a hidden vector at each step. A later layer can choose to use just the last state.</p></div></details>
+</article><article class="card" id="item-34" data-kind="multiple_dropdowns" aria-labelledby="item-34-heading">
+<div class="qtop"><h3 id="item-34-heading">Question 34 <span>Complete the text</span></h3>
+<button type="button" class="save js" aria-label="Save question 34" title="Save question" aria-pressed="false"><svg aria-hidden="true" class="icon"><use href="#bookmark"/></svg></button></div>
+<div class="prompt" id="item-34-prompt"><p>LSTMs were introduced <span class="select"><select name="item-34-0" aria-label="Question 34, blank 1 of 3" data-key="0"><option value="">Choose…</option><option value="0">before</option><option value="1">after</option></select></span> GRUs. In general, GRUs are <span class="select"><select name="item-34-1" aria-label="Question 34, blank 2 of 3" data-key="0"><option value="">Choose…</option><option value="0">simpler</option><option value="1">more complex</option></select></span> relative to LSTMs, and require <span class="select"><select name="item-34-2" aria-label="Question 34, blank 3 of 3" data-key="0"><option value="">Choose…</option><option value="0">fewer</option><option value="1">more</option></select></span> parameters.</p></div>
+<div role="group" aria-labelledby="item-34-prompt"></div>
+<details><summary><svg aria-hidden="true" class="icon"><use href="#eye"/></svg><span class="closed">Reveal answer</span><span class="opened">Hide answer</span></summary>
+<div class="answer"><div class="result">Answer</div><ul><li>Blank 1 · <strong>before</strong></li><li>Blank 2 · <strong>simpler</strong></li><li>Blank 3 · <strong>fewer</strong></li></ul><p class="why">A standard GRU combines reset and update gates in a single hidden state. An LSTM also maintains a cell state and has more gate parameters at the same hidden width.</p></div></details>
+</article><article class="card" id="item-35" data-kind="multiple_dropdowns" aria-labelledby="item-35-heading">
+<div class="qtop"><h3 id="item-35-heading">Question 35 <span>Complete the text</span></h3>
+<button type="button" class="save js" aria-label="Save question 35" title="Save question" aria-pressed="false"><svg aria-hidden="true" class="icon"><use href="#bookmark"/></svg></button></div>
+<div class="prompt" id="item-35-prompt"><p>In a GRU, the reset gate acts elementwise, i.e. it applies individually to each unit of the hidden state: <span class="select"><select name="item-35-0" aria-label="Question 35, blank 1 of 2" data-key="0"><option value="">Choose…</option><option value="0">True</option><option value="1">False</option></select></span>. The update gate also acts elementwise, individually on each unit of the hidden state: <span class="select"><select name="item-35-1" aria-label="Question 35, blank 2 of 2" data-key="0"><option value="">Choose…</option><option value="0">True</option><option value="1">False</option></select></span>.</p></div>
+<div role="group" aria-labelledby="item-35-prompt"></div>
+<details><summary><svg aria-hidden="true" class="icon"><use href="#eye"/></svg><span class="closed">Reveal answer</span><span class="opened">Hide answer</span></summary>
+<div class="answer"><div class="result">Answer</div><ul><li>Blank 1 · <strong>True</strong></li><li>Blank 2 · <strong>True</strong></li></ul><p class="why">Each gate is a vector. Its entries scale corresponding coordinates, so the GRU can retain one component while changing another.</p></div></details>
+</article><article class="card" id="item-36" data-kind="multiple_dropdowns" aria-labelledby="item-36-heading">
+<div class="qtop"><h3 id="item-36-heading">Question 36 <span>Complete the text</span></h3>
+<button type="button" class="save js" aria-label="Save question 36" title="Save question" aria-pressed="false"><svg aria-hidden="true" class="icon"><use href="#bookmark"/></svg></button></div>
+<div class="prompt" id="item-36-prompt"><p>The update gate computes a <span class="select"><select name="item-36-0" aria-label="Question 36, blank 1 of 2" data-key="1"><option value="">Choose…</option><option value="0">linear</option><option value="1">convex</option></select></span> combination of the candidate (current) hidden state and <span class="select"><select name="item-36-1" aria-label="Question 36, blank 2 of 2" data-key="0"><option value="">Choose…</option><option value="0">the immediately previous</option><option value="1">all previous</option></select></span> hidden state(s).</p></div>
+<div role="group" aria-labelledby="item-36-prompt"></div>
+<details><summary><svg aria-hidden="true" class="icon"><use href="#eye"/></svg><span class="closed">Reveal answer</span><span class="opened">Hide answer</span></summary>
+<div class="answer"><div class="result">Answer</div><ul><li>Blank 1 · <strong>convex</strong></li><li>Blank 2 · <strong>the immediately previous</strong></li></ul><p class="why">For each coordinate, the two weights are z and 1 − z with z between zero and one. This makes the update a convex combination of the candidate and the previous state.</p></div></details>
+</article><article class="card" id="item-37" data-kind="multiple_dropdowns" aria-labelledby="item-37-heading">
+<div class="qtop"><h3 id="item-37-heading">Question 37 <span>Complete the text</span></h3>
+<button type="button" class="save js" aria-label="Save question 37" title="Save question" aria-pressed="false"><svg aria-hidden="true" class="icon"><use href="#bookmark"/></svg></button></div>
+<div class="prompt" id="item-37-prompt"><p>The encoder-decoder architecture for language translation is an idea that has its origins in <span class="select"><select name="item-37-0" aria-label="Question 37, blank 1 of 1" data-key="1"><option value="">Choose…</option><option value="0">file compression</option><option value="1">autoencoders</option></select></span></p></div>
+<div role="group" aria-labelledby="item-37-prompt"></div>
+<details><summary><svg aria-hidden="true" class="icon"><use href="#eye"/></svg><span class="closed">Reveal answer</span><span class="opened">Hide answer</span></summary>
+<div class="answer"><div class="result">Answer</div><p><strong>autoencoders</strong></p><p class="why">An autoencoder encodes an input and then decodes its representation. In translation the decoder generates a sentence in the target language.</p></div></details>
+</article></section>
+<section class="module" id="Q8" aria-labelledby="title-Q8">
+<div class="sectionhead"><div><div class="meta">Q8 <span>Week 6</span></div>
+<h2 id="title-Q8">Attention and Transformers</h2></div><button class="group-reveal js" type="button">Reveal 7</button></div>
+<article class="card" id="item-38" data-kind="multiple_dropdowns" aria-labelledby="item-38-heading">
+<div class="qtop"><h3 id="item-38-heading">Question 38 <span>Complete the text</span></h3>
+<button type="button" class="save js" aria-label="Save question 38" title="Save question" aria-pressed="false"><svg aria-hidden="true" class="icon"><use href="#bookmark"/></svg></button></div>
+<div class="prompt" id="item-38-prompt"><p>In attention mechanisms, the input is called the <span class="select"><select name="item-38-0" aria-label="Question 38, blank 1 of 3" data-key="0"><option value="">Choose…</option><option value="0">query</option><option value="1">key</option><option value="2">value</option></select></span>. The output is a convex combination of <span class="select"><select name="item-38-1" aria-label="Question 38, blank 2 of 3" data-key="0"><option value="">Choose…</option><option value="0">values</option><option value="1">keys</option><option value="2">queries</option></select></span>. The coefficients in the combination are determined by <span class="select"><select name="item-38-2" aria-label="Question 38, blank 3 of 3" data-key="2"><option value="">Choose…</option><option value="0">keys and values</option><option value="1">query and values</option><option value="2">query and keys</option></select></span></p></div>
+<div role="group" aria-labelledby="item-38-prompt"></div>
+<details><summary><svg aria-hidden="true" class="icon"><use href="#eye"/></svg><span class="closed">Reveal answer</span><span class="opened">Hide answer</span></summary>
+<div class="answer"><div class="result">Answer</div><ul><li>Blank 1 · <strong>query</strong></li><li>Blank 2 · <strong>values</strong></li><li>Blank 3 · <strong>query and keys</strong></li></ul><p class="why">The query is compared with the keys to determine the weights. The weighted sum combines the values.</p></div></details>
+</article><article class="card" id="item-39" data-kind="multiple_dropdowns" aria-labelledby="item-39-heading">
+<div class="qtop"><h3 id="item-39-heading">Question 39 <span>Complete the text</span></h3>
+<button type="button" class="save js" aria-label="Save question 39" title="Save question" aria-pressed="false"><svg aria-hidden="true" class="icon"><use href="#bookmark"/></svg></button></div>
+<div class="prompt" id="item-39-prompt"><p>Pick the most accurate answers: Attention scoring functions output a set of <span class="select"><select name="item-39-0" aria-label="Question 39, blank 1 of 2" data-key="0"><option value="">Choose…</option><option value="0">real values</option><option value="1">positive values</option><option value="2">probabilities</option></select></span>. Attention weights are <span class="select"><select name="item-39-1" aria-label="Question 39, blank 2 of 2" data-key="2"><option value="">Choose…</option><option value="0">real numbers</option><option value="1">positive numbers</option><option value="2">a probability distribution</option></select></span>.</p></div>
+<div role="group" aria-labelledby="item-39-prompt"></div>
+<details><summary><svg aria-hidden="true" class="icon"><use href="#eye"/></svg><span class="closed">Reveal answer</span><span class="opened">Hide answer</span></summary>
+<div class="answer"><div class="result">Answer</div><ul><li>Blank 1 · <strong>real values</strong></li><li>Blank 2 · <strong>a probability distribution</strong></li></ul><p class="why">Scores can be negative or positive. Softmax converts them into nonnegative weights that sum to one over the available positions.</p></div></details>
+</article><article class="card" id="item-40" data-kind="true_false" aria-labelledby="item-40-heading">
+<div class="qtop"><h3 id="item-40-heading">Question 40 <span>True or false</span></h3>
+<button type="button" class="save js" aria-label="Save question 40" title="Save question" aria-pressed="false"><svg aria-hidden="true" class="icon"><use href="#bookmark"/></svg></button></div>
+<div class="prompt" id="item-40-prompt"><p>Attention mechanisms can be learnable</p></div>
+<div role="group" aria-labelledby="item-40-prompt"><div class="choices binary"><label class="option"><input type="radio" name="item-40" value="0" data-key="1"><span>True</span><svg aria-hidden="true" class="icon"><use href="#tick"/></svg></label><label class="option"><input type="radio" name="item-40" value="1" data-key="0"><span>False</span><svg aria-hidden="true" class="icon"><use href="#cross"/></svg></label></div></div>
+<details><summary><svg aria-hidden="true" class="icon"><use href="#eye"/></svg><span class="closed">Reveal answer</span><span class="opened">Hide answer</span></summary>
+<div class="answer"><div class="result">Answer</div><p>True</p><p class="why">The model can learn projections for queries, keys and values, and some scoring functions have their own trainable parameters.</p></div></details>
+</article><article class="card" id="item-41" data-kind="multiple_answers" aria-labelledby="item-41-heading">
+<div class="qtop"><h3 id="item-41-heading">Question 41 <span>Select all that apply</span></h3>
+<button type="button" class="save js" aria-label="Save question 41" title="Save question" aria-pressed="false"><svg aria-hidden="true" class="icon"><use href="#bookmark"/></svg></button></div>
+<div class="prompt" id="item-41-prompt"><p>Scaled Dot-Product attention can be used for:</p></div>
+<div role="group" aria-labelledby="item-41-prompt"><div class="choices"><label class="option"><input type="checkbox" name="item-41-0" value="0" data-key="1"><span>keys and queries of the same size</span><svg aria-hidden="true" class="icon"><use href="#tick"/></svg></label><label class="option"><input type="checkbox" name="item-41-1" value="1" data-key="0"><span>keys and queries of different size</span><svg aria-hidden="true" class="icon"><use href="#cross"/></svg></label></div></div>
+<details><summary><svg aria-hidden="true" class="icon"><use href="#eye"/></svg><span class="closed">Reveal answer</span><span class="opened">Hide answer</span></summary>
+<div class="answer"><div class="result">Answer</div><p>keys and queries of the same size</p><p class="why">The vectors in a dot product need the same number of coordinates. Learned projections can first bring different input widths to a common dimension.</p></div></details>
+</article><article class="card" id="item-42" data-kind="multiple_dropdowns" aria-labelledby="item-42-heading">
+<div class="qtop"><h3 id="item-42-heading">Question 42 <span>Complete the text</span></h3>
+<button type="button" class="save js" aria-label="Save question 42" title="Save question" aria-pressed="false"><svg aria-hidden="true" class="icon"><use href="#bookmark"/></svg></button></div>
+<div class="prompt" id="item-42-prompt"><p>Multi-head attention is an idea that derives from <span class="select"><select name="item-42-0" aria-label="Question 42, blank 1 of 1" data-key="0"><option value="">Choose…</option><option value="0">Inception layers</option><option value="1">ResNets</option></select></span></p></div>
+<div role="group" aria-labelledby="item-42-prompt"></div>
+<details><summary><svg aria-hidden="true" class="icon"><use href="#eye"/></svg><span class="closed">Reveal answer</span><span class="opened">Hide answer</span></summary>
+<div class="answer"><div class="result">Answer</div><p><strong>Inception layers</strong></p><p class="why">The connection here is the parallel design. Like the branches of an Inception block, attention heads process different representations of the input before their outputs are combined.</p></div></details>
+</article><article class="card" id="item-43" data-kind="multiple_dropdowns" aria-labelledby="item-43-heading">
+<div class="qtop"><h3 id="item-43-heading">Question 43 <span>Complete the text</span></h3>
+<button type="button" class="save js" aria-label="Save question 43" title="Save question" aria-pressed="false"><svg aria-hidden="true" class="icon"><use href="#bookmark"/></svg></button></div>
+<div class="prompt" id="item-43-prompt"><p>Including the batch dimension, the transformer takes as input a <span class="select"><select name="item-43-0" aria-label="Question 43, blank 1 of 1" data-key="1"><option value="">Choose…</option><option value="0">2d</option><option value="1">3d</option><option value="2">4d</option></select></span> tensor</p></div>
+<div role="group" aria-labelledby="item-43-prompt"></div>
+<details><summary><svg aria-hidden="true" class="icon"><use href="#eye"/></svg><span class="closed">Reveal answer</span><span class="opened">Hide answer</span></summary>
+<div class="answer"><div class="result">Answer</div><p><strong>3d</strong></p><p class="why">An embedded batch has three axes for the examples, token positions and embedding coordinates. Implementations can order these axes differently.</p></div></details>
+</article><article class="card" id="item-44" data-kind="fill_in_multiple_blanks" aria-labelledby="item-44-heading">
+<div class="qtop"><h3 id="item-44-heading">Question 44 <span>Fill in the blanks</span></h3>
+<button type="button" class="save js" aria-label="Save question 44" title="Save question" aria-pressed="false"><svg aria-hidden="true" class="icon"><use href="#bookmark"/></svg></button></div>
+<div class="prompt" id="item-44-prompt"><p>A transformer converts a sequence into another sequence, but it processes all positions in parallel, unlike RNNs that take a number of steps equal to the length of the sequence. Because the order of the sequence is therefore not visible to the transformer, it is supplied explicitly by adding <input type="text" name="item-44-0" aria-label="Question 44, blank 1 of 1" spellcheck="false" placeholder="Your answer" data-key="positional encoding|positional encodings|positional embedding|positional embeddings" autocomplete="off">.</p></div>
+<div role="group" aria-labelledby="item-44-prompt"></div>
+<details><summary><svg aria-hidden="true" class="icon"><use href="#eye"/></svg><span class="closed">Reveal answer</span><span class="opened">Hide answer</span></summary>
+<div class="answer"><div class="result">Answer</div><p><strong>positional encoding</strong> or <strong>positional encodings</strong> or <strong>positional embedding</strong> or <strong>positional embeddings</strong></p><p class="why">A position vector gives each token information about its place in the sequence. This lets attention distinguish otherwise identical tokens at different positions.</p></div></details>
+</article></section>
+<section class="module" id="Q9" aria-labelledby="title-Q9">
+<div class="sectionhead"><div><div class="meta">Q9 <span>Week 7</span></div>
+<h2 id="title-Q9">Graph Neural Networks</h2></div><button class="group-reveal js" type="button">Reveal 6</button></div>
+<article class="card" id="item-45" data-kind="multiple_dropdowns" aria-labelledby="item-45-heading">
+<div class="qtop"><h3 id="item-45-heading">Question 45 <span>Complete the text</span></h3>
+<button type="button" class="save js" aria-label="Save question 45" title="Save question" aria-pressed="false"><svg aria-hidden="true" class="icon"><use href="#bookmark"/></svg></button></div>
+<div class="prompt" id="item-45-prompt"><p>Suppose A is an adjacency matrix and D is the matrix of the degrees of the graph. Let x be a vector of appropriate dimensions.</p><p>y = A*x is a <span class="select"><select name="item-45-0" aria-label="Question 45, blank 1 of 4" data-key="0"><option value="">Choose…</option><option value="0">vector</option><option value="1">matrix</option></select></span></p><p>y_i is the <span class="select"><select name="item-45-1" aria-label="Question 45, blank 2 of 4" data-key="0"><option value="">Choose…</option><option value="0">sum</option><option value="1">average</option></select></span> of the entries of x corresponding to the neighbors of node i in the graph.</p><p>z = inverse(D)*A*x is a <span class="select"><select name="item-45-2" aria-label="Question 45, blank 3 of 4" data-key="0"><option value="">Choose…</option><option value="0">vector</option><option value="1">matrix</option></select></span></p><p>z_i is the <span class="select"><select name="item-45-3" aria-label="Question 45, blank 4 of 4" data-key="1"><option value="">Choose…</option><option value="0">sum</option><option value="1">average</option></select></span> of the entries of x corresponding to the neighbors of node i in the graph.</p></div>
+<div role="group" aria-labelledby="item-45-prompt"></div>
+<details><summary><svg aria-hidden="true" class="icon"><use href="#eye"/></svg><span class="closed">Reveal answer</span><span class="opened">Hide answer</span></summary>
+<div class="answer"><div class="result">Answer</div><ul><li>Blank 1 · <strong>vector</strong></li><li>Blank 2 · <strong>sum</strong></li><li>Blank 3 · <strong>vector</strong></li><li>Blank 4 · <strong>average</strong></li></ul><p class="why">Multiplication by A sums neighboring entries. Left multiplication by D⁻¹ divides each sum by the node’s degree to give its neighbor average, assuming positive degrees.</p></div></details>
+</article><article class="card" id="item-46" data-kind="multiple_dropdowns" aria-labelledby="item-46-heading">
+<div class="qtop"><h3 id="item-46-heading">Question 46 <span>Complete the text</span></h3>
+<button type="button" class="save js" aria-label="Save question 46" title="Save question" aria-pressed="false"><svg aria-hidden="true" class="icon"><use href="#bookmark"/></svg></button></div>
+<div class="prompt" id="item-46-prompt"><p>In its most general form, the graph convolution layer of a single graph G transforms a <span class="select"><select name="item-46-0" aria-label="Question 46, blank 1 of 2" data-key="0"><option value="">Choose…</option><option value="0">2d tensor</option><option value="1">vector</option></select></span> to a <span class="select"><select name="item-46-1" aria-label="Question 46, blank 2 of 2" data-key="0"><option value="">Choose…</option><option value="0">2d tensor</option><option value="1">vector</option></select></span>.</p></div>
+<div role="group" aria-labelledby="item-46-prompt"></div>
+<details><summary><svg aria-hidden="true" class="icon"><use href="#eye"/></svg><span class="closed">Reveal answer</span><span class="opened">Hide answer</span></summary>
+<div class="answer"><div class="result">Answer</div><ul><li>Blank 1 · <strong>2d tensor</strong></li><li>Blank 2 · <strong>2d tensor</strong></li></ul><p class="why">A node feature matrix has one row per node and one column per feature. A graph convolution can change the feature width while keeping a row for every node.</p></div></details>
+</article><article class="card" id="item-47" data-kind="multiple_dropdowns" aria-labelledby="item-47-heading">
+<div class="qtop"><h3 id="item-47-heading">Question 47 <span>Complete the text</span></h3>
+<button type="button" class="save js" aria-label="Save question 47" title="Save question" aria-pressed="false"><svg aria-hidden="true" class="icon"><use href="#bookmark"/></svg></button></div>
+<div class="prompt" id="item-47-prompt"><p>A graph convolution layer takes as input <span class="select"><select name="item-47-0" aria-label="Question 47, blank 1 of 1" data-key="0"><option value="">Choose…</option><option value="0">node</option><option value="1">edge</option><option value="2">graph</option></select></span> features</p></div>
+<div role="group" aria-labelledby="item-47-prompt"></div>
+<details><summary><svg aria-hidden="true" class="icon"><use href="#eye"/></svg><span class="closed">Reveal answer</span><span class="opened">Hide answer</span></summary>
+<div class="answer"><div class="result">Answer</div><p><strong>node</strong></p><p class="why">The layer aggregates features from neighboring nodes, using the graph to specify the neighborhood of each node.</p></div></details>
+</article><article class="card" id="item-48" data-kind="multiple_dropdowns" aria-labelledby="item-48-heading">
+<div class="qtop"><h3 id="item-48-heading">Question 48 <span>Complete the text</span></h3>
+<button type="button" class="save js" aria-label="Save question 48" title="Save question" aria-pressed="false"><svg aria-hidden="true" class="icon"><use href="#bookmark"/></svg></button></div>
+<div class="prompt" id="item-48-prompt"><p>When all unlabeled points to be classified are available at training time, the problem is <span class="select"><select name="item-48-0" aria-label="Question 48, blank 1 of 2" data-key="0"><option value="">Choose…</option><option value="0">transductive</option><option value="1">inductive</option></select></span>.</p><p>When new unlabeled points may become available later, the problem is <span class="select"><select name="item-48-1" aria-label="Question 48, blank 2 of 2" data-key="1"><option value="">Choose…</option><option value="0">transductive</option><option value="1">inductive</option></select></span></p></div>
+<div role="group" aria-labelledby="item-48-prompt"></div>
+<details><summary><svg aria-hidden="true" class="icon"><use href="#eye"/></svg><span class="closed">Reveal answer</span><span class="opened">Hide answer</span></summary>
+<div class="answer"><div class="result">Answer</div><ul><li>Blank 1 · <strong>transductive</strong></li><li>Blank 2 · <strong>inductive</strong></li></ul><p class="why">Transductive learning predicts labels for examples available during training. Inductive learning must also handle previously unseen examples.</p></div></details>
+</article><article class="card" id="item-49" data-kind="multiple_dropdowns" aria-labelledby="item-49-heading">
+<div class="qtop"><h3 id="item-49-heading">Question 49 <span>Complete the text</span></h3>
+<button type="button" class="save js" aria-label="Save question 49" title="Save question" aria-pressed="false"><svg aria-hidden="true" class="icon"><use href="#bookmark"/></svg></button></div>
+<div class="prompt" id="item-49-prompt"><p>In its most general form, a Graph Attention layer transforms a <span class="select"><select name="item-49-0" aria-label="Question 49, blank 1 of 2" data-key="1"><option value="">Choose…</option><option value="0">vector</option><option value="1">2d tensor</option></select></span> to a <span class="select"><select name="item-49-1" aria-label="Question 49, blank 2 of 2" data-key="1"><option value="">Choose…</option><option value="0">vector</option><option value="1">2d tensor</option></select></span></p></div>
+<div role="group" aria-labelledby="item-49-prompt"></div>
+<details><summary><svg aria-hidden="true" class="icon"><use href="#eye"/></svg><span class="closed">Reveal answer</span><span class="opened">Hide answer</span></summary>
+<div class="answer"><div class="result">Answer</div><ul><li>Blank 1 · <strong>2d tensor</strong></li><li>Blank 2 · <strong>2d tensor</strong></li></ul><p class="why">Learned attention weights change how the neighbors contribute. Each node still receives an output vector, so the input and output are both matrices.</p></div></details>
+</article><article class="card" id="item-50" data-kind="fill_in_multiple_blanks" aria-labelledby="item-50-heading">
+<div class="qtop"><h3 id="item-50-heading">Question 50 <span>Fill in the blanks</span></h3>
+<button type="button" class="save js" aria-label="Save question 50" title="Save question" aria-pressed="false"><svg aria-hidden="true" class="icon"><use href="#bookmark"/></svg></button></div>
+<div class="prompt" id="item-50-prompt"><p>In a GCN with k convolutional layers, the feature of each node v after the kth layer is a function of the node features of the nodes that are <input type="text" name="item-50-0" aria-label="Question 50, blank 1 of 2" spellcheck="false" placeholder="Your answer" data-key="k|K" autocomplete="off"> hops away. In a Graphormer, the feature of each node v after one application of the transformer module depends on the features of <input type="text" name="item-50-1" aria-label="Question 50, blank 2 of 2" spellcheck="false" placeholder="Your answer" data-key="all" autocomplete="off"> nodes, independently of their distance in the graph.</p></div>
+<div role="group" aria-labelledby="item-50-prompt"></div>
+<details><summary><svg aria-hidden="true" class="icon"><use href="#eye"/></svg><span class="closed">Reveal answer</span><span class="opened">Hide answer</span></summary>
+<div class="answer"><div class="result">Answer</div><ul><li>Blank 1 · <strong>k</strong></li><li>Blank 2 · <strong>all</strong></li></ul><p class="why">Each local message-passing layer extends the receptive field by one hop. After k layers, information can travel up to k hops. Global attention can connect all nodes in one step.</p></div></details>
+</article></section>
+<section class="module" id="Q10" aria-labelledby="title-Q10">
+<div class="sectionhead"><div><div class="meta">Q10 <span>Week 9</span></div>
+<h2 id="title-Q10">Knowledge Transfer and Applications in Vision</h2></div><button class="group-reveal js" type="button">Reveal 5</button></div>
+<article class="card" id="item-51" data-kind="multiple_choice" aria-labelledby="item-51-heading">
+<div class="qtop"><h3 id="item-51-heading">Question 51 <span>Choose one</span></h3>
+<button type="button" class="save js" aria-label="Save question 51" title="Save question" aria-pressed="false"><svg aria-hidden="true" class="icon"><use href="#bookmark"/></svg></button></div>
+<div class="prompt" id="item-51-prompt"><p>Fei-Fei Li&#x27;s key insight behind ImageNet was:</p></div>
+<div role="group" aria-labelledby="item-51-prompt"><div class="choices"><label class="option"><input type="radio" name="item-51" value="0" data-key="0"><span>Deeper architectures always outperform shallow ones</span><svg aria-hidden="true" class="icon"><use href="#cross"/></svg></label><label class="option"><input type="radio" name="item-51" value="1" data-key="1"><span>Good AI needs large-scale data, not just better algorithms</span><svg aria-hidden="true" class="icon"><use href="#tick"/></svg></label><label class="option"><input type="radio" name="item-51" value="2" data-key="0"><span>Convolution is unnecessary for vision</span><svg aria-hidden="true" class="icon"><use href="#cross"/></svg></label><label class="option"><input type="radio" name="item-51" value="3" data-key="0"><span>Benchmarks should be avoided in ML research</span><svg aria-hidden="true" class="icon"><use href="#cross"/></svg></label></div></div>
+<details><summary><svg aria-hidden="true" class="icon"><use href="#eye"/></svg><span class="closed">Reveal answer</span><span class="opened">Hide answer</span></summary>
+<div class="answer"><div class="result">Answer</div><p>Good AI needs large-scale data, not just better algorithms</p><p class="why">A large labeled image collection gave researchers examples for training and a common benchmark for comparing vision models.</p></div></details>
+</article><article class="card" id="item-52" data-kind="true_false" aria-labelledby="item-52-heading">
+<div class="qtop"><h3 id="item-52-heading">Question 52 <span>True or false</span></h3>
+<button type="button" class="save js" aria-label="Save question 52" title="Save question" aria-pressed="false"><svg aria-hidden="true" class="icon"><use href="#bookmark"/></svg></button></div>
+<div class="prompt" id="item-52-prompt"><p>Data augmentation is used only for image data</p></div>
+<div role="group" aria-labelledby="item-52-prompt"><div class="choices binary"><label class="option"><input type="radio" name="item-52" value="0" data-key="0"><span>True</span><svg aria-hidden="true" class="icon"><use href="#cross"/></svg></label><label class="option"><input type="radio" name="item-52" value="1" data-key="1"><span>False</span><svg aria-hidden="true" class="icon"><use href="#tick"/></svg></label></div></div>
+<details><summary><svg aria-hidden="true" class="icon"><use href="#eye"/></svg><span class="closed">Reveal answer</span><span class="opened">Hide answer</span></summary>
+<div class="answer"><div class="result">Answer</div><p>False</p><p class="why">Augmentation can also change the speed of audio or alter text while preserving a task’s label. The useful transformations depend on the task.</p></div></details>
+</article><article class="card" id="item-53" data-kind="multiple_dropdowns" aria-labelledby="item-53-heading">
+<div class="qtop"><h3 id="item-53-heading">Question 53 <span>Complete the text</span></h3>
+<button type="button" class="save js" aria-label="Save question 53" title="Save question" aria-pressed="false"><svg aria-hidden="true" class="icon"><use href="#bookmark"/></svg></button></div>
+<div class="prompt" id="item-53-prompt"><p>In fine-tuning, the output layer is trained with a learning rate <span class="select"><select name="item-53-0" aria-label="Question 53, blank 1 of 1" data-key="0"><option value="">Choose…</option><option value="0">higher</option><option value="1">equal</option><option value="2">lower</option></select></span> than that of the inner layers.</p></div>
+<div role="group" aria-labelledby="item-53-prompt"></div>
+<details><summary><svg aria-hidden="true" class="icon"><use href="#eye"/></svg><span class="closed">Reveal answer</span><span class="opened">Hide answer</span></summary>
+<div class="answer"><div class="result">Answer</div><p><strong>higher</strong></p><p class="why">In the usual transfer setup, a new output head starts with random weights. A larger learning rate helps it adapt while smaller updates protect the pretrained layers.</p></div></details>
+</article><article class="card" id="item-54" data-kind="multiple_answers" aria-labelledby="item-54-heading">
+<div class="qtop"><h3 id="item-54-heading">Question 54 <span>Select all that apply</span></h3>
+<button type="button" class="save js" aria-label="Save question 54" title="Save question" aria-pressed="false"><svg aria-hidden="true" class="icon"><use href="#bookmark"/></svg></button></div>
+<div class="prompt" id="item-54-prompt"><p>The main reasons we use fine-tuning are:</p></div>
+<div role="group" aria-labelledby="item-54-prompt"><div class="choices"><label class="option"><input type="checkbox" name="item-54-0" value="0" data-key="1"><span>Requires less labeled data for the new task</span><svg aria-hidden="true" class="icon"><use href="#tick"/></svg></label><label class="option"><input type="checkbox" name="item-54-1" value="1" data-key="1"><span>Faster training / convergence</span><svg aria-hidden="true" class="icon"><use href="#tick"/></svg></label><label class="option"><input type="checkbox" name="item-54-2" value="2" data-key="1"><span>Re-using representations learned on large datasets</span><svg aria-hidden="true" class="icon"><use href="#tick"/></svg></label><label class="option"><input type="checkbox" name="item-54-3" value="3" data-key="0"><span>It removes the need for a validation set</span><svg aria-hidden="true" class="icon"><use href="#cross"/></svg></label></div></div>
+<details><summary><svg aria-hidden="true" class="icon"><use href="#eye"/></svg><span class="closed">Reveal answer</span><span class="opened">Hide answer</span></summary>
+<div class="answer"><div class="result">Answer</div><ul><li>Requires less labeled data for the new task</li><li>Faster training / convergence</li><li>Re-using representations learned on large datasets</li></ul><p class="why">Starting from learned features often reduces the data and training needed for a new task. A separate validation set is still needed to evaluate design choices.</p></div></details>
+</article><article class="card" id="item-55" data-kind="multiple_answers" aria-labelledby="item-55-heading">
+<div class="qtop"><h3 id="item-55-heading">Question 55 <span>Select all that apply</span></h3>
+<button type="button" class="save js" aria-label="Save question 55" title="Save question" aria-pressed="false"><svg aria-hidden="true" class="icon"><use href="#bookmark"/></svg></button></div>
+<div class="prompt" id="item-55-prompt"><p>In semantic segmentation, the network produces:</p></div>
+<div role="group" aria-labelledby="item-55-prompt"><div class="choices"><label class="option"><input type="checkbox" name="item-55-0" value="0" data-key="0"><span>One label for the whole image</span><svg aria-hidden="true" class="icon"><use href="#cross"/></svg></label><label class="option"><input type="checkbox" name="item-55-1" value="1" data-key="0"><span>One bounding box per object</span><svg aria-hidden="true" class="icon"><use href="#cross"/></svg></label><label class="option"><input type="checkbox" name="item-55-2" value="2" data-key="1"><span>One label per pixel</span><svg aria-hidden="true" class="icon"><use href="#tick"/></svg></label><label class="option"><input type="checkbox" name="item-55-3" value="3" data-key="0"><span>One label per training epoch</span><svg aria-hidden="true" class="icon"><use href="#cross"/></svg></label></div></div>
+<details><summary><svg aria-hidden="true" class="icon"><use href="#eye"/></svg><span class="closed">Reveal answer</span><span class="opened">Hide answer</span></summary>
+<div class="answer"><div class="result">Answer</div><p>One label per pixel</p><p class="why">Semantic segmentation assigns a class to every pixel. The resulting label map describes the location and shape of regions in the image.</p></div></details>
+</article></section>
+<section class="module" id="Q11" aria-labelledby="title-Q11">
+<div class="sectionhead"><div><div class="meta">Q11 <span>Week 10</span></div>
+<h2 id="title-Q11">Word Embeddings</h2></div><button class="group-reveal js" type="button">Reveal 5</button></div>
+<article class="card" id="item-56" data-kind="true_false" aria-labelledby="item-56-heading">
+<div class="qtop"><h3 id="item-56-heading">Question 56 <span>True or false</span></h3>
+<button type="button" class="save js" aria-label="Save question 56" title="Save question" aria-pressed="false"><svg aria-hidden="true" class="icon"><use href="#bookmark"/></svg></button></div>
+<div class="prompt" id="item-56-prompt"><p>Pretrained word embeddings like word2vec and GloVe are trained for a specific downstream NLP task (e.g. sentiment analysis or translation).</p></div>
+<div role="group" aria-labelledby="item-56-prompt"><div class="choices binary"><label class="option"><input type="radio" name="item-56" value="0" data-key="0"><span>True</span><svg aria-hidden="true" class="icon"><use href="#cross"/></svg></label><label class="option"><input type="radio" name="item-56" value="1" data-key="1"><span>False</span><svg aria-hidden="true" class="icon"><use href="#tick"/></svg></label></div></div>
+<details><summary><svg aria-hidden="true" class="icon"><use href="#eye"/></svg><span class="closed">Reveal answer</span><span class="opened">Hide answer</span></summary>
+<div class="answer"><div class="result">Answer</div><p>False</p><p class="why">Both methods learn from patterns of word use in a corpus. The embeddings can then serve as input to different downstream tasks.</p></div></details>
+</article><article class="card" id="item-57" data-kind="matching" aria-labelledby="item-57-heading">
+<div class="qtop"><h3 id="item-57-heading">Question 57 <span>Match the pairs</span></h3>
+<button type="button" class="save js" aria-label="Save question 57" title="Save question" aria-pressed="false"><svg aria-hidden="true" class="icon"><use href="#bookmark"/></svg></button></div>
+<div class="prompt" id="item-57-prompt"><p>Find the correct matching</p></div>
+<div role="group" aria-labelledby="item-57-prompt"><div class="pairs"><div><span>The skip-gram model is based on estimating</span><span class="select"><select name="item-57-0" aria-label="Match 1. The skip-gram model is based on estimating" data-key="1"><option value="">Choose…</option><option value="0">the probability that word u is the center word, given a context word w</option><option value="1">the probability that word w is context to a given word u</option></select></span></div><div><span>The CBOW model is based on estimating</span><span class="select"><select name="item-57-1" aria-label="Match 2. The CBOW model is based on estimating" data-key="0"><option value="">Choose…</option><option value="0">the probability that word u is the center word, given a context word w</option><option value="1">the probability that word w is context to a given word u</option></select></span></div></div></div>
+<details><summary><svg aria-hidden="true" class="icon"><use href="#eye"/></svg><span class="closed">Reveal answer</span><span class="opened">Hide answer</span></summary>
+<div class="answer"><div class="result">Answer</div><ul><li>The skip-gram model is based on estimating <strong>→ the probability that word w is context to a given word u</strong></li><li>The CBOW model is based on estimating <strong>→ the probability that word u is the center word, given a context word w</strong></li></ul><p class="why">Skip-gram starts with the center word and predicts nearby words. CBOW uses the surrounding context to predict the center word.</p></div></details>
+</article><article class="card" id="item-58" data-kind="true_false" aria-labelledby="item-58-heading">
+<div class="qtop"><h3 id="item-58-heading">Question 58 <span>True or false</span></h3>
+<button type="button" class="save js" aria-label="Save question 58" title="Save question" aria-pressed="false"><svg aria-hidden="true" class="icon"><use href="#bookmark"/></svg></button></div>
+<div class="prompt" id="item-58-prompt"><p>word2vec is based on an exact implementation of the skip-gram model loss function</p></div>
+<div role="group" aria-labelledby="item-58-prompt"><div class="choices binary"><label class="option"><input type="radio" name="item-58" value="0" data-key="0"><span>True</span><svg aria-hidden="true" class="icon"><use href="#cross"/></svg></label><label class="option"><input type="radio" name="item-58" value="1" data-key="1"><span>False</span><svg aria-hidden="true" class="icon"><use href="#tick"/></svg></label></div></div>
+<details><summary><svg aria-hidden="true" class="icon"><use href="#eye"/></svg><span class="closed">Reveal answer</span><span class="opened">Hide answer</span></summary>
+<div class="answer"><div class="result">Answer</div><p>False</p><p class="why">The full softmax would require scoring the vocabulary for each example. Common word2vec training methods avoid that full calculation.</p></div></details>
+</article><article class="card" id="item-59" data-kind="multiple_answers" aria-labelledby="item-59-heading">
+<div class="qtop"><h3 id="item-59-heading">Question 59 <span>Select all that apply</span></h3>
+<button type="button" class="save js" aria-label="Save question 59" title="Save question" aria-pressed="false"><svg aria-hidden="true" class="icon"><use href="#bookmark"/></svg></button></div>
+<div class="prompt" id="item-59-prompt"><p>Mark the techniques that have been used for the approximate training of skip-gram-based models.</p></div>
+<div role="group" aria-labelledby="item-59-prompt"><div class="choices"><label class="option"><input type="checkbox" name="item-59-0" value="0" data-key="1"><span>Negative Sampling</span><svg aria-hidden="true" class="icon"><use href="#tick"/></svg></label><label class="option"><input type="checkbox" name="item-59-1" value="1" data-key="1"><span>Hierarchical Softmax</span><svg aria-hidden="true" class="icon"><use href="#tick"/></svg></label><label class="option"><input type="checkbox" name="item-59-2" value="2" data-key="0"><span>Global Statistics</span><svg aria-hidden="true" class="icon"><use href="#cross"/></svg></label></div></div>
+<details><summary><svg aria-hidden="true" class="icon"><use href="#eye"/></svg><span class="closed">Reveal answer</span><span class="opened">Hide answer</span></summary>
+<div class="answer"><div class="result">Answer</div><ul><li>Negative Sampling</li><li>Hierarchical Softmax</li></ul><p class="why">Negative sampling contrasts real word pairs with sampled pairs. Hierarchical softmax factors a word probability into decisions along a tree path.</p></div></details>
+</article><article class="card" id="item-60" data-kind="multiple_answers" aria-labelledby="item-60-heading">
+<div class="qtop"><h3 id="item-60-heading">Question 60 <span>Select all that apply</span></h3>
+<button type="button" class="save js" aria-label="Save question 60" title="Save question" aria-pressed="false"><svg aria-hidden="true" class="icon"><use href="#bookmark"/></svg></button></div>
+<div class="prompt" id="item-60-prompt"><p>GloVe optimizes</p></div>
+<div role="group" aria-labelledby="item-60-prompt"><div class="choices"><label class="option"><input type="checkbox" name="item-60-0" value="0" data-key="0"><span>cross-entropy-like loss function</span><svg aria-hidden="true" class="icon"><use href="#cross"/></svg></label><label class="option"><input type="checkbox" name="item-60-1" value="1" data-key="1"><span>regression loss function</span><svg aria-hidden="true" class="icon"><use href="#tick"/></svg></label></div></div>
+<details><summary><svg aria-hidden="true" class="icon"><use href="#eye"/></svg><span class="closed">Reveal answer</span><span class="opened">Hide answer</span></summary>
+<div class="answer"><div class="result">Answer</div><p>regression loss function</p><p class="why">GloVe fits a weighted regression objective that relates vector dot products and bias terms to the logarithms of word co-occurrence counts.</p></div></details>
+</article></section>
+<section class="module" id="Q12" aria-labelledby="title-Q12">
+<div class="sectionhead"><div><div class="meta">Q12 <span>Week 11</span></div>
+<h2 id="title-Q12">Transformer-based Language Models</h2></div><button class="group-reveal js" type="button">Reveal 6</button></div>
+<article class="card" id="item-61" data-kind="true_false" aria-labelledby="item-61-heading">
+<div class="qtop"><h3 id="item-61-heading">Question 61 <span>True or false</span></h3>
+<button type="button" class="save js" aria-label="Save question 61" title="Save question" aria-pressed="false"><svg aria-hidden="true" class="icon"><use href="#bookmark"/></svg></button></div>
+<div class="prompt" id="item-61-prompt"><p>Convolutions can be used on sequential data</p></div>
+<div role="group" aria-labelledby="item-61-prompt"><div class="choices binary"><label class="option"><input type="radio" name="item-61" value="0" data-key="1"><span>True</span><svg aria-hidden="true" class="icon"><use href="#tick"/></svg></label><label class="option"><input type="radio" name="item-61" value="1" data-key="0"><span>False</span><svg aria-hidden="true" class="icon"><use href="#cross"/></svg></label></div></div>
+<details><summary><svg aria-hidden="true" class="icon"><use href="#eye"/></svg><span class="closed">Reveal answer</span><span class="opened">Hide answer</span></summary>
+<div class="answer"><div class="result">Answer</div><p>True</p><p class="why">A one-dimensional convolution can slide a filter along the time or token axis, detecting local patterns wherever they appear.</p></div></details>
+</article><article class="card" id="item-62" data-kind="true_false" aria-labelledby="item-62-heading">
+<div class="qtop"><h3 id="item-62-heading">Question 62 <span>True or false</span></h3>
+<button type="button" class="save js" aria-label="Save question 62" title="Save question" aria-pressed="false"><svg aria-hidden="true" class="icon"><use href="#bookmark"/></svg></button></div>
+<div class="prompt" id="item-62-prompt"><p>In some cases, it may make sense to use two different embedding layers in the same model.</p></div>
+<div role="group" aria-labelledby="item-62-prompt"><div class="choices binary"><label class="option"><input type="radio" name="item-62" value="0" data-key="1"><span>True</span><svg aria-hidden="true" class="icon"><use href="#tick"/></svg></label><label class="option"><input type="radio" name="item-62" value="1" data-key="0"><span>False</span><svg aria-hidden="true" class="icon"><use href="#cross"/></svg></label></div></div>
+<details><summary><svg aria-hidden="true" class="icon"><use href="#eye"/></svg><span class="closed">Reveal answer</span><span class="opened">Hide answer</span></summary>
+<div class="answer"><div class="result">Answer</div><p>True</p><p class="why">For example, a translation system can use separate tables for source and target vocabularies. Another design combines a pretrained table kept fixed with one that learns during training.</p></div></details>
+</article><article class="card" id="item-63" data-kind="true_false" aria-labelledby="item-63-heading">
+<div class="qtop"><h3 id="item-63-heading">Question 63 <span>True or false</span></h3>
+<button type="button" class="save js" aria-label="Save question 63" title="Save question" aria-pressed="false"><svg aria-hidden="true" class="icon"><use href="#bookmark"/></svg></button></div>
+<div class="prompt" id="item-63-prompt"><p>In BERT, positional encodings are trainable</p></div>
+<div role="group" aria-labelledby="item-63-prompt"><div class="choices binary"><label class="option"><input type="radio" name="item-63" value="0" data-key="1"><span>True</span><svg aria-hidden="true" class="icon"><use href="#tick"/></svg></label><label class="option"><input type="radio" name="item-63" value="1" data-key="0"><span>False</span><svg aria-hidden="true" class="icon"><use href="#cross"/></svg></label></div></div>
+<details><summary><svg aria-hidden="true" class="icon"><use href="#eye"/></svg><span class="closed">Reveal answer</span><span class="opened">Hide answer</span></summary>
+<div class="answer"><div class="result">Answer</div><p>True</p><p class="why">The original BERT model learns a table of position embeddings and adds them to the token and segment embeddings.</p></div></details>
+</article><article class="card" id="item-64" data-kind="true_false" aria-labelledby="item-64-heading">
+<div class="qtop"><h3 id="item-64-heading">Question 64 <span>True or false</span></h3>
+<button type="button" class="save js" aria-label="Save question 64" title="Save question" aria-pressed="false"><svg aria-hidden="true" class="icon"><use href="#bookmark"/></svg></button></div>
+<div class="prompt" id="item-64-prompt"><p>BERT can be used only for the tasks it has been trained on</p></div>
+<div role="group" aria-labelledby="item-64-prompt"><div class="choices binary"><label class="option"><input type="radio" name="item-64" value="0" data-key="0"><span>True</span><svg aria-hidden="true" class="icon"><use href="#cross"/></svg></label><label class="option"><input type="radio" name="item-64" value="1" data-key="1"><span>False</span><svg aria-hidden="true" class="icon"><use href="#tick"/></svg></label></div></div>
+<details><summary><svg aria-hidden="true" class="icon"><use href="#eye"/></svg><span class="closed">Reveal answer</span><span class="opened">Hide answer</span></summary>
+<div class="answer"><div class="result">Answer</div><p>False</p><p class="why">A pretrained BERT encoder supplies contextual representations. A new output head can adapt it to tasks such as classification or question answering.</p></div></details>
+</article><article class="card" id="item-65" data-kind="true_false" aria-labelledby="item-65-heading">
+<div class="qtop"><h3 id="item-65-heading">Question 65 <span>True or false</span></h3>
+<button type="button" class="save js" aria-label="Save question 65" title="Save question" aria-pressed="false"><svg aria-hidden="true" class="icon"><use href="#bookmark"/></svg></button></div>
+<div class="prompt" id="item-65-prompt"><p>BERT is usually fine-tuned when used for an NLP task.</p></div>
+<div role="group" aria-labelledby="item-65-prompt"><div class="choices binary"><label class="option"><input type="radio" name="item-65" value="0" data-key="1"><span>True</span><svg aria-hidden="true" class="icon"><use href="#tick"/></svg></label><label class="option"><input type="radio" name="item-65" value="1" data-key="0"><span>False</span><svg aria-hidden="true" class="icon"><use href="#cross"/></svg></label></div></div>
+<details><summary><svg aria-hidden="true" class="icon"><use href="#eye"/></svg><span class="closed">Reveal answer</span><span class="opened">Hide answer</span></summary>
+<div class="answer"><div class="result">Answer</div><p>True</p><p class="why">A common approach starts with a pretrained BERT checkpoint and updates its weights together with a task-specific head on labeled examples.</p></div></details>
+</article><article class="card" id="item-66" data-kind="true_false" aria-labelledby="item-66-heading">
+<div class="qtop"><h3 id="item-66-heading">Question 66 <span>True or false</span></h3>
+<button type="button" class="save js" aria-label="Save question 66" title="Save question" aria-pressed="false"><svg aria-hidden="true" class="icon"><use href="#bookmark"/></svg></button></div>
+<div class="prompt" id="item-66-prompt"><p>BERT is based on multi-head attention layers</p></div>
+<div role="group" aria-labelledby="item-66-prompt"><div class="choices binary"><label class="option"><input type="radio" name="item-66" value="0" data-key="1"><span>True</span><svg aria-hidden="true" class="icon"><use href="#tick"/></svg></label><label class="option"><input type="radio" name="item-66" value="1" data-key="0"><span>False</span><svg aria-hidden="true" class="icon"><use href="#cross"/></svg></label></div></div>
+<details><summary><svg aria-hidden="true" class="icon"><use href="#eye"/></svg><span class="closed">Reveal answer</span><span class="opened">Hide answer</span></summary>
+<div class="answer"><div class="result">Answer</div><p>True</p><p class="why">Each BERT encoder block contains multi-head self-attention. Different heads can learn different relationships between positions.</p></div></details>
+</article></section>
+<section class="module" id="Q13" aria-labelledby="title-Q13">
+<div class="sectionhead"><div><div class="meta">Q13 <span>Week 12</span></div>
+<h2 id="title-Q13">Model Efficiency I</h2></div><button class="group-reveal js" type="button">Reveal 8</button></div>
+<article class="card" id="item-67" data-kind="multiple_choice" aria-labelledby="item-67-heading">
+<div class="qtop"><h3 id="item-67-heading">Question 67 <span>Choose one</span></h3>
+<button type="button" class="save js" aria-label="Save question 67" title="Save question" aria-pressed="false"><svg aria-hidden="true" class="icon"><use href="#bookmark"/></svg></button></div>
+<div class="prompt" id="item-67-prompt"><p>A revised model has fewer parameters and fewer theoretical FLOPs than a baseline, but its measured latency is higher on the target device. Which conclusion is best supported?</p></div>
+<div role="group" aria-labelledby="item-67-prompt"><div class="choices"><label class="option"><input type="radio" name="item-67" value="0" data-key="0"><span>The latency measurement must be wrong because fewer FLOPs always imply faster execution.</span><svg aria-hidden="true" class="icon"><use href="#cross"/></svg></label><label class="option"><input type="radio" name="item-67" value="1" data-key="1"><span>The revised model reduces parameter count and theoretical computation, but has not demonstrated a latency improvement on this device.</span><svg aria-hidden="true" class="icon"><use href="#tick"/></svg></label><label class="option"><input type="radio" name="item-67" value="2" data-key="0"><span>The revised model must have higher predictive accuracy because it takes longer to run.</span><svg aria-hidden="true" class="icon"><use href="#cross"/></svg></label><label class="option"><input type="radio" name="item-67" value="3" data-key="0"><span>The two models must have the same runtime memory use because they use the same device.</span><svg aria-hidden="true" class="icon"><use href="#cross"/></svg></label></div></div>
+<details><summary><svg aria-hidden="true" class="icon"><use href="#eye"/></svg><span class="closed">Reveal answer</span><span class="opened">Hide answer</span></summary>
+<div class="answer"><div class="result">Answer</div><p>The revised model reduces parameter count and theoretical computation, but has not demonstrated a latency improvement on this device.</p><p class="why">Efficiency has several dimensions. Memory traffic, kernel support, parallelism, batch size, and other implementation details can make a model with fewer theoretical operations run more slowly. Measure the metric required by the application.</p></div></details>
+</article><article class="card" id="item-68" data-kind="multiple_choice" aria-labelledby="item-68-heading">
+<div class="qtop"><h3 id="item-68-heading">Question 68 <span>Choose one</span></h3>
+<button type="button" class="save js" aria-label="Save question 68" title="Save question" aria-pressed="false"><svg aria-hidden="true" class="icon"><use href="#bookmark"/></svg></button></div>
+<div class="prompt" id="item-68-prompt"><p>Consider a causal Transformer with an empty cache at the start of a request. Which description correctly distinguishes prefill from a subsequent one-token decoding step?</p></div>
+<div role="group" aria-labelledby="item-68-prompt"><div class="choices"><label class="option"><input type="radio" name="item-68" value="0" data-key="1"><span>Prefill processes the prompt in parallel with a causal mask; cached decoding computes the new token’s states and attends to cached keys and values plus those of the new token.</span><svg aria-hidden="true" class="icon"><use href="#tick"/></svg></label><label class="option"><input type="radio" name="item-68" value="1" data-key="0"><span>Prefill processes every prompt token in a separate model call; cached decoding computes all future output tokens in parallel.</span><svg aria-hidden="true" class="icon"><use href="#cross"/></svg></label><label class="option"><input type="radio" name="item-68" value="2" data-key="0"><span>Prefill only allocates empty tensors; the first decoding step computes all of the prompt’s keys and values.</span><svg aria-hidden="true" class="icon"><use href="#cross"/></svg></label><label class="option"><input type="radio" name="item-68" value="3" data-key="0"><span>Cached decoding skips attention entirely because the prompt has already been processed.</span><svg aria-hidden="true" class="icon"><use href="#cross"/></svg></label></div></div>
+<details><summary><svg aria-hidden="true" class="icon"><use href="#eye"/></svg><span class="closed">Reveal answer</span><span class="opened">Hide answer</span></summary>
+<div class="answer"><div class="result">Answer</div><p>Prefill processes the prompt in parallel with a causal mask; cached decoding computes the new token’s states and attends to cached keys and values plus those of the new token.</p><p class="why">Prefill builds the prompt cache. During decoding, each layer computes the new token’s query, key, and value and attends over the available prefix. The cache removes repeated prefix computation. Attention still depends on context length. Batched requests retain distinct per-sequence histories.</p></div></details>
+</article><article class="card" id="item-69" data-kind="multiple_choice" aria-labelledby="item-69-heading">
+<div class="qtop"><h3 id="item-69-heading">Question 69 <span>Choose one</span></h3>
+<button type="button" class="save js" aria-label="Save question 69" title="Save question" aria-pressed="false"><svg aria-hidden="true" class="icon"><use href="#bookmark"/></svg></button></div>
+<div class="prompt" id="item-69-prompt"><p>A causal Transformer uses fixed weights, consistent token positions and masks, and no dropout. The prompt and continuation are identical in two runs. One run recomputes the full prefix at each step; the other reuses a correct KV cache. What should their next-token logits do?</p></div>
+<div role="group" aria-labelledby="item-69-prompt"><div class="choices"><label class="option"><input type="radio" name="item-69" value="0" data-key="0"><span>Differ systematically because a KV cache is a lossy compression of the earlier activations.</span><svg aria-hidden="true" class="icon"><use href="#cross"/></svg></label><label class="option"><input type="radio" name="item-69" value="1" data-key="0"><span>Agree only when the model has a single attention head.</span><svg aria-hidden="true" class="icon"><use href="#cross"/></svg></label><label class="option"><input type="radio" name="item-69" value="2" data-key="1"><span>Agree up to floating-point differences, because future tokens do not change the earlier causal states.</span><svg aria-hidden="true" class="icon"><use href="#tick"/></svg></label><label class="option"><input type="radio" name="item-69" value="3" data-key="0"><span>Agree only if both runs also store and reuse all previous query vectors.</span><svg aria-hidden="true" class="icon"><use href="#cross"/></svg></label></div></div>
+<details><summary><svg aria-hidden="true" class="icon"><use href="#eye"/></svg><span class="closed">Reveal answer</span><span class="opened">Hide answer</span></summary>
+<div class="answer"><div class="result">Answer</div><p>Agree up to floating-point differences, because future tokens do not change the earlier causal states.</p><p class="why">Under these assumptions, cached keys and values are the same quantities that full-prefix evaluation would recompute. Earlier query vectors are not needed for later tokens. Incorrect position offsets, masks, changed weights, or stochastic layers can invalidate the comparison.</p></div></details>
+</article><article class="card" id="item-70" data-kind="multiple_choice" aria-labelledby="item-70-heading">
+<div class="qtop"><h3 id="item-70-heading">Question 70 <span>Choose one</span></h3>
+<button type="button" class="save js" aria-label="Save question 70" title="Save question" aria-pressed="false"><svg aria-hidden="true" class="icon"><use href="#bookmark"/></svg></button></div>
+<div class="prompt" id="item-70-prompt"><p>In standard knowledge distillation, teacher logits are divided by a temperature T before applying softmax. What is the main purpose of choosing T greater than 1?</p></div>
+<div role="group" aria-labelledby="item-70-prompt"><div class="choices"><label class="option"><input type="radio" name="item-70" value="0" data-key="0"><span>To eliminate the need for a loss function or gradient updates in the student.</span><svg aria-hidden="true" class="icon"><use href="#cross"/></svg></label><label class="option"><input type="radio" name="item-70" value="1" data-key="0"><span>To force the teacher to produce a one-hot target for its highest-probability class.</span><svg aria-hidden="true" class="icon"><use href="#cross"/></svg></label><label class="option"><input type="radio" name="item-70" value="2" data-key="0"><span>To reduce the number of parameters in the teacher during student training.</span><svg aria-hidden="true" class="icon"><use href="#cross"/></svg></label><label class="option"><input type="radio" name="item-70" value="3" data-key="1"><span>To make the target distribution softer, exposing relative probabilities among alternative classes.</span><svg aria-hidden="true" class="icon"><use href="#tick"/></svg></label></div></div>
+<details><summary><svg aria-hidden="true" class="icon"><use href="#eye"/></svg><span class="closed">Reveal answer</span><span class="opened">Hide answer</span></summary>
+<div class="answer"><div class="result">Answer</div><p>To make the target distribution softer, exposing relative probabilities among alternative classes.</p><p class="why">A higher temperature reduces how sharply softmax concentrates on the largest logit. Standard distillation can combine hard-label cross-entropy with teacher-to-student KL divergence on softened probabilities, often multiplied by T squared. The teacher remains fixed. The student is optimized.</p></div></details>
+</article><article class="card" id="item-71" data-kind="multiple_choice" aria-labelledby="item-71-heading">
+<div class="qtop"><h3 id="item-71-heading">Question 71 <span>Choose one</span></h3>
+<button type="button" class="save js" aria-label="Save question 71" title="Save question" aria-pressed="false"><svg aria-hidden="true" class="icon"><use href="#bookmark"/></svg></button></div>
+<div class="prompt" id="item-71-prompt"><p>Two students are evaluated on the same held-out examples. Student A has 94% label accuracy and 90% agreement with the teacher’s predicted class. Student B has 92% label accuracy and 96% teacher agreement. Which statement is justified?</p></div>
+<div role="group" aria-labelledby="item-71-prompt"><div class="choices"><label class="option"><input type="radio" name="item-71" value="0" data-key="0"><span>Student B is necessarily better for the labeled task because it agrees more often with the teacher.</span><svg aria-hidden="true" class="icon"><use href="#cross"/></svg></label><label class="option"><input type="radio" name="item-71" value="1" data-key="1"><span>Student A is more accurate on this test set, while Student B has higher argmax fidelity to the teacher.</span><svg aria-hidden="true" class="icon"><use href="#tick"/></svg></label><label class="option"><input type="radio" name="item-71" value="2" data-key="0"><span>Student A must also have lower teacher-to-student KL divergence; the two percentages determine that value.</span><svg aria-hidden="true" class="icon"><use href="#cross"/></svg></label><label class="option"><input type="radio" name="item-71" value="3" data-key="0"><span>The measurements are impossible because accuracy and teacher agreement must be equal.</span><svg aria-hidden="true" class="icon"><use href="#cross"/></svg></label></div></div>
+<details><summary><svg aria-hidden="true" class="icon"><use href="#eye"/></svg><span class="closed">Reveal answer</span><span class="opened">Hide answer</span></summary>
+<div class="answer"><div class="result">Answer</div><p>Student A is more accurate on this test set, while Student B has higher argmax fidelity to the teacher.</p><p class="why">Accuracy measures agreement with ground-truth labels. Argmax fidelity measures agreement with the teacher. They can move differently. These percentages alone do not determine distribution-level KL divergence, and the teacher can make errors.</p></div></details>
+</article><article class="card" id="item-72" data-kind="multiple_choice" aria-labelledby="item-72-heading">
+<div class="qtop"><h3 id="item-72-heading">Question 72 <span>Choose one</span></h3>
+<button type="button" class="save js" aria-label="Save question 72" title="Save question" aria-pressed="false"><svg aria-hidden="true" class="icon"><use href="#bookmark"/></svg></button></div>
+<div class="prompt" id="item-72-prompt"><p>After unstructured pruning, 90% of a network’s weights are zero. It still stores dense weight tensors and uses the same dense matrix-multiplication kernels. Which outcome should you regard as possible?</p></div>
+<div role="group" aria-labelledby="item-72-prompt"><div class="choices"><label class="option"><input type="radio" name="item-72" value="0" data-key="1"><span>The parameter payload and latency may remain similar; obtaining savings requires a representation and execution path that exploit the sparsity.</span><svg aria-hidden="true" class="icon"><use href="#tick"/></svg></label><label class="option"><input type="radio" name="item-72" value="1" data-key="0"><span>The dense parameter payload must be exactly 90% smaller because zero values occupy no bytes.</span><svg aria-hidden="true" class="icon"><use href="#cross"/></svg></label><label class="option"><input type="radio" name="item-72" value="2" data-key="0"><span>Latency must drop by 90%, regardless of the hardware or sparsity pattern.</span><svg aria-hidden="true" class="icon"><use href="#cross"/></svg></label><label class="option"><input type="radio" name="item-72" value="3" data-key="0"><span>The network’s predictions must be unchanged because only weights with small magnitudes were removed.</span><svg aria-hidden="true" class="icon"><use href="#cross"/></svg></label></div></div>
+<details><summary><svg aria-hidden="true" class="icon"><use href="#eye"/></svg><span class="closed">Reveal answer</span><span class="opened">Hide answer</span></summary>
+<div class="answer"><div class="result">Answer</div><p>The parameter payload and latency may remain similar; obtaining savings requires a representation and execution path that exploit the sparsity.</p><p class="why">Dense tensors allocate space for zero entries, and dense kernels normally execute the same shaped operations. Sparse formats or structurally smaller layers can change storage and execution, but their benefit depends on overhead, pattern, and hardware support. Pruning can also change quality.</p></div></details>
+</article><article class="card" id="item-73" data-kind="multiple_choice" aria-labelledby="item-73-heading">
+<div class="qtop"><h3 id="item-73-heading">Question 73 <span>Choose one</span></h3>
+<button type="button" class="save js" aria-label="Save question 73" title="Save question" aria-pressed="false"><svg aria-hidden="true" class="icon"><use href="#bookmark"/></svg></button></div>
+<div class="prompt" id="item-73-prompt"><p>Which statement correctly distinguishes ordinary pruning-and-recovery from the original-initialization lottery-ticket experiment in the notebook?</p></div>
+<div role="group" aria-labelledby="item-73-prompt"><div class="choices"><label class="option"><input type="radio" name="item-73" value="0" data-key="0"><span>Both methods keep the surviving trained weights and only change the optimizer’s learning rate.</span><svg aria-hidden="true" class="icon"><use href="#cross"/></svg></label><label class="option"><input type="radio" name="item-73" value="1" data-key="0"><span>Recovery training initializes every surviving weight to zero, while the ticket experiment keeps the trained weights.</span><svg aria-hidden="true" class="icon"><use href="#cross"/></svg></label><label class="option"><input type="radio" name="item-73" value="2" data-key="1"><span>Recovery continues from the surviving trained values; the ticket experiment resets surviving parameters to their saved initial values and trains the masked network again.</span><svg aria-hidden="true" class="icon"><use href="#tick"/></svg></label><label class="option"><input type="radio" name="item-73" value="3" data-key="0"><span>The ticket experiment removes the mask before retraining so that all connections can grow back.</span><svg aria-hidden="true" class="icon"><use href="#cross"/></svg></label></div></div>
+<details><summary><svg aria-hidden="true" class="icon"><use href="#eye"/></svg><span class="closed">Reveal answer</span><span class="opened">Hide answer</span></summary>
+<div class="answer"><div class="result">Answer</div><p>Recovery continues from the surviving trained values; the ticket experiment resets surviving parameters to their saved initial values and trains the masked network again.</p><p class="why">Recovery adapts a pruned trained model. In the notebook’s lottery-ticket experiment, the discovered mask is retained but surviving weights and biases are reset to the original initialization, with fresh optimizer state. These are different optimization experiments.</p></div></details>
+</article><article class="card" id="item-74" data-kind="multiple_choice" aria-labelledby="item-74-heading">
+<div class="qtop"><h3 id="item-74-heading">Question 74 <span>Choose one</span></h3>
+<button type="button" class="save js" aria-label="Save question 74" title="Save question" aria-pressed="false"><svg aria-hidden="true" class="icon"><use href="#bookmark"/></svg></button></div>
+<div class="prompt" id="item-74-prompt"><p>With equal final training budgets, a selected mask with its original initialization outperforms both the same mask with fresh initialization and a layer-matched random mask with the original initialization. It remains slightly below the dense reference. What is the strongest justified conclusion?</p></div>
+<div role="group" aria-labelledby="item-74-prompt"><div class="choices"><label class="option"><input type="radio" name="item-74" value="0" data-key="0"><span>The original dense network was unnecessary during training, so the mask-discovery runs can be excluded from the cost.</span><svg aria-hidden="true" class="icon"><use href="#cross"/></svg></label><label class="option"><input type="radio" name="item-74" value="1" data-key="0"><span>The result proves that every sufficiently sparse network generalizes better than a dense network.</span><svg aria-hidden="true" class="icon"><use href="#cross"/></svg></label><label class="option"><input type="radio" name="item-74" value="2" data-key="0"><span>The result establishes a ticket that fully matches the dense reference, despite its lower measured accuracy.</span><svg aria-hidden="true" class="icon"><use href="#cross"/></svg></label><label class="option"><input type="radio" name="item-74" value="3" data-key="1"><span>The result supports an advantage for the selected mask and original initialization in this setup; it does not establish dense-equivalent accuracy or a universal generalization claim.</span><svg aria-hidden="true" class="icon"><use href="#tick"/></svg></label></div></div>
+<details><summary><svg aria-hidden="true" class="icon"><use href="#eye"/></svg><span class="closed">Reveal answer</span><span class="opened">Hide answer</span></summary>
+<div class="answer"><div class="result">Answer</div><p>The result supports an advantage for the selected mask and original initialization in this setup; it does not establish dense-equivalent accuracy or a universal generalization claim.</p><p class="why">The paired controls provide evidence about connectivity and initialization under the chosen training setup. Mask discovery still costs training. A small number of seeds and one data split do not establish a universal claim, and a model below the dense reference has not demonstrated equal performance.</p></div></details>
+</article></section>
+<section class="module" id="Q14" aria-labelledby="title-Q14">
+<div class="sectionhead"><div><div class="meta">Q14 <span>Week 14</span></div>
+<h2 id="title-Q14">Model Efficiency II</h2></div><button class="group-reveal js" type="button">Reveal 8</button></div>
+<article class="card" id="item-75" data-kind="multiple_choice" aria-labelledby="item-75-heading">
+<div class="qtop"><h3 id="item-75-heading">Question 75 <span>Choose one</span></h3>
+<button type="button" class="save js" aria-label="Save question 75" title="Save question" aria-pressed="false"><svg aria-hidden="true" class="icon"><use href="#bookmark"/></svg></button></div>
+<div class="prompt" id="item-75-prompt"><p>A uniform quantizer keeps the same bit width but expands its representable range. What is the usual tradeoff?</p></div>
+<div role="group" aria-labelledby="item-75-prompt"><div class="choices"><label class="option"><input type="radio" name="item-75" value="0" data-key="1"><span>Fewer values are clipped, but the spacing between representable values grows.</span><svg aria-hidden="true" class="icon"><use href="#tick"/></svg></label><label class="option"><input type="radio" name="item-75" value="1" data-key="0"><span>Both clipping error and rounding error must decrease.</span><svg aria-hidden="true" class="icon"><use href="#cross"/></svg></label><label class="option"><input type="radio" name="item-75" value="2" data-key="0"><span>The number of representable values increases.</span><svg aria-hidden="true" class="icon"><use href="#cross"/></svg></label><label class="option"><input type="radio" name="item-75" value="3" data-key="0"><span>The model needs more trainable parameters.</span><svg aria-hidden="true" class="icon"><use href="#cross"/></svg></label></div></div>
+<details><summary><svg aria-hidden="true" class="icon"><use href="#eye"/></svg><span class="closed">Reveal answer</span><span class="opened">Hide answer</span></summary>
+<div class="answer"><div class="result">Answer</div><p>Fewer values are clipped, but the spacing between representable values grows.</p><p class="why">A fixed bit width gives a fixed number of levels. Spreading those levels over a wider range reduces clipping but makes the grid coarser. The total error depends on the distribution of values.</p></div></details>
+</article><article class="card" id="item-76" data-kind="multiple_choice" aria-labelledby="item-76-heading">
+<div class="qtop"><h3 id="item-76-heading">Question 76 <span>Choose one</span></h3>
+<button type="button" class="save js" aria-label="Save question 76" title="Save question" aria-pressed="false"><svg aria-hidden="true" class="icon"><use href="#bookmark"/></svg></button></div>
+<div class="prompt" id="item-76-prompt"><p>One channel contains unusually large weights. Why might per-channel scales improve quantization compared with a single scale for the whole tensor?</p></div>
+<div role="group" aria-labelledby="item-76-prompt"><div class="choices"><label class="option"><input type="radio" name="item-76" value="0" data-key="0"><span>They remove the need to round values.</span><svg aria-hidden="true" class="icon"><use href="#cross"/></svg></label><label class="option"><input type="radio" name="item-76" value="1" data-key="1"><span>They let other channels use a finer grid suited to their own ranges, at the cost of additional scale metadata.</span><svg aria-hidden="true" class="icon"><use href="#tick"/></svg></label><label class="option"><input type="radio" name="item-76" value="2" data-key="0"><span>They guarantee the original task accuracy at every bit width.</span><svg aria-hidden="true" class="icon"><use href="#cross"/></svg></label><label class="option"><input type="radio" name="item-76" value="3" data-key="0"><span>They make the large weights exactly zero.</span><svg aria-hidden="true" class="icon"><use href="#cross"/></svg></label></div></div>
+<details><summary><svg aria-hidden="true" class="icon"><use href="#eye"/></svg><span class="closed">Reveal answer</span><span class="opened">Hide answer</span></summary>
+<div class="answer"><div class="result">Answer</div><p>They let other channels use a finer grid suited to their own ranges, at the cost of additional scale metadata.</p><p class="why">A shared scale may be set by an outlier channel. Separate scales can improve resolution in other channels, but need metadata and do not guarantee unchanged model quality.</p></div></details>
+</article><article class="card" id="item-77" data-kind="multiple_choice" aria-labelledby="item-77-heading">
+<div class="qtop"><h3 id="item-77-heading">Question 77 <span>Choose one</span></h3>
+<button type="button" class="save js" aria-label="Save question 77" title="Save question" aria-pressed="false"><svg aria-hidden="true" class="icon"><use href="#bookmark"/></svg></button></div>
+<div class="prompt" id="item-77-prompt"><p>Which statement correctly distinguishes post-training quantization (PTQ) from quantization-aware training (QAT)?</p></div>
+<div role="group" aria-labelledby="item-77-prompt"><div class="choices"><label class="option"><input type="radio" name="item-77" value="0" data-key="0"><span>PTQ always requires labels, while QAT never uses training data.</span><svg aria-hidden="true" class="icon"><use href="#cross"/></svg></label><label class="option"><input type="radio" name="item-77" value="1" data-key="0"><span>QAT means storing every activation permanently as an integer.</span><svg aria-hidden="true" class="icon"><use href="#cross"/></svg></label><label class="option"><input type="radio" name="item-77" value="2" data-key="1"><span>PTQ quantizes an already trained model, possibly with calibration; QAT updates model parameters while simulating quantization effects.</span><svg aria-hidden="true" class="icon"><use href="#tick"/></svg></label><label class="option"><input type="radio" name="item-77" value="3" data-key="0"><span>PTQ and QAT both require the entire model to be trained from scratch.</span><svg aria-hidden="true" class="icon"><use href="#cross"/></svg></label></div></div>
+<details><summary><svg aria-hidden="true" class="icon"><use href="#eye"/></svg><span class="closed">Reveal answer</span><span class="opened">Hide answer</span></summary>
+<div class="answer"><div class="result">Answer</div><p>PTQ quantizes an already trained model, possibly with calibration; QAT updates model parameters while simulating quantization effects.</p><p class="why">PTQ operates on a trained model and may use representative calibration inputs. QAT includes quantization effects in the forward computation while optimizing model parameters, commonly using a surrogate gradient through rounding.</p></div></details>
+</article><article class="card" id="item-78" data-kind="multiple_choice" aria-labelledby="item-78-heading">
+<div class="qtop"><h3 id="item-78-heading">Question 78 <span>Choose one</span></h3>
+<button type="button" class="save js" aria-label="Save question 78" title="Save question" aria-pressed="false"><svg aria-hidden="true" class="icon"><use href="#bookmark"/></svg></button></div>
+<div class="prompt" id="item-78-prompt"><p>For a linear layer with output y = Wx, why can minimizing ||(W − Ŵ)X||² be more useful than minimizing only ||W − Ŵ||² when selecting quantized weights Ŵ?</p><p>Read the first expression as &quot;the squared norm of (W minus W-hat) times X,&quot; and the second as &quot;the squared norm of W minus W-hat.&quot; W-hat denotes the quantized weights.</p></div>
+<div role="group" aria-labelledby="item-78-prompt"><div class="choices"><label class="option"><input type="radio" name="item-78" value="0" data-key="0"><span>It guarantees the same predictions on every future input.</span><svg aria-hidden="true" class="icon"><use href="#cross"/></svg></label><label class="option"><input type="radio" name="item-78" value="1" data-key="0"><span>It measures only the file size of the quantized weights.</span><svg aria-hidden="true" class="icon"><use href="#cross"/></svg></label><label class="option"><input type="radio" name="item-78" value="2" data-key="0"><span>It makes the input distribution irrelevant.</span><svg aria-hidden="true" class="icon"><use href="#cross"/></svg></label><label class="option"><input type="radio" name="item-78" value="3" data-key="1"><span>It accounts for how weight errors affect the layer on representative inputs X.</span><svg aria-hidden="true" class="icon"><use href="#tick"/></svg></label></div></div>
+<details><summary><svg aria-hidden="true" class="icon"><use href="#eye"/></svg><span class="closed">Reveal answer</span><span class="opened">Hide answer</span></summary>
+<div class="answer"><div class="result">Answer</div><p>It accounts for how weight errors affect the layer on representative inputs X.</p><p class="why">The output reconstruction objective weights errors by their effect on the calibration inputs. Equal weight errors can produce different output errors. This is a local approximation, not a guarantee of unchanged end-to-end task quality.</p></div></details>
+</article><article class="card" id="item-79" data-kind="multiple_choice" aria-labelledby="item-79-heading">
+<div class="qtop"><h3 id="item-79-heading">Question 79 <span>Choose one</span></h3>
+<button type="button" class="save js" aria-label="Save question 79" title="Save question" aria-pressed="false"><svg aria-hidden="true" class="icon"><use href="#bookmark"/></svg></button></div>
+<div class="prompt" id="item-79-prompt"><p>A 4096 × 4096 weight matrix is frozen. A LoRA update BA uses B of size 4096 × 8 and A of size 8 × 4096. Ignoring biases, how many parameters are trained for this update?</p></div>
+<div role="group" aria-labelledby="item-79-prompt"><div class="choices"><label class="option"><input type="radio" name="item-79" value="0" data-key="1"><span>65,536; the frozen 16,777,216 base parameters still exist.</span><svg aria-hidden="true" class="icon"><use href="#tick"/></svg></label><label class="option"><input type="radio" name="item-79" value="1" data-key="0"><span>32,768; the frozen base matrix is removed.</span><svg aria-hidden="true" class="icon"><use href="#cross"/></svg></label><label class="option"><input type="radio" name="item-79" value="2" data-key="0"><span>16,777,216; the low rank does not change the trainable count.</span><svg aria-hidden="true" class="icon"><use href="#cross"/></svg></label><label class="option"><input type="radio" name="item-79" value="3" data-key="0"><span>8; only the rank is trained.</span><svg aria-hidden="true" class="icon"><use href="#cross"/></svg></label></div></div>
+<details><summary><svg aria-hidden="true" class="icon"><use href="#eye"/></svg><span class="closed">Reveal answer</span><span class="opened">Hide answer</span></summary>
+<div class="answer"><div class="result">Answer</div><p>65,536; the frozen 16,777,216 base parameters still exist.</p><p class="why">The trainable count is r(d_in + d_out) = 8(4096 + 4096) = 65,536, about 0.39% of the base matrix. Freezing the base avoids its parameter gradients and optimizer states, but the base weights and forward computation remain.</p></div></details>
+</article><article class="card" id="item-80" data-kind="multiple_choice" aria-labelledby="item-80-heading">
+<div class="qtop"><h3 id="item-80-heading">Question 80 <span>Choose one</span></h3>
+<button type="button" class="save js" aria-label="Save question 80" title="Save question" aria-pressed="false"><svg aria-hidden="true" class="icon"><use href="#bookmark"/></svg></button></div>
+<div class="prompt" id="item-80-prompt"><p>Which statement best describes QLoRA?</p></div>
+<div role="group" aria-labelledby="item-80-prompt"><div class="choices"><label class="option"><input type="radio" name="item-80" value="0" data-key="0"><span>Every model value, activation, gradient, and arithmetic operation uses 4 bits.</span><svg aria-hidden="true" class="icon"><use href="#cross"/></svg></label><label class="option"><input type="radio" name="item-80" value="1" data-key="1"><span>The frozen base weights use low-precision storage, while adapters are trained; computation and other memory components still need separate accounting.</span><svg aria-hidden="true" class="icon"><use href="#tick"/></svg></label><label class="option"><input type="radio" name="item-80" value="2" data-key="0"><span>It trains all base weights directly as 4-bit integers.</span><svg aria-hidden="true" class="icon"><use href="#cross"/></svg></label><label class="option"><input type="radio" name="item-80" value="3" data-key="0"><span>It eliminates the need to store activations during training.</span><svg aria-hidden="true" class="icon"><use href="#cross"/></svg></label></div></div>
+<details><summary><svg aria-hidden="true" class="icon"><use href="#eye"/></svg><span class="closed">Reveal answer</span><span class="opened">Hide answer</span></summary>
+<div class="answer"><div class="result">Answer</div><p>The frozen base weights use low-precision storage, while adapters are trained; computation and other memory components still need separate accounting.</p><p class="why">QLoRA combines a quantized frozen base with trainable adapters. Storage precision is distinct from computation precision. Adapter parameters, optimizer state, activations, quantization metadata, and temporary buffers still contribute to memory.</p></div></details>
+</article><article class="card" id="item-81" data-kind="multiple_choice" aria-labelledby="item-81-heading">
+<div class="qtop"><h3 id="item-81-heading">Question 81 <span>Choose one</span></h3>
+<button type="button" class="save js" aria-label="Save question 81" title="Save question" aria-pressed="false"><svg aria-hidden="true" class="icon"><use href="#bookmark"/></svg></button></div>
+<div class="prompt" id="item-81-prompt"><p>A compressed model has fewer stored bytes. Which comparison best supports a claim that it is a better deployment choice?</p></div>
+<div role="group" aria-labelledby="item-81-prompt"><div class="choices"><label class="option"><input type="radio" name="item-81" value="0" data-key="0"><span>Compare parameter counts alone.</span><svg aria-hidden="true" class="icon"><use href="#cross"/></svg></label><label class="option"><input type="radio" name="item-81" value="1" data-key="0"><span>Compare its fastest single run with the baseline average on a different accelerator.</span><svg aria-hidden="true" class="icon"><use href="#cross"/></svg></label><label class="option"><input type="radio" name="item-81" value="2" data-key="1"><span>Measure quality, peak runtime memory, and latency or throughput using stated, comparable workloads and timing procedures on the target hardware.</span><svg aria-hidden="true" class="icon"><use href="#tick"/></svg></label><label class="option"><input type="radio" name="item-81" value="3" data-key="0"><span>Assume that halving the stored bits halves response latency.</span><svg aria-hidden="true" class="icon"><use href="#cross"/></svg></label></div></div>
+<details><summary><svg aria-hidden="true" class="icon"><use href="#eye"/></svg><span class="closed">Reveal answer</span><span class="opened">Hide answer</span></summary>
+<div class="answer"><div class="result">Answer</div><p>Measure quality, peak runtime memory, and latency or throughput using stated, comparable workloads and timing procedures on the target hardware.</p><p class="why">Storage savings do not by themselves establish speed or acceptable quality. Control the workload, hardware, and timing procedure. Report the relevant latency or throughput and memory measures, and check quality on important data subsets.</p></div></details>
+</article><article class="card" id="item-82" data-kind="multiple_choice" aria-labelledby="item-82-heading">
+<div class="qtop"><h3 id="item-82-heading">Question 82 <span>Choose one</span></h3>
+<button type="button" class="save js" aria-label="Save question 82" title="Save question" aria-pressed="false"><svg aria-hidden="true" class="icon"><use href="#bookmark"/></svg></button></div>
+<div class="prompt" id="item-82-prompt"><p>Quantized weights occupy 4 GiB and the KV cache for the intended workload occupies 5 GiB on a device with 10 GiB of usable memory. What can you conclude?</p></div>
+<div role="group" aria-labelledby="item-82-prompt"><div class="choices"><label class="option"><input type="radio" name="item-82" value="0" data-key="0"><span>The model is guaranteed to fit because 4 + 5 is less than 10.</span><svg aria-hidden="true" class="icon"><use href="#cross"/></svg></label><label class="option"><input type="radio" name="item-82" value="1" data-key="0"><span>Quantization also reduces the KV cache to zero.</span><svg aria-hidden="true" class="icon"><use href="#cross"/></svg></label><label class="option"><input type="radio" name="item-82" value="2" data-key="0"><span>A model that fits is guaranteed to meet the latency target.</span><svg aria-hidden="true" class="icon"><use href="#cross"/></svg></label><label class="option"><input type="radio" name="item-82" value="3" data-key="1"><span>The 9 GiB subtotal leaves 1 GiB for everything else; activations, workspace, metadata, and runtime overhead still need to be checked.</span><svg aria-hidden="true" class="icon"><use href="#tick"/></svg></label></div></div>
+<details><summary><svg aria-hidden="true" class="icon"><use href="#eye"/></svg><span class="closed">Reveal answer</span><span class="opened">Hide answer</span></summary>
+<div class="answer"><div class="result">Answer</div><p>The 9 GiB subtotal leaves 1 GiB for everything else; activations, workspace, metadata, and runtime overhead still need to be checked.</p><p class="why">Weights plus cache are only a subtotal. Other memory costs can exhaust the remaining headroom, and memory feasibility does not establish latency, throughput, or quality.</p></div></details>
+</article></section>
+<footer><a href="#top">Back to top ↑</a><span>DS 677 · Deep Learning · Fall 2026</span></footer>
+</main>
+</div>
+<dialog id="restart" aria-labelledby="reset-title">
+<h2 id="reset-title">Reset your answers?</h2>
+<p>This clears your answers and hides all solutions. Your saved questions will stay bookmarked.</p>
+<form method="dialog"><button value="cancel" autofocus>Cancel</button><button value="reset" class="primary">Reset answers</button></form>
+</dialog>
+<div role="status" class="sr" id="message"></div>
+<script>(() => {
+  "use strict";
+  const $ = (sel, el = document) => el.querySelector(sel);
+  const $$ = (sel, el = document) => Array.from(el.querySelectorAll(sel));
+  const cards = $$(".card"), groups = $$(".module");
+  const links = $$("nav a"), jump = $("#jump");
+  const storageKey = "ds677-f26-module-practice-1";
+  const inputs = card => $$("input, select", card);
+  const isChoice = el => el.type === "radio" || el.type === "checkbox";
+  const marked = card => $(".save",card).getAttribute("aria-pressed") === "true";
+  const filtering = () => $("#saved").getAttribute("aria-pressed") === "true";
+  const status = message => { $("#message").textContent = message; };
+  const unsupported = () => { $("#storage").textContent = "Progress lasts for this tab only."; };
+  const normal = text => text.trim().toLowerCase().replace(/\s+/g, " ");
+  function store() {
+    const data = {saved:[], values:{}};
+    for (const c of cards) {
+      if (marked(c)) data.saved.push(c.id);
+      for (const el of inputs(c)) {
+        if (isChoice(el) ? el.checked : el.value !== "") data.values[el.name] = el.value;
+      }
+    }
+    try { localStorage.setItem(storageKey, JSON.stringify(data)); } catch { unsupported(); }
+  }
+  let restored;
+  try { restored = JSON.parse(localStorage.getItem(storageKey) || "null"); } catch { unsupported(); }
+  function updateBookmark(card, state) {
+    const button = $(".save", card);
+    button.setAttribute("aria-pressed", String(state));
+    button.title = state ? "Remove bookmark" : "Save question";
+  }
+  function reflect(card) {
+    let touched = false, filled = true, correct = true;
+    for (const el of inputs(card)) {
+      const key = el.dataset.key;
+      const picked = isChoice(el) ? el.checked : el.value.trim() !== "";
+      touched ||= picked;
+      const label = el.tagName === "SELECT" ? $(".mirror",el.parentElement) : (el.closest(".option") || el);
+      let ok;
+      if (isChoice(el)) {
+        ok = (key === "1") === el.checked;
+        label.classList.toggle("right", key === "1");
+      } else {
+        if (el.tagName === "SELECT") $(".mirror",el.parentElement).textContent = el.selectedOptions[0]?.textContent || "Choose…";
+        filled &&= picked;
+        ok = picked && (el.inputMode === "decimal" ? Number(el.value) === Number(key) :
+          key.split("|").some(k => normal(k) === normal(el.value)));
+        label.classList.toggle("right", ok);
+        el.setAttribute("aria-invalid", String($("details",card).open && picked && !ok));
+      }
+      label.classList.toggle("wrong", picked && !ok);
+      correct &&= ok;
+    }
+    const done = touched && filled;
+    card.classList.toggle("answered",done);
+    $(".closed",card).textContent = touched ? "Check answer" : "Reveal answer";
+    $(".result",card).textContent = !touched ? "Answer" : !filled ? "Answer · Some blanks were empty" :
+      correct ? "Correct" : "Review the correct answer";
+  }
+  function totals() {
+    const count = $$(".card.answered").length;
+    $("#totals").textContent = count + " of " + cards.length + " answered";
+    $("#progress").value = count;
+    $("#saved-count").textContent = cards.filter(marked).length;
+  }
+  function shown(group = document) { return $$(".card:not([hidden]) details",group); }
+  function controls() {
+    const available = shown();
+    $("#all").disabled = !available.length;
+    $("#all span").textContent = (available.length && available.every(d => d.open) ? "Hide" : "Reveal") +
+      (filtering() ? " saved answers" : " all answers");
+    for (const group of groups) {
+      const questions = shown(group);
+      const b = $(".group-reveal",group);
+      const action = questions.every(d => d.open) ? "Hide" : "Reveal";
+      b.textContent = action + " " + questions.length;
+      b.setAttribute("aria-label", b.textContent + (questions.length === 1 ? " answer in " : " answers in ") + group.id);
+    }
+  }
+  function reveal(group) {
+    const list = shown(group), open = list.some(d => !d.open);
+    for (const d of list) d.open = open;
+    controls();
+    status((open ? "Revealed " : "Hid ") + list.length + (list.length === 1 ? " answer" : " answers"));
+  }
+  let current = "";
+  function track() {
+    const visible = groups.filter(s => !s.hidden);
+    if (!visible.length) return;
+    const edge = $(".tools").getBoundingClientRect().bottom + 52;
+    let active = visible[0];
+    for (const group of visible) if (group.getBoundingClientRect().top <= edge) active = group;
+    if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 3) active = visible.at(-1);
+    if (current === active.id) return;
+    current = active.id;
+    jump.value = current;
+    for (const link of links) {
+      if (link.hash === "#" + current) {
+        link.setAttribute("aria-current", "location");
+        const side = $("aside"), rect = link.getBoundingClientRect(), frame = side.getBoundingClientRect();
+        if (rect.top < frame.top || rect.bottom > frame.bottom) side.scrollTop += rect.top - frame.top - frame.height/2;
+      } else link.removeAttribute("aria-current");
+    }
+  }
+  let queued = false;
+  function follow() {
+    if (!queued) requestAnimationFrame(() => { queued = false; track(); });
+    queued = true;
+  }
+  function filter(on) {
+    $("#saved").setAttribute("aria-pressed",String(on));
+    $("#review").hidden = !on;
+    const n = cards.filter(marked).length;
+    $("#saved-note").textContent = n ? "Showing " + n + " of " + cards.length + " questions." :
+      "Use the bookmark beside a question to save it here.";
+    cards.forEach(c => { c.hidden = on && !marked(c); });
+    groups.forEach((s,i) => {
+      const count = shown(s).length;
+      s.hidden = links[i].hidden = jump.options[i].hidden = !count;
+      $("small",links[i]).textContent = count;
+    });
+    jump.disabled = on && n === 0;
+    controls();
+    current = "";
+    follow();
+  }
+  function switchView(on) {
+    filter(on);
+    if (location.hash) history.replaceState(null,"",location.pathname + location.search);
+    $("#questions").focus({preventScroll:true});
+    $("#questions").scrollIntoView();
+    status(on ? $("#saved-note").textContent : "Showing all questions");
+  }
+  for (const card of cards) {
+    const details = $("details",card);
+    if (Array.isArray(restored?.saved)) updateBookmark(card,restored.saved.includes(card.id));
+    for (const el of inputs(card)) {
+      const old = restored?.values?.[el.name];
+      if (typeof old === "string") {
+        if (isChoice(el)) el.checked = el.value === old;
+        else if (el.tagName === "INPUT" || Array.from(el.options).some(o => o.value === old)) el.value = old;
+      }
+      if (el.tagName === "SELECT") {
+        const text = document.createElement("span");
+        text.className = "mirror";
+        text.setAttribute("aria-hidden","true");
+        el.after(text);
+      }
+      el.addEventListener("input", () => {
+        if (el.type === "radio") details.open = true;
+        reflect(card); totals(); store();
+        if (el.type === "radio") status($(".result",card).textContent + ". " + $(".answer p",card).textContent);
+      });
+      if (el.type === "text") el.addEventListener("keydown", e => {
+        if (e.key === "Enter") { e.preventDefault(); details.open = true; $("summary",card).focus(); }
+      });
+    }
+    reflect(card);
+    details.addEventListener("toggle", () => { reflect(card); refresh(); });
+    $(".save",card).addEventListener("click", () => {
+      const on = !marked(card);
+      updateBookmark(card,on);
+      totals(); store();
+      if (filtering()) {
+        filter(true);
+        const next = cards.find(c => marked(c) && cards.indexOf(c) > cards.indexOf(card)) || cards.filter(marked).at(-1);
+        (next ? $(".save",next) : $("#show-all")).focus();
+      }
+      status(on ? "Question saved" : "Bookmark removed");
+    });
+  }
+  let updatePending = false;
+  function refresh() {
+    if (updatePending) return;
+    updatePending = true;
+    requestAnimationFrame(() => {updatePending=false; controls(); track();});
+  }
+  groups.forEach(s => $(".group-reveal",s).addEventListener("click",() => reveal(s)));
+  $("#all").addEventListener("click", () => reveal(document));
+  $("#saved").addEventListener("click", () => switchView(!filtering()));
+  $("#show-all").addEventListener("click", () => {switchView(false);$("#saved").focus({preventScroll:true});});
+  $("#print-page").addEventListener("click", () => window.print());
+  $("#reset").addEventListener("click", () => {$("#restart").returnValue = "";$("#restart").showModal();});
+  $("#restart").addEventListener("close", e => {
+    if (e.target.returnValue !== "reset") return;
+    cards.forEach(c => {
+      for (const el of inputs(c)) {
+        if (isChoice(el)) el.checked = false;
+        else el.value = "";
+      }
+      $("details",c).open = false;
+      reflect(c);
+    });
+    totals(); controls(); store();
+    status("Answers reset. Bookmarks kept.");
+  });
+  jump.addEventListener("change", () => {
+    const destination = document.getElementById(jump.value);
+    location.hash = jump.value;
+    destination.scrollIntoView();
+  });
+  window.addEventListener("scroll",follow,{passive:true});
+  window.addEventListener("resize",follow);
+  function resizeBar() {
+    document.documentElement.style.setProperty("--bar", $(".tools").offsetHeight + "px");
+    follow();
+  }
+  document.documentElement.classList.add("ready");
+  resizeBar();
+  if ("ResizeObserver" in window) new ResizeObserver(resizeBar).observe($(".tools"));
+  totals(); controls(); track();
+})();
+</script>
+</body>
+</html>
