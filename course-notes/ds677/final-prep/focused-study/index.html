@@ -1,0 +1,650 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow">
+<meta name="color-scheme" content="light dark">
+<title>Focused study for the final | DS 677 · Deep Learning</title>
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}
+:root{
+  color-scheme:light;
+  --surface:#fff;--ink:#152f45;--text:#213649;--muted:#516579;
+  --accent:#086759;--accent-strong:#064f45;--tint:#e8f5f1;--blue:#296289;
+  --line:#d3dfe4;--input:#9aafb9;--bg:#f7fafa;--hero:#edf6f6;
+  --response:#fbfcfd;--rule:#dae4e8;--focus:#1366cc;--serif:Georgia,Charter,"Times New Roman",serif;
+  --sans:system-ui,-apple-system,"Segoe UI",sans-serif;
+  --matrix: 1.2fr 4fr 3fr 1.45fr;
+  scroll-padding-top:18px;
+}
+body,h1,h2,h3,p,dl,dd{margin:0}
+body{font:1rem/1.57 var(--sans);background:var(--bg);color:var(--text);text-rendering:optimizeLegibility}
+h1,h2,h3{color:var(--ink);line-height:1.22;text-wrap:pretty}
+h1,h2{font-family:var(--serif);font-weight:400}
+h1{font-size:clamp(2.35rem,4.1vw,3.55rem);letter-spacing:-.04em}
+p{overflow-wrap:anywhere}
+a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:.21em}
+a:hover{color:var(--accent-strong)}
+button,input,select,textarea{margin:0;font:inherit;color:inherit;max-width:100%}
+select,button,input[type=checkbox],label:has(input[type=checkbox]){cursor:pointer}
+button,a,select,input,textarea{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button{display:inline-flex;align-items:center;justify-content:center;gap:.48rem;color:var(--ink);font-size:.89rem;font-weight:600;border:1px solid transparent;background:none;padding:.57rem .82rem;line-height:1.45;border-radius:.5rem}
+button:hover{background:var(--bg);border-color:var(--line)}
+button.primary{background:var(--accent);color:white;border-color:transparent}
+button.primary:hover{background:var(--accent-strong)}
+:focus-visible,.choice:has(:focus-visible){outline:3px solid var(--focus);outline-offset:3px}
+h2:focus{outline:none}
+.sr,.skip:not(:focus){position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden;white-space:nowrap}
+.skip:focus{position:fixed;top:8px;left:8px;z-index:9;background:var(--surface);padding:.65rem 1rem}
+.icon{display:inline-block;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.wrap{width:min(92%,1112px);margin-inline:auto}
+header,.mobile{background:var(--surface)}
+.head,.course,.actions,.banner,nav a,footer,.response-head,.practice a,.mobile .wrap{display:flex;align-items:center;justify-content:space-between}
+.head{min-height:70px;gap:8px}
+.course{justify-content:flex-start;color:var(--ink);font-weight:620;gap:1rem;line-height:1.3}
+.course strong{font-size:1.04rem;color:var(--accent);letter-spacing:.035em}
+.course span{padding-left:1rem;border-left:1px solid var(--line)}
+.term{font-size:.88rem;color:var(--muted);font-weight:450}
+.actions{gap:8px;flex:none}
+.intro{background:linear-gradient(105deg,var(--hero),var(--tint));border-block:1px solid var(--line)}
+.banner{gap:2rem;padding:35px 0 38px}
+.banner p{max-width:67ch;margin-top:13px;font-size:1.036rem;line-height:1.6;text-wrap:pretty}
+.network{display:block;width:25%;flex:none;height:auto;color:var(--blue);margin-right:1.8%}
+.layout{display:grid;grid-template-columns:230px minmax(0,1fr);gap:clamp(26px,4vw,54px);padding:34px 0 55px}
+main{min-width:0}
+.stick{position:sticky;top:28px;display:grid;gap:22px;font-size:.925rem}
+.stats{display:flex;flex-direction:column;gap:12px;font-weight:630;color:var(--ink);font-size:.965rem}
+progress{width:100%;height:6px;display:block;-webkit-appearance:none;appearance:none;border:0;background:var(--line);color:var(--accent);border-radius:10px;overflow:hidden}
+progress::-webkit-progress-bar{background:var(--line)}
+progress::-webkit-progress-value{background:var(--accent);border-radius:10px}
+progress::-moz-progress-bar{background:var(--accent);border-radius:10px}
+nav{display:grid;gap:4px}
+nav a{padding:.64rem .78rem;font-weight:510;gap:12px;border-inline-start:3px solid transparent;color:var(--muted);line-height:1.38;text-decoration:none;border-radius:0 .38rem .38rem 0}
+nav a[aria-current]{background:var(--tint);color:var(--accent-strong);border-color:var(--accent);font-weight:650}
+nav a:hover{background:var(--tint)}
+nav small{font-variant-numeric:tabular-nums;font-size:.8rem}
+.practice{border-block:1px solid var(--line);padding:19px 0;display:grid;gap:8px}
+.practice h2,.topic-number{font:720 .745rem/1.4 var(--sans);text-transform:uppercase;color:var(--accent);letter-spacing:.11em}
+.practice h2{margin-bottom:4px;color:var(--muted)}
+.practice a{font-size:.88rem;justify-content:flex-start;font-weight:580;gap:.3rem;text-decoration:none}
+.practice a:hover{text-decoration:underline}
+.practice .icon{width:15px;height:15px}
+.storage{color:var(--muted);font-size:.835rem;line-height:1.6}
+.storage strong{font-weight:630}
+.mobile,.slim,.on-paper,:root:not(.ready) .interactive,:root:not(.ready) nav small{display:none}
+.chapter+.chapter{margin-top:54px}
+.chapter-title{margin-bottom:19px}
+.chapter-title h2{font-size:clamp(1.8rem,2.55vw,2.25rem);letter-spacing:-.029em;margin-top:4px}
+article{background:var(--surface);padding:clamp(20px,2.25vw,32px);border:1px solid var(--line);border-radius:13px;box-shadow:0 2px 3px #12243c04;--inset:2.7rem}
+article+article{margin-top:19px}
+h3{display:grid;grid-template-columns:var(--inset) 1fr;font-size:1.24rem;line-height:1.38;letter-spacing:-.022em;font-weight:660}
+.number{font-size:1.03rem;font-variant-numeric:tabular-nums;color:var(--accent);letter-spacing:.055em;padding-top:2px}
+.work{padding-left:var(--inset);margin-top:12px}
+.work>p+p{margin-top:11px}
+code{font-family:"SFMono-Regular",Consolas,monospace;font-size:.96em}
+.reply{margin-top:19px}
+.response-head{margin-bottom:6px}
+.response-head>label:first-child{font-weight:620;font-size:.89rem;color:var(--ink)}
+.mark{display:flex;align-items:center;gap:8px;font-weight:510;font-size:.839rem;color:var(--muted);padding:.32rem 0}
+.mark:has(input:checked){color:var(--accent);font-weight:650}
+input[type=checkbox]{width:1.12rem;height:1.12rem;accent-color:var(--accent);flex:none}
+textarea,input[type=text]{display:block;width:100%;padding:.68rem .8rem;min-width:0;font-size:1rem;background:var(--response);border:1px solid var(--input);border-radius:.46rem;color:var(--ink)}
+textarea{resize:vertical;line-height:1.5;min-height:6.4rem}
+input[type=text]{padding:.43rem .28rem;text-align:center;line-height:1.4}
+textarea:focus,input[type=text]:focus{border-color:var(--accent);outline:2px solid var(--accent);outline-offset:1px;background:var(--surface)}
+table,.attention,.example{width:100%;margin:1.1rem 0;font-size:.94rem;font-variant-numeric:tabular-nums}
+table{border-spacing:0;border-collapse:collapse;line-height:1.45}
+td,th{padding:.58rem .83rem;text-align:center;border-bottom:1px solid var(--line)}
+th{font-weight:610;color:var(--ink)}
+thead,.key-head{background:var(--tint);color:var(--accent-strong)}
+thead th{color:inherit;font-weight:650;font-size:.89rem}
+.data th:first-child{text-align:left}
+.aggregates{table-layout:fixed}
+.aggregates th:first-child{width:15%}
+.aggregates td{padding:7px}
+.example{display:grid;grid-template-columns:repeat(2,1fr);text-align:center;background:var(--tint);padding:1rem;border-radius:7px;color:var(--ink);gap:.7rem;font-weight:600}
+.embeddings{grid-template-columns:repeat(4,1fr);font-size:1rem}
+.sentences{font-family:var(--serif);font-size:1.08rem;font-weight:400}
+.pair{text-align:left;gap:1rem}
+.pair dt{font-size:.82rem;color:var(--accent-strong);font-weight:670}
+.pair dd{font-weight:470}
+.attention{border:1px solid var(--line);border-radius:7px;overflow:hidden;font-size:.86rem;text-align:center;line-height:1.35}
+.query-row,.key-head{display:grid;grid-template-columns:var(--matrix);align-items:stretch}
+.query-row{border-top:1px solid var(--line)}
+.keys{display:grid;align-items:stretch}
+.decoder{grid-template-columns:repeat(4,minmax(0,1fr))}
+.encoder{grid-template-columns:repeat(3,minmax(0,1fr))}
+.keys,.target,.key-head>strong:last-child{border-left:1px solid var(--line)}
+.keys strong{grid-column:1/-1}
+.query,.key-head>strong,.choice,.target{display:flex;align-items:center;justify-content:center}
+.key-head{padding:.61rem 0}
+.key-head span{padding-top:.4rem;font-size:.83rem;color:var(--text)}
+.query{color:var(--ink)}
+.query-row .keyset,.query span,.choice span,.target>span:first-child{display:none}
+.choice{min-height:48px}
+.choice input{height:1.25rem;width:1.25rem}
+.choice:hover{background:var(--tint)}
+.choice:has(:checked){background:var(--tint)}
+.choice:has(:focus-visible){outline-offset:-3px}
+.choice input:focus-visible{outline:none}
+.target{padding:6px;min-width:0}
+footer{margin-top:22px}
+footer a{display:flex;align-items:center;gap:.52rem;font-weight:620;font-size:.91rem;text-decoration:none}
+#message{position:fixed;z-index:7;bottom:1.1rem;left:50%;transform:translateX(-50%);max-width:94vw;width:max-content;background:var(--ink);color:var(--surface);font-size:.9rem;border-radius:.6rem;box-shadow:0 3px 18px #1a344620}
+#message:not(:empty){padding:.8rem 1.15rem}
+
+@media screen and (prefers-color-scheme:dark){
+ :root{color-scheme:dark;--surface:#19272f;--bg:#101c23;--ink:#e9f1f5;--text:#d7e3e8;--muted:#b4c6d1;--accent:#76deca;--accent-strong:#a3eddd;--hero:#1b313e;--tint:#163e3e;--line:#3a505e;--input:#7a959f;--response:#12212a;--blue:#8dbbdc;--focus:#8dcaff}
+ button.primary{color:#102d2b}
+}
+@media screen and (max-height:630px){.stick{position:static}}
+@media screen and (max-width:1050px){
+ .layout{grid-template-columns:199px minmax(0,1fr);gap:24px}
+ article{--inset:2.1rem;padding:22px}
+ .work{padding-left:0}
+ .stick{font-size:.875rem}
+ nav a{padding:.6rem .55rem}
+ .banner p{font-size:1rem}
+}
+@media screen and (max-width:880px){
+ :root{scroll-padding-top:72px}
+ .layout{grid-template-columns:minmax(0,1fr);gap:0;max-width:760px;padding:20px 0 32px}
+ .ready aside{order:2}
+ .stick{position:static;display:block}
+ .ready aside nav,.stick .stats,.stick .storage{display:none}
+ .slim{display:block;margin-bottom:18px}
+ .mobile{display:block;position:sticky;top:0;z-index:5;border-bottom:1px solid var(--line)}
+ .mobile .wrap{min-height:55px;max-width:760px;gap:.8rem}
+ .picker{position:relative;min-width:0}
+ select{border:1px solid var(--line);border-radius:6px;padding:.46rem 1.95rem .46rem .55rem;appearance:none;font-size:.92rem;font-weight:620;background:var(--bg);color:var(--ink);text-overflow:ellipsis}
+ .picker .icon{position:absolute;pointer-events:none;top:50%;transform:translateY(-50%);right:.54rem}
+ #small-count{white-space:nowrap;font-size:.84rem;font-weight:620;color:var(--accent)}
+ .term{display:none}
+ .network{width:22%;margin-right:0}
+ .banner{padding:27px 0;gap:12px}
+ .practice{margin-top:22px;grid-template-columns:auto auto;align-items:center;justify-content:start;gap:.6rem 1.4rem}
+ .practice h2{grid-column:1/-1}
+ :root:not(.ready) .practice{margin:14px 0 24px}
+ .chapter+.chapter{margin-top:35px}
+}
+@media screen and (max-width:680px){
+ .network{display:none}
+ .head{min-height:62px}
+ .course{gap:7px}
+ .course strong{font-size:.945rem}
+ .course span{padding-left:.45rem;font-size:.8rem}
+ .banner p{font-size:.955rem;line-height:1.55;margin-top:11px}
+ .banner{padding:23px 0}
+ .actions{gap:.24rem}
+ button{padding:.54rem .65rem;font-size:.84rem}
+ .key-head{display:none}
+ .attention{overflow:visible;border:none}
+ .query-row{padding:.8rem .8rem .7rem;grid-template-columns:1fr 1fr;gap:9px 0;border-radius:7px;border:1px solid var(--line);background:var(--bg)}
+ .query-row+.query-row{margin-top:12px}
+ .keys{grid-column:1/-1;border:none;gap:.32rem}
+ .query,.target{display:flex;gap:.5rem;text-align:left;justify-content:flex-start;font-size:.92rem;color:var(--ink)}
+ .query{grid-column:1;grid-row:1}
+ .target{grid-column:2;grid-row:1;border:0;padding:0}
+ .target input{width:100%}
+ .query span,.target>span:first-child{display:inline;font-weight:540;color:var(--muted);font-size:.8125rem}
+ .query-row .keyset,.choice span{display:block}
+ .query-row .keyset{text-align:left;color:var(--muted);font-size:.815rem;font-weight:630}
+ .choice{flex-direction:column;gap:5px;min-height:60px;background:var(--surface);border:1px solid var(--line);border-radius:.4rem;font-size:.86rem}
+ .choice:has(:checked){border-color:var(--accent)}
+ article{padding:19px}
+ .sentences,.pair{grid-template-columns:1fr;gap:.65rem}
+ .embeddings{grid-template-columns:repeat(2,1fr)}
+ .chapter-title h2{font-size:1.77rem}
+ .chapter-title{margin-bottom:14px}
+ .topic-number{font-size:.73rem}
+ h3{font-size:1.17rem}
+ .number{font-size:.98rem}
+ td,th,.aggregates td{padding:.48rem .36rem}
+ table,thead th{font-size:.84rem}
+}
+@media screen and (max-width:548px){
+ .course{display:grid;gap:1px}
+ .course span{padding:0;border:0}
+ #print span{display:none}
+ .banner h1{font-size:clamp(1.86rem,7.7vw,2.55rem)}
+ .wrap{width:91%}
+ article{--inset:1.95rem;padding:17px 15px;border-radius:10px}
+ .work>p{font-size:.969rem}
+ .choice{font-size:.8125rem}
+ .practice{gap:.42rem .8rem}
+ .practice a{font-size:.82rem}
+ .query-row{padding:.7rem .6rem}
+ .target{gap:.25rem}
+ .target input{min-width:0}
+ .aggregates td{padding:4px 3px}
+ .aggregates th:first-child{width:18%}
+ .aggregates th{font-size:.79rem;overflow-wrap:anywhere;padding-inline:1px}
+ #small-count,.storage{font-size:.8rem}
+}
+@media screen and (max-width:365px){
+ .wrap{width:93%}
+ .course strong{font-size:.86rem}
+ .course span{font-size:.72rem}
+ .actions{gap:1px}
+ button{padding-inline:.44rem}
+ .practice{grid-template-columns:1fr}
+ .query-row{padding:9px}
+ .query{gap:.32rem}
+ .keys{gap:3px}
+ .choice{font-size:.76rem}
+ .target input{padding:.32rem .1rem}
+ .data th,.data td{padding:.46rem .2rem;font-size:.795rem}
+}
+@media (forced-colors:active){.icon{stroke:ButtonText}button,textarea,input[type=text]{border-color:ButtonText}}
+@page{size:letter;margin:.53in .62in}
+@media print{
+ :root{font-size:10.7pt;--ink:#142a41;--accent:#095c50;--bg:white;--response:white}
+ body{line-height:1.36}
+ *{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ .interactive,aside,.mobile,footer,.skip,.network,#message,.storage,.head,.topic-number,.response-head{display:none!important}
+ .wrap,.layout,.banner{display:block;width:100%;padding:0;margin:0;max-width:none}
+ .intro{background:none;border-bottom:1px solid var(--line);border-top:none;padding-bottom:9pt;margin-bottom:11pt}
+ h1{font-size:21pt}
+ h1:before{content:"DS 677  /";margin-right:7pt;font-size:.85em}
+ .banner p{font-size:10.2pt;line-height:1.35;margin-top:4pt;max-width:none}
+ .chapter+.chapter{break-before:page;margin:0}
+ .chapter-title{margin-bottom:9pt;break-after:avoid}
+ .chapter-title h2{font-size:18pt}
+ .chapter-title h2:before{content:"DS 677  /";margin-right:7pt;font:700 10pt var(--sans);color:var(--accent)}
+ .chapter:first-of-type h2:before{content:none}
+ article,article+article{break-inside:avoid;border:0;box-shadow:none;border-radius:0;padding:0;margin:0;--inset:23pt}
+ article+article{margin-top:13pt}
+ h3{font-size:12.2pt;line-height:1.26;break-after:avoid}
+ .number{font-size:10.4pt;padding-top:1pt}
+ .work{margin-top:4pt}
+ .work>p+p{margin-top:4pt}
+ .reply{margin-top:6pt}
+ table,.attention,.example{margin:6pt 0;font-size:10pt;break-inside:avoid}
+ th,td,.aggregates td{padding:3pt 7pt}
+ thead th{font-size:9.7pt}
+ .key-head{padding:4pt 0}
+ .key-head span{padding-top:2pt;font-size:9pt}
+ .target{padding:2pt 4pt}
+ .choice{min-height:18pt}
+ .choice input{width:11pt;height:11pt}
+ .example{padding:6pt}
+ .ready input[type=text],.ready textarea{display:none}
+ .ready .on-paper{display:block;min-height:16pt;width:100%;padding:2pt;border:1px solid var(--input);overflow-wrap:anywhere;white-space:pre-wrap}
+ .reply .on-paper{min-height:53pt;padding:5pt}
+ .chapter:nth-of-type(2) .reply .on-paper,.chapter:nth-of-type(4) .reply .on-paper{min-height:70pt}
+ .chapter:nth-of-type(3) .reply .on-paper{min-height:46pt}
+ #ex09 .reply .on-paper{min-height:38pt}
+}
+
+</style>
+</head>
+<body id="top">
+<a class="skip" href="#worksheet">Skip to exercises</a>
+<header>
+  <div class="wrap head">
+    <div class="course"><strong>DS 677</strong><span>Deep Learning</span><span class="term">Fall 2026</span></div>
+    <div class="actions interactive">
+      <button type="button" id="print" aria-label="Print worksheet"><svg class="icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M6 8V3h12v5M6 17H3V8h18v9h-3M6 14h12v7H6zM17 11h1"/></svg><span>Print</span></button>
+      <button type="button" class="primary" id="save" title="Download the worksheet with your current responses"><svg class="icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Save a copy</button>
+    </div>
+  </div>
+  <div class="intro">
+    <div class="wrap banner"><div><h1>Focused study for the final</h1>
+      <p>The final is cumulative. I’d spend most of my review time on vision, word embeddings and Transformers. Try these without notes first. Support each answer with a calculation, a sketch or a short explanation.</p>
+    </div><svg class="network" aria-hidden="true" focusable="false" viewBox="0 0 305 184" width="305" height="184"><g fill="none" stroke="currentColor" stroke-width="1.25" opacity=".35"><path d="M23 40L109 14"/><path d="M23 40L109 53"/><path d="M23 40L109 92"/><path d="M23 40L109 131"/><path d="M23 40L109 170"/><path d="M23 92L109 14"/><path d="M23 92L109 53"/><path d="M23 92L109 92"/><path d="M23 92L109 131"/><path d="M23 92L109 170"/><path d="M23 144L109 14"/><path d="M23 144L109 53"/><path d="M23 144L109 92"/><path d="M23 144L109 131"/><path d="M23 144L109 170"/><path d="M109 14L198 29"/><path d="M109 14L198 71"/><path d="M109 14L198 113"/><path d="M109 14L198 155"/><path d="M109 53L198 29"/><path d="M109 53L198 71"/><path d="M109 53L198 113"/><path d="M109 53L198 155"/><path d="M109 92L198 29"/><path d="M109 92L198 71"/><path d="M109 92L198 113"/><path d="M109 92L198 155"/><path d="M109 131L198 29"/><path d="M109 131L198 71"/><path d="M109 131L198 113"/><path d="M109 131L198 155"/><path d="M109 170L198 29"/><path d="M109 170L198 71"/><path d="M109 170L198 113"/><path d="M109 170L198 155"/><path d="M198 29L282 66"/><path d="M198 29L282 118"/><path d="M198 71L282 66"/><path d="M198 71L282 118"/><path d="M198 113L282 66"/><path d="M198 113L282 118"/><path d="M198 155L282 66"/><path d="M198 155L282 118"/></g><polyline fill="none" stroke="var(--accent)" stroke-width="2.4" points="23,92 109,53 198,113 282,66"/><circle cx="23" cy="40" r="6.8" stroke-width="2" stroke="currentColor" fill="var(--surface)"/><circle cx="23" cy="92" r="13" fill="var(--accent)" opacity=".12"/><circle cx="23" cy="92" r="6.8" stroke-width="2" stroke="var(--accent)" fill="var(--accent)"/><circle cx="23" cy="144" r="6.8" stroke-width="2" stroke="currentColor" fill="var(--surface)"/><circle cx="109" cy="14" r="6.8" stroke-width="2" stroke="currentColor" fill="var(--surface)"/><circle cx="109" cy="53" r="13" fill="var(--accent)" opacity=".12"/><circle cx="109" cy="53" r="6.8" stroke-width="2" stroke="var(--accent)" fill="var(--accent)"/><circle cx="109" cy="92" r="6.8" stroke-width="2" stroke="currentColor" fill="var(--surface)"/><circle cx="109" cy="131" r="6.8" stroke-width="2" stroke="currentColor" fill="var(--surface)"/><circle cx="109" cy="170" r="6.8" stroke-width="2" stroke="currentColor" fill="var(--surface)"/><circle cx="198" cy="29" r="6.8" stroke-width="2" stroke="currentColor" fill="var(--surface)"/><circle cx="198" cy="71" r="6.8" stroke-width="2" stroke="currentColor" fill="var(--surface)"/><circle cx="198" cy="113" r="13" fill="var(--accent)" opacity=".12"/><circle cx="198" cy="113" r="6.8" stroke-width="2" stroke="var(--accent)" fill="var(--accent)"/><circle cx="198" cy="155" r="6.8" stroke-width="2" stroke="currentColor" fill="var(--surface)"/><circle cx="282" cy="66" r="13" fill="var(--accent)" opacity=".12"/><circle cx="282" cy="66" r="6.8" stroke-width="2" stroke="var(--accent)" fill="var(--accent)"/><circle cx="282" cy="118" r="6.8" stroke-width="2" stroke="currentColor" fill="var(--surface)"/></svg></div>
+  </div>
+</header>
+<div class="mobile interactive" role="navigation" aria-label="Worksheet sections">
+  <div class="wrap"><label class="picker"><span class="sr">Jump to section</span><select id="go"><option value="vision">1. Vision</option><option value="embeddings">2. Word embeddings</option><option value="language">3. Language models</option><option value="training">4. Training, graphs &amp; memory</option></select><svg class="icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg></label><span id="small-count">0/12 reviewed</span></div>
+</div>
+<div class="wrap layout">
+  <aside aria-label="Worksheet navigation">
+    <div class="stick">
+      <div class="stats interactive"><span id="count" aria-live="polite">0 of 12 reviewed</span><progress max="12" value="0" aria-label="Reviewed exercises"></progress></div>
+      <nav aria-label="Sections"><a href="#vision"><span>Vision</span><small>0/3</small></a><a href="#embeddings"><span>Word embeddings</span><small>0/3</small></a><a href="#language"><span>Language models</span><small>0/3</small></a><a href="#training"><span>Training, graphs &amp; memory</span><small>0/3</small></a></nav>
+      <div class="practice"><h2>More practice</h2><a target="_blank" rel="noreferrer noopener" href="https://njit.instructure.com/courses/73315/quizzes/165145">Canvas preview<svg class="icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M6 18 18 6M7 6h11v11"/></svg></a><a target="_blank" rel="noreferrer noopener" href="https://ikoutis.github.io/course-notes/ds677/final-prep/">Online practice quiz<svg class="icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M6 18 18 6M7 6h11v11"/></svg></a></div>
+      <p class="storage interactive">Your work stays in this tab. Use <strong>Save a copy</strong> to continue later. Nothing is submitted.</p>
+    </div>
+  </aside>
+  <main id="worksheet">
+    <p class="storage slim interactive">Your work stays in this tab. Use <strong>Save a copy</strong> to continue later. Nothing is submitted.</p>
+    <section class="chapter" id="vision" aria-labelledby="topic1">
+    <div class="chapter-title"><div class="topic-number">Section 1 of 4</div><h2 id="topic1" tabindex="-1">Learning from images</h2></div>
+    
+    <article id="ex01" aria-labelledby="prompt01">
+      <h3 id="prompt01"><span class="number">01</span>Why did one layer stay fixed?</h3>
+      <div class="work">
+        <p>You unfreeze the last block of a pretrained network to train it with the classifier. The table shows one SGD step with a single learning rate, no momentum and no weight decay.</p>
+<table class="data"><caption class="sr">One SGD step</caption><thead><tr><th scope="col">Parameters</th><th scope="col">Gradient norm</th><th scope="col">Norm of weight change</th></tr></thead><tbody><tr><th scope="row">Last block</th><td>0.60</td><td>0</td></tr><tr><th scope="row">Classifier</th><td>0.40</td><td>0.008</td></tr></tbody></table>
+<p>The measurements are exact. Infer the learning rate and the expected update norm for the last block. Give a PyTorch check and a fix that keeps the earlier layers frozen.</p>
+        <div class="reply">
+          <div class="response-head"><label for="work_01">Your work<span class="sr"> on exercise 1</span></label>
+          <label class="mark interactive"><input type="checkbox" class="review" id="review_01" aria-label="Exercise 1 reviewed">Reviewed</label></div>
+          <textarea id="work_01" rows="3" spellcheck="false" autocomplete="off"></textarea>
+          <div class="on-paper" aria-hidden="true"></div>
+        </div>
+      </div>
+    </article>
+    <article id="ex02" aria-labelledby="prompt02">
+      <h3 id="prompt02"><span class="number">02</span>Should a flip preserve the label?</h3>
+      <div class="work">
+        <p>A contrastive encoder maps an arrow and its horizontal flip to the same vector. Could a classifier using that vector tell left from right? Suggest a better way to form positive pairs.</p>
+<p>What would go wrong if the loss rewarded agreement on positive pairs alone? For segmentation, describe how the arrow mask should change after a flip and after a brightness change.</p>
+        <div class="reply">
+          <div class="response-head"><label for="work_02">Your work<span class="sr"> on exercise 2</span></label>
+          <label class="mark interactive"><input type="checkbox" class="review" id="review_02" aria-label="Exercise 2 reviewed">Reviewed</label></div>
+          <textarea id="work_02" rows="3" spellcheck="false" autocomplete="off"></textarea>
+          <div class="on-paper" aria-hidden="true"></div>
+        </div>
+      </div>
+    </article>
+    <article id="ex03" aria-labelledby="prompt03">
+      <h3 id="prompt03"><span class="number">03</span>Two ways to join feature maps</h3>
+      <div class="work">
+        <p>Two aligned U-Net feature maps have 12 and 4 channels. Design A concatenates them. Design B uses a 1&nbsp;×&nbsp;1 convolution to reduce 12 channels to 4, then adds the maps.</p>
+<p>Both end with a convolution producing two class scores per pixel. Count all weights in each design for a 1&nbsp;×&nbsp;1 final kernel, then for a 3&nbsp;×&nbsp;3 kernel. Which design uses fewer weights in each case? What padding preserves image size? Use stride 1 and dilation 1. Ignore biases.</p>
+        <div class="reply">
+          <div class="response-head"><label for="work_03">Your work<span class="sr"> on exercise 3</span></label>
+          <label class="mark interactive"><input type="checkbox" class="review" id="review_03" aria-label="Exercise 3 reviewed">Reviewed</label></div>
+          <textarea id="work_03" rows="3" spellcheck="false" autocomplete="off"></textarea>
+          <div class="on-paper" aria-hidden="true"></div>
+        </div>
+      </div>
+    </article>
+    </section>
+<section class="chapter" id="embeddings" aria-labelledby="topic2">
+    <div class="chapter-title"><div class="topic-number">Section 2 of 4</div><h2 id="topic2" tabindex="-1">Learning from context</h2></div>
+    
+    <article id="ex04" aria-labelledby="prompt04">
+      <h3 id="prompt04"><span class="number">04</span>When two contexts look alike</h3>
+      <div class="work">
+        <p>A CBOW model averages its input embeddings. The vocabulary includes these four words.</p>
+<div class="example embeddings"><span>a = (1, 0)</span><span>b = (3, 4)</span><span>c = (1, 3)</span><span>d = (3, 1)</span></div>
+<p>Find two disjoint pairs of words that produce the same context vector. Compute the dot-product scores for two candidates with output vectors (3, −1) and (0, 1).</p>
+<p>Could you distinguish the two contexts by changing only the output vectors? Explain.</p>
+        <div class="reply">
+          <div class="response-head"><label for="work_04">Your work<span class="sr"> on exercise 4</span></label>
+          <label class="mark interactive"><input type="checkbox" class="review" id="review_04" aria-label="Exercise 4 reviewed">Reviewed</label></div>
+          <textarea id="work_04" rows="3" spellcheck="false" autocomplete="off"></textarea>
+          <div class="on-paper" aria-hidden="true"></div>
+        </div>
+      </div>
+    </article>
+    <article id="ex05" aria-labelledby="prompt05">
+      <h3 id="prompt05"><span class="number">05</span>Which model fits the observations better?</h3>
+      <div class="work">
+        <p>Two skip-gram models use negative sampling. Both rows report the predicted probability that the pair is real.</p>
+<table class="data"><caption class="sr">Predicted probability of an observed pair</caption><thead><tr><th scope="col">Pair</th><th scope="col">Model A</th><th scope="col">Model B</th></tr></thead><tbody><tr><th scope="row">Observed pair (violin, bow)</th><td>0.90</td><td>0.70</td></tr><tr><th scope="row">Noise pair (violin, gravel)</th><td>0.80</td><td>0.20</td></tr></tbody></table>
+<p>Which model has lower total binary cross-entropy on these two examples? Compare the likelihoods without taking logs.</p>
+<p>If you draw four noise pairs per observed pair, how many dot products do you need for 30 observed pairs?</p>
+        <div class="reply">
+          <div class="response-head"><label for="work_05">Your work<span class="sr"> on exercise 5</span></label>
+          <label class="mark interactive"><input type="checkbox" class="review" id="review_05" aria-label="Exercise 5 reviewed">Reviewed</label></div>
+          <textarea id="work_05" rows="3" spellcheck="false" autocomplete="off"></textarea>
+          <div class="on-paper" aria-hidden="true"></div>
+        </div>
+      </div>
+    </article>
+    <article id="ex06" aria-labelledby="prompt06">
+      <h3 id="prompt06"><span class="number">06</span>Can the smaller count mean a stronger association?</h3>
+      <div class="work">
+        <p>The word <em>oven</em> appears 18 times near <em>bake</em> and 6 times near <em>roast</em>.</p>
+<p>Choose row totals for <em>bake</em> and <em>roast</em> that make <em>oven</em> twice as likely given <em>roast</em> as given <em>bake</em>. Show both conditional probabilities.</p>
+<p>Find the gap between the GloVe log-count targets. Do your row totals affect that gap?</p>
+        <div class="reply">
+          <div class="response-head"><label for="work_06">Your work<span class="sr"> on exercise 6</span></label>
+          <label class="mark interactive"><input type="checkbox" class="review" id="review_06" aria-label="Exercise 6 reviewed">Reviewed</label></div>
+          <textarea id="work_06" rows="3" spellcheck="false" autocomplete="off"></textarea>
+          <div class="on-paper" aria-hidden="true"></div>
+        </div>
+      </div>
+    </article>
+    </section>
+<section class="chapter" id="language" aria-labelledby="topic3">
+    <div class="chapter-title"><div class="topic-number">Section 3 of 4</div><h2 id="topic3" tabindex="-1">What can a token see?</h2></div>
+    
+    <article id="ex07" aria-labelledby="prompt07">
+      <h3 id="prompt07"><span class="number">07</span>One prefix, two endings</h3>
+      <div class="work">
+        <div class="example sentences"><span>“The bass swam away.”</span><span>“The bass sounded flat.”</span></div>
+<p>At <em>bass</em>, could a left-to-right GRU, GPT or BERT distinguish these meanings? Explain what each can use. Assume one token per word and no randomness.</p>
+<p>These two sentences occur equally often and are the only examples. Given just <em>The bass</em>, what next-word probabilities minimize cross-entropy?</p>
+        <div class="reply">
+          <div class="response-head"><label for="work_07">Your work<span class="sr"> on exercise 7</span></label>
+          <label class="mark interactive"><input type="checkbox" class="review" id="review_07" aria-label="Exercise 7 reviewed">Reviewed</label></div>
+          <textarea id="work_07" rows="3" spellcheck="false" autocomplete="off"></textarea>
+          <div class="on-paper" aria-hidden="true"></div>
+        </div>
+      </div>
+    </article>
+    <article id="ex08" aria-labelledby="prompt08">
+      <h3 id="prompt08"><span class="number">08</span>Edit the question</h3>
+      <div class="work">
+        <dl class="example pair"><div><dt>Question</dt><dd>Where did Ada stay?</dd></div><div><dt>Passage</dt><dd>Ada stayed in New York.</dd></div></dl>
+<p>Use BERT with the question first and one token per word. Ignore punctuation. Insert <em>first</em> before <em>stay</em>. Which parts of the input embedding for <em>York</em> change? What about its final representation?</p>
+<p>What is the training target if you mask <em>York</em>? To extract <em>New York</em>, give the start and end labels, counting passage words from 1. How many one- or two-word spans are possible?</p>
+        <div class="reply">
+          <div class="response-head"><label for="work_08">Your work<span class="sr"> on exercise 8</span></label>
+          <label class="mark interactive"><input type="checkbox" class="review" id="review_08" aria-label="Exercise 8 reviewed">Reviewed</label></div>
+          <textarea id="work_08" rows="3" spellcheck="false" autocomplete="off"></textarea>
+          <div class="on-paper" aria-hidden="true"></div>
+        </div>
+      </div>
+    </article>
+    <article id="ex09" aria-labelledby="prompt09">
+      <h3 id="prompt09"><span class="number">09</span>Trace a translation</h3>
+      <div class="work">
+        <p>Translate <em>il pleut</em> as <em>it is raining</em>. Each row is a decoder query. Check every key it may attend to and fill in its training target. Use <code>[EOS]</code> to end the translation.</p>
+<div class="attention" role="group" aria-label="Attention and training targets"><div class="key-head" aria-hidden="true"><strong>Query</strong><div class="keys decoder"><strong>Decoder keys</strong><span>[BOS]</span><span>it</span><span>is</span><span>raining</span></div><div class="keys encoder"><strong>Encoder keys</strong><span>il</span><span>pleut</span><span>[PAD]</span></div><strong>Target</strong></div><div class="query-row" role="group" aria-label="Query [BOS]">
+            <strong class="query"><span>Query</span>[BOS]</strong>
+            <div class="keys decoder" role="group" aria-label="Decoder keys"><strong class="keyset">Decoder keys</strong><label class="choice"><span>[BOS]</span><input type="checkbox" aria-label="Query [BOS] can attend to decoder key [BOS]" id="link_1_1"></label><label class="choice"><span>it</span><input type="checkbox" aria-label="Query [BOS] can attend to decoder key it" id="link_1_2"></label><label class="choice"><span>is</span><input type="checkbox" aria-label="Query [BOS] can attend to decoder key is" id="link_1_3"></label><label class="choice"><span>raining</span><input type="checkbox" aria-label="Query [BOS] can attend to decoder key raining" id="link_1_4"></label></div><div class="keys encoder" role="group" aria-label="Encoder keys"><strong class="keyset">Encoder keys</strong><label class="choice"><span>il</span><input type="checkbox" aria-label="Query [BOS] can attend to encoder key il" id="link_1_5"></label><label class="choice"><span>pleut</span><input type="checkbox" aria-label="Query [BOS] can attend to encoder key pleut" id="link_1_6"></label><label class="choice"><span>[PAD]</span><input type="checkbox" aria-label="Query [BOS] can attend to encoder key [PAD]" id="link_1_7"></label></div>
+            <label class="target"><span>Target</span><input id="target_1" aria-label="Training target for [BOS]" type="text" spellcheck="false" autocapitalize="off" autocomplete="off"><span class="on-paper" aria-hidden="true"></span></label>
+            </div><div class="query-row" role="group" aria-label="Query it">
+            <strong class="query"><span>Query</span>it</strong>
+            <div class="keys decoder" role="group" aria-label="Decoder keys"><strong class="keyset">Decoder keys</strong><label class="choice"><span>[BOS]</span><input type="checkbox" aria-label="Query it can attend to decoder key [BOS]" id="link_2_1"></label><label class="choice"><span>it</span><input type="checkbox" aria-label="Query it can attend to decoder key it" id="link_2_2"></label><label class="choice"><span>is</span><input type="checkbox" aria-label="Query it can attend to decoder key is" id="link_2_3"></label><label class="choice"><span>raining</span><input type="checkbox" aria-label="Query it can attend to decoder key raining" id="link_2_4"></label></div><div class="keys encoder" role="group" aria-label="Encoder keys"><strong class="keyset">Encoder keys</strong><label class="choice"><span>il</span><input type="checkbox" aria-label="Query it can attend to encoder key il" id="link_2_5"></label><label class="choice"><span>pleut</span><input type="checkbox" aria-label="Query it can attend to encoder key pleut" id="link_2_6"></label><label class="choice"><span>[PAD]</span><input type="checkbox" aria-label="Query it can attend to encoder key [PAD]" id="link_2_7"></label></div>
+            <label class="target"><span>Target</span><input id="target_2" aria-label="Training target for it" type="text" spellcheck="false" autocapitalize="off" autocomplete="off"><span class="on-paper" aria-hidden="true"></span></label>
+            </div><div class="query-row" role="group" aria-label="Query is">
+            <strong class="query"><span>Query</span>is</strong>
+            <div class="keys decoder" role="group" aria-label="Decoder keys"><strong class="keyset">Decoder keys</strong><label class="choice"><span>[BOS]</span><input type="checkbox" aria-label="Query is can attend to decoder key [BOS]" id="link_3_1"></label><label class="choice"><span>it</span><input type="checkbox" aria-label="Query is can attend to decoder key it" id="link_3_2"></label><label class="choice"><span>is</span><input type="checkbox" aria-label="Query is can attend to decoder key is" id="link_3_3"></label><label class="choice"><span>raining</span><input type="checkbox" aria-label="Query is can attend to decoder key raining" id="link_3_4"></label></div><div class="keys encoder" role="group" aria-label="Encoder keys"><strong class="keyset">Encoder keys</strong><label class="choice"><span>il</span><input type="checkbox" aria-label="Query is can attend to encoder key il" id="link_3_5"></label><label class="choice"><span>pleut</span><input type="checkbox" aria-label="Query is can attend to encoder key pleut" id="link_3_6"></label><label class="choice"><span>[PAD]</span><input type="checkbox" aria-label="Query is can attend to encoder key [PAD]" id="link_3_7"></label></div>
+            <label class="target"><span>Target</span><input id="target_3" aria-label="Training target for is" type="text" spellcheck="false" autocapitalize="off" autocomplete="off"><span class="on-paper" aria-hidden="true"></span></label>
+            </div><div class="query-row" role="group" aria-label="Query raining">
+            <strong class="query"><span>Query</span>raining</strong>
+            <div class="keys decoder" role="group" aria-label="Decoder keys"><strong class="keyset">Decoder keys</strong><label class="choice"><span>[BOS]</span><input type="checkbox" aria-label="Query raining can attend to decoder key [BOS]" id="link_4_1"></label><label class="choice"><span>it</span><input type="checkbox" aria-label="Query raining can attend to decoder key it" id="link_4_2"></label><label class="choice"><span>is</span><input type="checkbox" aria-label="Query raining can attend to decoder key is" id="link_4_3"></label><label class="choice"><span>raining</span><input type="checkbox" aria-label="Query raining can attend to decoder key raining" id="link_4_4"></label></div><div class="keys encoder" role="group" aria-label="Encoder keys"><strong class="keyset">Encoder keys</strong><label class="choice"><span>il</span><input type="checkbox" aria-label="Query raining can attend to encoder key il" id="link_4_5"></label><label class="choice"><span>pleut</span><input type="checkbox" aria-label="Query raining can attend to encoder key pleut" id="link_4_6"></label><label class="choice"><span>[PAD]</span><input type="checkbox" aria-label="Query raining can attend to encoder key [PAD]" id="link_4_7"></label></div>
+            <label class="target"><span>Target</span><input id="target_4" aria-label="Training target for raining" type="text" spellcheck="false" autocapitalize="off" autocomplete="off"><span class="on-paper" aria-hidden="true"></span></label>
+            </div></div>
+<p>Which rows can you compute together in training? Which are ready at the start of generation? Would setting a blocked key’s score to zero before softmax work? Explain.</p>
+        <div class="reply">
+          <div class="response-head"><label for="work_09">Your work<span class="sr"> on exercise 9</span></label>
+          <label class="mark interactive"><input type="checkbox" class="review" id="review_09" aria-label="Exercise 9 reviewed">Reviewed</label></div>
+          <textarea id="work_09" rows="3" spellcheck="false" autocomplete="off"></textarea>
+          <div class="on-paper" aria-hidden="true"></div>
+        </div>
+      </div>
+    </article>
+    </section>
+<section class="chapter" id="training" aria-labelledby="topic4">
+    <div class="chapter-title"><div class="topic-number">Section 4 of 4</div><h2 id="topic4" tabindex="-1">Training, graphs and memory</h2></div>
+    
+    <article id="ex10" aria-labelledby="prompt10">
+      <h3 id="prompt10"><span class="number">10</span>Which way should the weight move?</h3>
+      <div class="work">
+        <p>Batches of sizes 3 and 1 give mean gradients +2 and −4 for one weight. A teammate averages the two and increases the weight. Is that correct for the mean loss over all four examples?</p>
+<p>Could a new dropout mask change the gradient? For input 6 and inverted dropout at rate 1/4, list the training outputs, their mean and the evaluation output.</p>
+        <div class="reply">
+          <div class="response-head"><label for="work_10">Your work<span class="sr"> on exercise 10</span></label>
+          <label class="mark interactive"><input type="checkbox" class="review" id="review_10" aria-label="Exercise 10 reviewed">Reviewed</label></div>
+          <textarea id="work_10" rows="3" spellcheck="false" autocomplete="off"></textarea>
+          <div class="on-paper" aria-hidden="true"></div>
+        </div>
+      </div>
+    </article>
+    <article id="ex11" aria-labelledby="prompt11">
+      <h3 id="prompt11"><span class="number">11</span>Can a graph layer tell these nodes apart?</h3>
+      <div class="work">
+        <p>Each pair lists a scalar message and its raw attention score. Node P receives (0, 0) and (6, ln 2). Node Q receives three copies of (3, 0).</p>
+<table class="aggregates"><caption class="sr">Graph aggregates</caption><thead><tr><th scope="col">Node</th><th scope="col">Sum</th><th scope="col">Mean</th><th scope="col">Softmax attention</th></tr></thead><tbody><tr><th scope="row">P</th><td><input id="agg_P_1" aria-label="Node P, Sum" type="text" spellcheck="false" autocapitalize="off" autocomplete="off"><span class="on-paper" aria-hidden="true"></span></td><td><input id="agg_P_2" aria-label="Node P, Mean" type="text" spellcheck="false" autocapitalize="off" autocomplete="off"><span class="on-paper" aria-hidden="true"></span></td><td><input id="agg_P_3" aria-label="Node P, Softmax attention" type="text" spellcheck="false" autocapitalize="off" autocomplete="off"><span class="on-paper" aria-hidden="true"></span></td></tr><tr><th scope="row">Q</th><td><input id="agg_Q_1" aria-label="Node Q, Sum" type="text" spellcheck="false" autocapitalize="off" autocomplete="off"><span class="on-paper" aria-hidden="true"></span></td><td><input id="agg_Q_2" aria-label="Node Q, Mean" type="text" spellcheck="false" autocapitalize="off" autocomplete="off"><span class="on-paper" aria-hidden="true"></span></td><td><input id="agg_Q_3" aria-label="Node Q, Softmax attention" type="text" spellcheck="false" autocapitalize="off" autocomplete="off"><span class="on-paper" aria-hidden="true"></span></td></tr></tbody></table>
+<p>Which aggregates distinguish P from Q? Does subtracting the largest score at each node change its attention weights? Add a message to P that changes its mean but leaves its attention output unchanged. Keep the old scores fixed for this last step.</p>
+        <div class="reply">
+          <div class="response-head"><label for="work_11">Your work<span class="sr"> on exercise 11</span></label>
+          <label class="mark interactive"><input type="checkbox" class="review" id="review_11" aria-label="Exercise 11 reviewed">Reviewed</label></div>
+          <textarea id="work_11" rows="3" spellcheck="false" autocomplete="off"></textarea>
+          <div class="on-paper" aria-hidden="true"></div>
+        </div>
+      </div>
+    </article>
+    <article id="ex12" aria-labelledby="prompt12">
+      <h3 id="prompt12"><span class="number">12</span>How many more tokens fit?</h3>
+      <div class="work">
+        <p>Compare two ways to serve three tasks. Plan A stores three 100&nbsp;×&nbsp;100 matrices. Plan B shares one 100&nbsp;×&nbsp;100 base matrix and keeps a rank-5 LoRA adapter per task. Each entry uses 16 bits. Ignore overhead.</p>
+<p>Write the shapes of the adapter factors. Compute storage in bytes for each plan. If the KV cache needs 200 bytes per token, how many extra tokens fit with plan B? How many more fit if only the shared base goes to 8 bits?</p>
+        <div class="reply">
+          <div class="response-head"><label for="work_12">Your work<span class="sr"> on exercise 12</span></label>
+          <label class="mark interactive"><input type="checkbox" class="review" id="review_12" aria-label="Exercise 12 reviewed">Reviewed</label></div>
+          <textarea id="work_12" rows="3" spellcheck="false" autocomplete="off"></textarea>
+          <div class="on-paper" aria-hidden="true"></div>
+        </div>
+      </div>
+    </article>
+    </section>
+    <footer><a href="#top"><svg class="icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M5 12l7-7 7 7M12 5v15"/></svg>Back to top</a><button class="primary interactive" id="save-bottom" type="button"><svg class="icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Save a copy</button></footer>
+  </main>
+</div>
+<div id="message" role="status" aria-live="polite"></div>
+<script type="application/json" id="saved-work">{}</script>
+<script>
+(() => {
+  'use strict';
+  const get = id => document.getElementById(id);
+  const all = selector => Array.from(document.querySelectorAll(selector));
+  const fields = all('article input, article textarea');
+  const chapters = all('.chapter');
+  const nav = all('nav a');
+  const raw = get('saved-work').textContent;
+  const source = document.documentElement.cloneNode(true);
+  let seed = {};
+  try { seed = JSON.parse(raw) || {}; } catch {}
+  const key = 'ds677-fa26-focused-1/' + location.pathname + '/' + (seed.edition || 'worksheet');
+  let data = seed.values || {};
+  try {
+    const saved = sessionStorage.getItem(key);
+    if (saved) data = JSON.parse(saved) || data;
+  } catch {}
+
+  function collect() {
+    return Object.fromEntries(fields.map(el => [el.id, el.type === 'checkbox' ? el.checked : el.value]));
+  }
+  function mirror(el) {
+    if (el.type === 'checkbox') return;
+    el.nextElementSibling.textContent = el.value;
+    if (el.tagName === 'TEXTAREA') {
+      el.style.height = 'auto';
+      if (el.scrollHeight) el.style.height = (el.scrollHeight+3) + 'px';
+    }
+  }
+  function review() {
+    const done = all('.review:checked').length;
+    get('count').textContent = done + ' of 12 reviewed';
+    get('small-count').textContent = done + '/12 reviewed';
+    document.querySelector('progress').value = done;
+    chapters.forEach((part,i) => {
+      const amount = part.querySelectorAll('.review:checked').length;
+      nav[i].querySelector('small').textContent = amount + '/3';
+    });
+  }
+  fields.forEach(el => {
+    const v = data[el.id];
+    if (el.type === 'checkbox') el.checked = (v === true);
+    else el.value = typeof v === 'string' ? v : '';
+    mirror(el);
+  });
+  review();
+
+  const changes = e => {
+    const el = e.target;
+    if (!fields.includes(el)) return;
+    if (el.classList.contains('review')) review();
+    mirror(el);
+    try { sessionStorage.setItem(key,JSON.stringify(collect())); } catch {}
+  };
+  document.querySelector('main').addEventListener('input', changes);
+  document.querySelector('main').addEventListener('change', e => {
+    if(e.target.type === 'checkbox') changes(e);
+  });
+
+  let timer;
+  function notify(msg) {
+    clearTimeout(timer);
+    get('message').textContent = msg;
+    timer = setTimeout(() => { get('message').textContent = ''; },4500);
+  }
+  function save() {
+    try {
+      const record = {edition: Date.now().toString(36), values: collect()};
+      const safe = JSON.stringify(record).replaceAll('<','\\u003c').replaceAll('>','\\u003e').replaceAll('&','\\u0026');
+      source.querySelector('#saved-work').textContent = safe;
+      const blob = new Blob(['<!doctype html>\n',source.outerHTML],{type:'text/html;charset=utf-8'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'DS677-Focused-Study-My-Work.html';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url),60000);
+      notify('Open the downloaded HTML file to continue working.');
+    } catch {
+      notify('Download unavailable. Use Print to save your responses as a PDF.');
+    }
+  }
+  get('save').addEventListener('click',save);
+  get('save-bottom').addEventListener('click',save);
+  get('print').addEventListener('click', () => window.print());
+  window.addEventListener('beforeprint',() => fields.forEach(mirror));
+
+  let current = -1;
+  function highlight() {
+    const pad = window.matchMedia('(max-width:880px)').matches ? 86 : 26;
+    let here = 0;
+    chapters.forEach((ch,i) => {
+      if (ch.getBoundingClientRect().top <= pad) here = i;
+    });
+    if (window.scrollY + innerHeight >= document.documentElement.scrollHeight - 4) here = chapters.length-1;
+    if (here === current) return;
+    current = here;
+    nav.forEach((a,i) => {
+      if (i===here) a.setAttribute('aria-current','location');
+      else a.removeAttribute('aria-current');
+    });
+    get('go').value = chapters[here].id;
+  }
+  let frame;
+  window.addEventListener('scroll',() => {
+    if (frame) return;
+    frame = requestAnimationFrame(() => { highlight(); frame = 0; });
+  },{passive:true});
+  get('go').addEventListener('change',event => {
+    const ch = get(event.target.value);
+    if (chapters.includes(ch)) {
+      location.hash = ch.id;
+      ch.scrollIntoView({block:'start'});
+      ch.querySelector('h2').focus({preventScroll:true});
+    }
+  });
+  function refresh() {
+    fields.forEach(mirror);
+    review();
+    highlight();
+  }
+  document.documentElement.classList.add('ready');
+  window.addEventListener('pageshow',refresh);
+  window.addEventListener('afterprint',refresh);
+  window.addEventListener('resize',refresh);
+  refresh();
+})();
+
+</script>
+</body>
+</html>
